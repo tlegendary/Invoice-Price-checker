@@ -71,6 +71,10 @@ final class AdService: NSObject, ObservableObject, FullScreenContentDelegate {
             guard let self else { return false }
             await self.askConsent()
             await self.askTracking()
+            // A business app for adults: ads suitable for a general audience only, never treated as aimed at children
+            // (the privacy policy promises both).
+            MobileAds.shared.requestConfiguration.maxAdContentRating = .general
+            MobileAds.shared.requestConfiguration.tagForChildDirectedTreatment = false
             MobileAds.shared.start(completionHandler: nil)
             self.started = true
             self.status = AppConfig.testBuild ? "ads started (test ads)" : "ads started"
