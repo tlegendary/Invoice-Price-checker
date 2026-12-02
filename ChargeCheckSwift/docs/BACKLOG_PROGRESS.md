@@ -217,3 +217,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏸ needs Ramyar's de
   saves logs and screenshots to `ci-logs` has failed silently since 18 Nov; it now prints why, so it can be fixed.
   Apple side done 30 Nov: chargecheck_* products on ChargeCheck Beta, privacy answers (waiting for Ramyar's Publish),
   age rating 4+, China mainland removed. Not yet: AdMob (waiting for the right Google account), privacy page PR #1.
+- 3 Dec — Invoice screen totals (Ramyar): now built from the same `PayBreakdown` as Reports. With VAT: Net, VAT,
+  Invoice total, −Overcharged (incl. its VAT), −Missing, Net after deductions, New VAT, You should pay. Without VAT:
+  Net, −Overcharged, You should pay (before VAT). Toggle remembered. "You should pay" shows from the moment the
+  invoice is read (also on the result card). Fixes: missing/returned items weren't taken off "You should pay" here.

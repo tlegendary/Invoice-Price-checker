@@ -26153,6 +26153,35 @@
         }
       }
     },
+    "Net after deductions": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصافي بعد الخصم"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سافی دوای لابردن"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Netto nach Abzügen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Net après déductions"
+          }
+        }
+      }
+    },
     "Net sales (without VAT)": {
       "extractionState": "manual",
       "localizations": {
@@ -26265,6 +26294,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouveau code à 4 chiffres"
+          }
+        }
+      }
+    },
+    "New VAT": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الضريبة الجديدة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باجی نوێ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue MwSt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouvelle TVA"
           }
         }
       }
@@ -47955,6 +48013,35 @@
         }
       }
     },
+    "This invoice doesn't show which items had VAT, so no VAT was taken off what came off. Set the VAT on each line so it's taken off only for items with VAT.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تُظهر هذه الفاتورة أي البنود عليها ضريبة، لذلك لم تُخصم ضريبة مما خُصم. حدّد الضريبة لكل سطر لتُخصم فقط من البنود الخاضعة للضريبة."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ئەم پسوڵەیە نیشان نادات کام کاڵا باجی هەیە، بۆیە هیچ باجێک لەوەی لابرا لانەبرا. باجی هەر هێڵێک دابنێ تا تەنها بۆ ئەو کاڵایانە لاببرێت کە باجیان هەیە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Rechnung zeigt nicht, welche Artikel MwSt. hatten, daher wurde auf die Abzüge keine MwSt. abgezogen. Legen Sie die MwSt. pro Zeile fest, damit sie nur bei Artikeln mit MwSt. abgezogen wird."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette facture n'indique pas quels articles avaient de la TVA, donc aucune TVA n'a été retirée des déductions. Indiquez la TVA de chaque ligne pour qu'elle ne soit retirée que sur les articles soumis à la TVA."
+          }
+        }
+      }
+    },
     "This invoice doesn't show which items had VAT, so no VAT was taken off what came off. When you check an invoice, set the VAT on each line so it's taken off only for items with VAT.": {
       "extractionState": "manual",
       "localizations": {
@@ -53401,6 +53488,35 @@
         }
       }
     },
+    "Without VAT": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدون ضريبة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بێ باج"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne MwSt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hors TVA"
+          }
+        }
+      }
+    },
     "Working now: take the card on your own card machine and the till records who confirmed it.": {
       "extractionState": "manual",
       "localizations": {
@@ -54345,6 +54461,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vous devez payer"
+          }
+        }
+      }
+    },
+    "You should pay %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ الواجب دفعه %@"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دەبێت %@ بدەیت"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu zahlen: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À payer : %@"
+          }
+        }
+      }
+    },
+    "You should pay %@ before VAT": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ الواجب دفعه %@ قبل الضريبة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دەبێت %@ بدەیت پێش باج"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu zahlen: %@ vor MwSt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À payer : %@ hors TVA"
+          }
+        }
+      }
+    },
+    "You should pay (before VAT)": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ الواجب دفعه (قبل الضريبة)"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دەبێت بدەیت (پێش باج)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu zahlen (vor MwSt.)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À payer (hors TVA)"
           }
         }
       }
