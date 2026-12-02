@@ -211,3 +211,9 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏸ needs Ramyar's de
   purple/blue PRO/PACK tags made lists busy (now one quiet accent). Added `DesignSystem.swift` and
   docs/SCREENS.md (blueprint → real screens). Next UI: more warnings onto NoticeBanner (InvoiceDetail,
   Suppliers), first-run guide for cashiers, barcode labels, tables/tabs.
+- 3 Dec — Review run. Security: the wrong-PIN lockout is now kept across app restarts (closing the app no longer gives
+  five fresh guesses). Money: `AccountOverruns` finds points spent twice and tabs taken over their limit by two
+  offline tills (pence maths, replayed in time order); Customers shows them under "Went over". CI: the step that
+  saves logs and screenshots to `ci-logs` has failed silently since 18 Nov; it now prints why, so it can be fixed.
+  Apple side done 30 Nov: chargecheck_* products on ChargeCheck Beta, privacy answers (waiting for Ramyar's Publish),
+  age rating 4+, China mainland removed. Not yet: AdMob (waiting for the right Google account), privacy page PR #1.

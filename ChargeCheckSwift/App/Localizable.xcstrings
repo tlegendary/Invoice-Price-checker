@@ -1022,6 +1022,35 @@
         }
       }
     },
+    "%@ spent %lld points they didn't have": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ استخدم %2$lld نقطة لم تكن لديه"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$lld خاڵی بەکارهێنا کە نەیبوو"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ hat %2$lld Punkte ausgegeben, die nicht vorhanden waren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ a utilisé %2$lld points qu'il n'avait pas"
+          }
+        }
+      }
+    },
     "%@ taken off what you owe %@.": {
       "extractionState": "manual",
       "localizations": {
@@ -1367,6 +1396,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@%% de remise"
+          }
+        }
+      }
+    },
+    "%@'s account went %@ over its limit": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجاوز حساب %1$@ حدّه بمقدار %2$@"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هەژماری %1$@ %2$@ لە سنوورەکەی تێپەڕی"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Konto von %1$@ liegt %2$@ über dem Limit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le compte de %1$@ a dépassé sa limite de %2$@"
           }
         }
       }
@@ -50148,6 +50206,35 @@
         }
       }
     },
+    "Two tills sold to the same customer while they were offline. Both sales are kept; settle the difference with the customer, or write it off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باع جهازا كاشير للعميل نفسه أثناء انقطاع الاتصال. تم الاحتفاظ بالبيعتين؛ سوِّ الفرق مع العميل أو اشطبه."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دوو کاشێر لە کاتی بێ ئینتەرنێتدا بە هەمان کڕیار فرۆشتیان. هەردوو فرۆشتنەکە هەڵگیراون؛ جیاوازییەکە لەگەڵ کڕیار یەکلا بکەرەوە یان لایبە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwei Kassen haben offline an denselben Kunden verkauft. Beide Verkäufe bleiben erhalten; klären Sie die Differenz mit dem Kunden oder buchen Sie sie aus."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux caisses ont vendu au même client hors ligne. Les deux ventes sont conservées ; réglez la différence avec le client ou passez-la en perte."
+          }
+        }
+      }
+    },
     "Two tills used the same gift card while they were offline. Both sales are kept; ask the customer to pay the difference, or write it off.": {
       "extractionState": "manual",
       "localizations": {
@@ -52272,6 +52359,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bienvenue"
+          }
+        }
+      }
+    },
+    "Went over": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تجاوز الحد"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لە سنوور تێپەڕی"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überschritten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dépassement"
           }
         }
       }

@@ -57,4 +57,15 @@ final class TillAuthorityTests: XCTestCase {
         XCTAssertNil(CashEvent.Kind.tabPaid.permission)
         XCTAssertNil(CashEvent.Kind.deposit.permission)
     }
+
+    func testALockoutSurvivesSavingAndLoading() throws {
+        let t0 = Date(timeIntervalSince1970: 1_000_000)
+        var l = PinLockout()
+        for _ in 0..<PinLockout.freeTries { l.wrong(at: t0) }
+        let back = try JSONDecoder().decode(PinLockout.self, from: JSONEncoder().encode(l))
+        XCTAssertEqual(back.wait(at: t0), PinLockout.firstWait, accuracy: 0.001, "reopening the app keeps the wait")
+        var again = back
+        again.wrong(at: t0.addingTimeInterval(31))
+        XCTAssertEqual(again.wait(at: t0.addingTimeInterval(31)), PinLockout.firstWait * 2, accuracy: 0.001, "and the count")
+    }
 }

@@ -572,8 +572,20 @@ final class TillStore: ObservableObject {
     // MARK: who may do what – checked here, so no screen can skip it
 
     private var approvals = TillApprovals()
-    /// Wrong manager PINs in a row; the PIN pad waits after too many.
-    @Published private(set) var pinLockout = PinLockout()
+    /// Wrong manager PINs in a row; the PIN pad waits after too many. Kept across restarts, so closing and reopening
+    /// the app doesn't give a guesser five fresh tries.
+    @Published private(set) var pinLockout = TillStore.savedLockout() {
+        didSet { Self.saveLockout(pinLockout) }
+    }
+    private static let lockoutKey = "till.pinLockout"
+    private static func savedLockout() -> PinLockout {
+        guard let data = UserDefaults.standard.data(forKey: lockoutKey),
+              let saved = try? JSONDecoder().decode(PinLockout.self, from: data) else { return PinLockout() }
+        return saved
+    }
+    private static func saveLockout(_ lockout: PinLockout) {
+        if let data = try? JSONEncoder().encode(lockout) { UserDefaults.standard.set(data, forKey: lockoutKey) }
+    }
 
     /// A manager's PIN for these actions. Gives a single-use yes for each (for two minutes), or nil: wrong PIN, or the
     /// pad is waiting after too many wrong ones.
