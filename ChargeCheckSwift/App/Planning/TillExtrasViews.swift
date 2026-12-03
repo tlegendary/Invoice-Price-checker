@@ -209,7 +209,32 @@ struct CustomersView: View {
         let q = TextTools.norm(search)
         let shown = q.isEmpty ? till.customers : till.customers.filter { TextTools.norm($0.name + " " + $0.phone).contains(q) }
         let owed = Money.round2(till.customers.reduce(0) { $0 + max(0, till.balance($1).tab) })
+        let overruns = AccountOverruns.find(customers: till.customers, sales: till.sales, events: till.cash,
+                                            loyalty: till.options.loyalty)
         List {
+            if !overruns.isEmpty {
+                // two tills sold to the same customer while offline: both sales are kept, the owner decides what to do
+                Section {
+                    ForEach(overruns) { o in
+                        let name = till.customer(o.customer)?.name ?? ""
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(o.kind == .points
+                                 ? String(localized: "\(name) spent \(Int(o.over)) points they didn't have")
+                                 : String(localized: "\(name)'s account went \(Money.format(o.over)) over its limit"))
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.red)
+                            Text(String(localized: "Sale at \(String(o.at.prefix(16)).replacingOccurrences(of: "T", with: " "))")
+                                 + (o.till.map { " · " + String(localized: "till \($0)") } ?? ""))
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                } header: {
+                    Text("Went over")
+                } footer: {
+                    Text("Two tills sold to the same customer while they were offline. Both sales are kept; settle the difference with the customer, or write it off.")
+                }
+            }
             if owed > 0.004 {
                 Section {
                     LabeledContent("Owed on accounts") {

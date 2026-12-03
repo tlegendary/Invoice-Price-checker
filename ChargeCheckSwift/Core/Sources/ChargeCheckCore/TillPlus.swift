@@ -874,3 +874,63 @@ public enum Overspends {
         return out.sorted { $0.at > $1.at }
     }
 }
+
+/// A customer's account that went past what it allowed, usually because two tills sold to the same customer while
+/// offline: points spent that they no longer had, or a tab taken over its limit. Both sales are kept; the owner decides.
+public struct AccountOverrun: Equatable, Identifiable, Sendable {
+    public enum Kind: String, Sendable { case points, tab }
+    public var id: String { kind.rawValue + "|" + customer + "|" + sale }
+    public var kind: Kind
+    /// The customer's id.
+    public var customer: String
+    /// The sale that went over.
+    public var sale: String
+    public var till: String?
+    /// Points below zero (for `.points`), or money over the tab limit in pounds (for `.tab`).
+    public var over: Double
+    public var at: String
+}
+
+public enum AccountOverruns {
+    /// Replays each customer's sales and tab payments in time order, like `CustomerMaths.balance`, and lists every
+    /// sale that spent points they didn't have or put money on the tab past its limit (to the penny).
+    public static func find(customers: [Customer], sales: [Sale], events: [CashEvent], loyalty: LoyaltySettings) -> [AccountOverrun] {
+        var out: [AccountOverrun] = []
+        for customer in customers {
+            let theirSales = sales.filter { $0.customer == customer.id }
+            let paid = events.filter { $0.kind == .tabPaid && $0.ref == customer.id }
+            guard !theirSales.isEmpty else { continue }
+            var steps: [(at: String, id: String, sale: Sale?, payment: CashEvent?)] =
+                theirSales.map { ($0.at, $0.id, $0, nil) } + paid.map { ($0.at, $0.id, nil, $0) }
+            steps.sort { ($0.at, $0.id) < ($1.at, $1.id) }
+            let limit = Pence(customer.tabLimit ?? 0) ?? .zero
+            var points = 0
+            var tab = Pence.zero
+            for step in steps {
+                if let payment = step.payment {
+                    tab = tab - (Pence(payment.amount) ?? .zero)
+                    continue
+                }
+                guard let sale = step.sale else { continue }
+                var spentPoints = 0
+                var addedTab = Pence.zero
+                for part in sale.payments {
+                    if part.kind == .tab { addedTab = addedTab + (Pence(part.amount) ?? .zero) }
+                    if part.kind == .points, loyalty.worth > 0 { spentPoints += Int((part.amount / loyalty.worth).rounded()) }
+                }
+                points -= spentPoints
+                if spentPoints > 0, points < 0 {
+                    out.append(AccountOverrun(kind: .points, customer: customer.id, sale: sale.id, till: sale.till,
+                                              over: Double(-points), at: sale.at))
+                }
+                points += CustomerMaths.pointsEarned(sale, perPound: loyalty.perPound)
+                tab = tab + addedTab
+                if addedTab.value > 0, tab.value > limit.value {
+                    out.append(AccountOverrun(kind: .tab, customer: customer.id, sale: sale.id, till: sale.till,
+                                              over: Pence(value: tab.value - limit.value).pounds, at: sale.at))
+                }
+            }
+        }
+        return out.sorted { $0.at > $1.at }
+    }
+}

@@ -19,6 +19,8 @@ struct InvoiceDetailView: View {
     @Query(sort: \StoredReport.savedAt, order: .reverse) private var reports: [StoredReport]
     @State private var editing: LineDraft?
     @State private var checkingDelivery = false
+    /// Show the money with VAT (what you hand over) or before VAT. Remembered for every invoice.
+    @AppStorage("totals.withVat") private var withVat = true
 
     private var job: InvoiceJob? { session.job(jobID) }
 
@@ -146,12 +148,15 @@ struct InvoiceDetailView: View {
     @ViewBuilder
     private func checkedContent(_ job: InvoiceJob, book: PriceBook) -> some View {
         let totals = InvoiceMaths.totals(job.draft, book: book, tolerance: AppData.tolerance)
+        // the same sums Reports keeps: what comes off before VAT, the VAT only on the items that had VAT, then what to pay
+        let pay = InvoiceMaths.historyEntry(job.draft, book: book, tolerance: AppData.tolerance).payment
         let missing = job.draft.lines.filter { $0.matchId == nil && !$0.excluded && !$0.noBase && $0.unit > 0 && !$0.desc.isEmpty }.count
         List {
             ShopQuestion(job: job)
             DuplicateQuestion(job: job)
             Section {
-                Hero(totals: totals, empty: job.draft.lines.isEmpty, message: job.message, sample: job.isSample, supplier: job.draft.supplier)
+                Hero(totals: totals, empty: job.draft.lines.isEmpty, message: job.message, sample: job.isSample, supplier: job.draft.supplier,
+                     pay: withVat ? pay.pay : pay.payNet, payWithVat: withVat)
             }
             Section("Invoice") {
                 LabeledContent("Supplier") {
@@ -219,23 +224,42 @@ struct InvoiceDetailView: View {
                 Text("Tick off what arrived. Anything short comes off what you pay and goes into the credit request.")
             }
 
-            Section("Totals") {
-                LabeledContent("Net", value: Money.format(totals.net, supplier: job.draft.supplier))
-                LabeledContent("VAT", value: Money.format(totals.vat, supplier: job.draft.supplier))
-                LabeledContent("Invoice total", value: Money.format(totals.total, supplier: job.draft.supplier))
-                if totals.excluded > 0 {
-                    LabeledContent("Missing or returned", value: Money.format(totals.excluded, supplier: job.draft.supplier))
+            Section {
+                Picker("Show", selection: $withVat) {
+                    Text("With VAT").tag(true)
+                    Text("Without VAT").tag(false)
                 }
-                if totals.over > 0.005 {
+                .pickerStyle(.segmented)
+                let m = { (value: Double) in Money.format(value, supplier: job.draft.supplier) }
+                if withVat {
+                    LabeledContent("Net", value: m(pay.net))
+                    LabeledContent("VAT", value: m(pay.vat))
+                    LabeledContent("Invoice total", value: m(pay.total))
+                } else {
+                    LabeledContent("Net", value: m(pay.net))
+                }
+                if pay.over > 0.004 {
                     LabeledContent("Overcharged") {
-                        Text(Money.format(totals.over, supplier: job.draft.supplier))
-                            .fontWeight(.bold)
-                            .foregroundStyle(.red)
+                        Text("−" + m(withVat ? pay.overWithVat : pay.over)).fontWeight(.bold).foregroundStyle(.red)
                     }
-                    LabeledContent("You should pay") {
-                        Text(Money.format(Money.round2(totals.total - totals.over - totals.overVat), supplier: job.draft.supplier))
-                            .fontWeight(.bold)
+                }
+                if pay.missing > 0.004 {
+                    LabeledContent("Missing or returned") {
+                        Text("−" + m(withVat ? Money.round2(pay.missing + pay.missingVat) : pay.missing)).foregroundStyle(.red)
                     }
+                }
+                if withVat && pay.less > 0.004 {
+                    // the VAT is worked out again on what's left, so it's clear where every penny went
+                    LabeledContent("Net after deductions", value: m(pay.payNet))
+                    LabeledContent("New VAT", value: m(pay.payVat))
+                }
+                LabeledContent(withVat ? "You should pay" : "You should pay (before VAT)") {
+                    Text(m(withVat ? pay.pay : pay.payNet)).fontWeight(.bold)
+                }
+                if pay.vatUnknown && pay.less > 0.004 {
+                    Label("This invoice doesn't show which items had VAT, so no VAT was taken off what came off. Set the VAT on each line so it's taken off only for items with VAT.", systemImage: "exclamationmark.triangle")
+                        .font(.footnote)
+                        .foregroundStyle(.orange)
                 }
                 if totals.totalKnown {
                     if totals.totalOk {
@@ -256,6 +280,8 @@ struct InvoiceDetailView: View {
                         }
                     }
                 }
+            } header: {
+                Text("Totals")
             }
             if !job.isSample {
                 Section {
@@ -555,6 +581,9 @@ struct Hero: View {
     let message: String
     let sample: Bool
     var supplier = ""
+    /// What to pay after taking off overcharges and anything missing (nil: don't show).
+    var pay: Double? = nil
+    var payWithVat = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -594,6 +623,13 @@ struct Hero: View {
                 Text(totals.under > 0.005 ? "You paid \(Money.format(totals.under, supplier: supplier)) less than your agreed prices." : "Nothing was charged above your agreed prices.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+            }
+            if !empty, let pay {
+                // shown from the moment the invoice is read, so you know what to hand over before you finish checking
+                Text(payWithVat ? "You should pay \(Money.format(pay, supplier: supplier))"
+                                : "You should pay \(Money.format(pay, supplier: supplier)) before VAT")
+                    .font(.subheadline.weight(.bold))
+                    .monospacedDigit()
             }
             if !empty && !message.isEmpty {
                 Text(message)
