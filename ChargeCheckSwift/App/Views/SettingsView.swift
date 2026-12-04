@@ -275,13 +275,7 @@ struct SettingsView: View {
                         Button("Test: add 5 free scans") {
                             store.addTestScans(5)
                         }
-                        Toggle("Test mode: use the free version", isOn: $store.testAsFree)
-                        Picker("Test: try the app as", selection: $store.testTier) {
-                            Text("What I bought").tag("")
-                            Text("Free").tag("free")
-                            Text("Scan packs").tag("packs")
-                            Text("Pro").tag("pro")
-                        }
+                        LabeledContent("Subscription", value: store.subscribedProductID ?? String(localized: "None"))
                         LabeledContent("Ads", value: ads.status)
                         LabeledContent("App Store", value: store.loadStatus)
                     }

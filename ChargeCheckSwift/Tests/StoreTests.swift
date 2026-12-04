@@ -104,10 +104,6 @@ final class StoreTests: XCTestCase {
         // a fresh start (or Restore purchases) finds it again
         let again = await makeStore()
         XCTAssertTrue(again.isSubscribed)
-        // test mode can pretend to be a free user
-        again.testAsFree = true
-        XCTAssertEqual(again.isSubscribed, !AppConfig.testBuild)
-        again.testAsFree = false
         // when it ends, the app is free again
         try session.expireSubscription(productIdentifier: Products.yearly)
         // the test server takes a moment to pass the news on (on the cloud Macs sometimes over 10 seconds)

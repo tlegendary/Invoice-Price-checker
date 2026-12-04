@@ -22,23 +22,15 @@ final class Store: ObservableObject {
     @Published private(set) var ledger: ScanLedger
     @Published private(set) var loadStatus = String(localized: "Not loaded yet")
     @Published private(set) var checkedEntitlements = false
-    /// Test mode only: behave as a free user even with a subscription.
-    @Published var testAsFree: Bool {
-        didSet { defaults.set(testAsFree, forKey: Keys.testAsFree) }
-    }
-
-    /// Test builds only: try the app as "free", "packs" or "pro" without buying ("" = what was really bought).
-    @Published var testTier: String {
-        didSet { defaults.set(testTier, forKey: Keys.testTier) }
-    }
 
     private let defaults: UserDefaults
     private var updates: Task<Void, Never>?
 
     private enum Keys {
         static let ledger = "scan.ledger"
-        static let testAsFree = "test.asFree"
-        static let testTier = "test.tier"
+        /// Old test switches ("unlock everything", "use the free version"). Removed on 4 Dec 2026 so the beta always
+        /// shows what was really bought; any value left from an older beta is cleared on start.
+        static let oldTestSwitches = ["test.asFree", "test.tier"]
     }
 
     init(defaults: UserDefaults = .standard) {
@@ -48,26 +40,31 @@ final class Store: ObservableObject {
         } else {
             ledger = ScanLedger()
         }
-        testAsFree = defaults.bool(forKey: Keys.testAsFree)
-        testTier = defaults.string(forKey: Keys.testTier) ?? ""
+        Keys.oldTestSwitches.forEach { defaults.removeObject(forKey: $0) }
         saveLedger()
     }
 
+    /// Only what was really bought: no switch in the app can turn Pro on or off. (The cloud's screenshot run may
+    /// start the simulator as free, packs or pro with a launch argument; that can't happen on a real iPhone.)
     var isSubscribed: Bool {
-        if AppConfig.testBuild {
-            if testTier == "pro" { return true }
-            if testTier == "free" || testTier == "packs" { return false }
-        }
-        return subscribedProductID != nil && !(AppConfig.testBuild && testAsFree)
+        if let tier = Self.screenshotTier { return tier == "pro" }
+        return subscribedProductID != nil
     }
+
+    private static let screenshotTier: String? = {
+        #if targetEnvironment(simulator)
+        let value = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)["test.tier"] as? String
+        return value?.isEmpty == false ? value : nil
+        #else
+        return nil
+        #endif
+    }()
 
     /// Free, scan packs (any pack bought, ever) or Pro (a subscription).
     var tier: Tier {
         if isSubscribed { return .pro }
-        if AppConfig.testBuild {
-            if testTier == "packs" { return .packs }
-            if testTier == "free" { return .free }
-        }
+        if Self.screenshotTier == "packs" { return .packs }
+        if Self.screenshotTier == "free" { return .free }
         return ledger.hasBought ? .packs : .free
     }
 
@@ -130,6 +127,16 @@ final class Store: ObservableObject {
                 active = plan
             }
         }
+        // straight after a purchase the list above can lag behind (seen in the sandbox): ask for each plan's latest
+        // transaction too, so a subscription that was just bought unlocks Pro at once
+        if active == nil {
+            for id in Products.plans + Array(Products.oldPlans.keys) {
+                guard let result = await Transaction.latest(for: id), case .verified(let transaction) = result,
+                      transaction.revocationDate == nil, (transaction.expirationDate ?? .distantPast) > Date() else { continue }
+                active = Products.plan(transaction.productID)
+                break
+            }
+        }
         subscribedProductID = active
         checkedEntitlements = true
     }
@@ -153,6 +160,11 @@ final class Store: ObservableObject {
             }
             await transaction.finish()
         } else {
+            // a subscription: unlock straight away from the verified purchase itself, then check the full list
+            if let plan = Products.plan(transaction.productID), transaction.revocationDate == nil,
+               (transaction.expirationDate ?? .distantFuture) > Date() {
+                subscribedProductID = plan
+            }
             await transaction.finish()
             await refresh()
         }
