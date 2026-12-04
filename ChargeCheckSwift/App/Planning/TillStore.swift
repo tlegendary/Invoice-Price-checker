@@ -356,12 +356,14 @@ final class TillStore: ObservableObject {
 
     @discardableResult
     func record(lines: [SaleLine], shop: String, payment: PaymentKind, tendered: Double?, split: [SalePayment]? = nil,
-                customer: String? = nil, approvedBy: String? = nil, voucher: String? = nil, context: ModelContext) -> Sale {
+                customer: String? = nil, approvedBy: String? = nil, voucher: String? = nil, tip: Double? = nil,
+                context: ModelContext) -> Sale {
         if training {
             // practice: nothing is saved, nothing comes off stock, no receipt number is used
             var practice = Sale(number: 0, shop: shop, at: Self.now(), lines: lines, payment: payment, tendered: tendered,
                                 cashier: cashier?.name, split: split, till: "T", customer: customer, approvedBy: approvedBy)
             practice.voucher = voucher
+            practice.tip = tip
             return practice
         }
         ensureCode()
@@ -371,6 +373,7 @@ final class TillStore: ObservableObject {
                         cashier: cashier?.name, split: split, till: code, customer: customer, approvedBy: approvedBy)
         var recorded = sale
         recorded.voucher = voucher
+        recorded.tip = (tip ?? 0) > 0.004 ? tip : nil
         return keep(recorded, shop: shop, lines: lines, approvedBy: approvedBy, context: context)
     }
 
@@ -667,6 +670,49 @@ final class TillStore: ObservableObject {
     private func storeParked() {
         if let data = try? JSONEncoder().encode(parked) { UserDefaults.standard.set(data, forKey: "till.parked") }
     }
+
+    // MARK: tables and open tabs (café / restaurant)
+
+    /// The tables, and what each open table has ordered. Kept on this device (like parked sales).
+    @Published private(set) var tables: [DiningTable] = TillStore.load("till.tables") ?? [] {
+        didSet { Self.store(tables, "till.tables") }
+    }
+    @Published private(set) var tabs: [OpenTab] = TillStore.load("till.tabs") ?? [] {
+        didSet { Self.store(tabs, "till.tabs") }
+    }
+
+    private static func load<T: Decodable>(_ key: String) -> T? {
+        UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(T.self, from: $0) }
+    }
+    private static func store<T: Encodable>(_ value: T, _ key: String) {
+        if let data = try? JSONEncoder().encode(value) { UserDefaults.standard.set(data, forKey: key) }
+    }
+
+    func saveTable(_ table: DiningTable) {
+        if let i = tables.firstIndex(where: { $0.id == table.id }) { tables[i] = table } else { tables.append(table) }
+    }
+
+    /// Only a table with nothing open on it can be removed.
+    func removeTable(_ id: String) {
+        guard !tabs.contains(where: { $0.table == id }) else { return }
+        tables.removeAll { $0.id == id }
+    }
+
+    func tab(on table: String) -> OpenTab? { tabs.first { $0.table == table } }
+
+    func openTab(table: String, shop: String, covers: Int) -> OpenTab {
+        if let open = tab(on: table) { return open }
+        let new = OpenTab(shop: shop, table: table, covers: max(1, covers), openedAt: Self.now(), openedBy: cashier?.name)
+        tabs.append(new)
+        return new
+    }
+
+    func saveTab(_ tab: OpenTab) {
+        if let i = tabs.firstIndex(where: { $0.id == tab.id }) { tabs[i] = tab } else { tabs.append(tab) }
+    }
+
+    /// The table has paid (or was cleared with nothing on it).
+    func closeTab(_ id: String) { tabs.removeAll { $0.id == id } }
 
     // MARK: customers and gift cards
 

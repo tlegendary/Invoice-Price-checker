@@ -206,6 +206,9 @@ public struct Sale: Codable, Equatable, Identifiable, Sendable {
     public var approvedBy: String?
     /// A money-off voucher used on the sale.
     public var voucher: String?
+    /// A tip added on the card machine on top of the bill. It belongs to the staff: it isn't takings, isn't in the
+    /// payments above (so the bill, VAT and refunds are unchanged) and is never refunded.
+    public var tip: Double?
 
     public init(id: String = UUID().uuidString, number: Int, shop: String, at: String, lines: [SaleLine], payment: PaymentKind,
                 tendered: Double? = nil, refundOf: String? = nil, cashier: String? = nil, split: [SalePayment]? = nil,
@@ -258,6 +261,8 @@ public struct SalesSummary: Equatable, Sendable {
     public var byPayment: [PaymentKind: Double]
     /// Gift cards sold (money taken for them, not takings: they're takings when they're spent).
     public var giftSold: Double = 0
+    /// Tips taken on the card machine on top of the bills (for the staff; not takings).
+    public var tips: Double = 0
     /// What the goods sold cost, before VAT, over lines whose cost is known.
     public var cogs: Double = 0
     /// Net sales of the lines whose cost is known: the part the profit is about.
@@ -323,11 +328,13 @@ public enum SaleMaths {
             }
         }
         let margin: Double? = abs(costedNet) > 0.005 ? (profit / costedNet * 1000).rounded() / 10 : nil
-        return SalesSummary(sales: sales.filter { $0.refundOf == nil }.count, refunds: sales.filter { $0.refundOf != nil }.count,
+        var summary = SalesSummary(sales: sales.filter { $0.refundOf == nil }.count, refunds: sales.filter { $0.refundOf != nil }.count,
                             takings: Money.round2(takings), vat: Money.round2(vatTotal), net: Money.round2(takings - vatTotal),
                             profit: Money.round2(profit), margin: margin, unknownCost: unknown,
                             byPayment: byPayment.mapValues { Money.round2($0) }, giftSold: Money.round2(giftSold),
                             cogs: Money.round2(costedNet - profit), costedNet: Money.round2(costedNet))
+        summary.tips = sales.filter { $0.refundOf == nil }.pennySum { $0.tip ?? 0 }
+        return summary
     }
 
     /// The refund of a whole sale: the same lines with the quantities taken back, same payment.
@@ -730,6 +737,8 @@ public struct DayReport: Codable, Equatable, Identifiable, Sendable {
     public var points: Double?
     /// Gift cards sold, and tabs paid off (in cash: in `expected`).
     public var giftSold: Double?
+    /// Tips taken on the card machine on top of the bills (for the staff; not takings or cash).
+    public var tips: Double?
     public var tabPaid: Double?
     /// Deposits taken on layaways (cash ones are in `expected`), and layaways collected (paid by earlier deposits).
     public var deposits: Double?
@@ -759,7 +768,7 @@ public enum CashDay {
             if event.card != true { depositCash += event.amount }
         }
         func opt(_ v: Double?) -> Double? { guard let v, abs(v) > 0.004 else { return nil }; return v }
-        return DayReport(id: UUID().uuidString, number: number, shop: shop, from: since, to: to, sales: summary.sales, refunds: summary.refunds,
+        var report = DayReport(id: UUID().uuidString, number: number, shop: shop, from: since, to: to, sales: summary.sales, refunds: summary.refunds,
                          takings: summary.takings, vat: summary.vat, profit: summary.profit, cash: cash,
                          card: summary.byPayment[.card] ?? 0, other: summary.byPayment[.other] ?? 0,
                          float: float, paidIn: paidIn, paidOut: paidOut,
@@ -767,6 +776,8 @@ public enum CashDay {
                          till: till, tab: opt(summary.byPayment[.tab]), gift: opt(summary.byPayment[.gift]),
                          points: opt(summary.byPayment[.points]), giftSold: opt(summary.giftSold), tabPaid: opt(tabAll),
                          deposits: opt(Money.round2(depositAll)), layaway: opt(summary.byPayment[.layaway]))
+        report.tips = opt(summary.tips)
+        return report
     }
 
     public static func text(_ report: DayReport, shopName: String, currency: String) -> String {
@@ -779,7 +790,7 @@ public enum CashDay {
                      CoreText.t("Cash") + ": " + m(report.cash), CoreText.t("Card") + ": " + m(report.card), CoreText.t("Other") + ": " + m(report.other)]
         for (key, value) in [("On account", report.tab), ("Gift card", report.gift), ("Points", report.points),
                              ("Gift cards sold", report.giftSold), ("Tabs paid", report.tabPaid),
-                             ("Layaway deposits", report.deposits), ("Deposits paid", report.layaway)] {
+                             ("Layaway deposits", report.deposits), ("Deposits paid", report.layaway), ("Card tips", report.tips)] {
             if let value { lines.append(CoreText.t(key) + ": " + m(value)) }
         }
         lines += ["",

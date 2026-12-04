@@ -1196,6 +1196,35 @@
         }
       }
     },
+    "%@ · %lld people": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld أشخاص"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld کەس"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld Personen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld personnes"
+          }
+        }
+      }
+    },
     "%@ · 1 item": {
       "extractionState": "manual",
       "localizations": {
@@ -2516,6 +2545,64 @@
         }
       }
     },
+    "%lld people": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld أشخاص"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld کەس"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Personen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld personnes"
+          }
+        }
+      }
+    },
+    "%lld people · %lld min": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld أشخاص · %2$lld د"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld کەس · %2$lld خولەک"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld Personen · %2$lld Min."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld personnes · %2$lld min"
+          }
+        }
+      }
+    },
     "%lld photos couldn't be opened.": {
       "localizations": {
         "ar": {
@@ -2887,6 +2974,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld scans restants"
+          }
+        }
+      }
+    },
+    "%lld seats": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld مقاعد"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld کورسی"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Plätze"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld places"
           }
         }
       }
@@ -5032,6 +5148,35 @@
         }
       }
     },
+    "A tip goes on the card machine on top of the bill. It's for the staff: it isn't counted as takings and is never refunded.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُضاف البقشيش على جهاز البطاقة فوق الفاتورة. وهو للموظفين: لا يُحسب ضمن الإيرادات ولا يُسترد أبداً."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بەخشیش لەسەر ئامێری کارت سەرباری حیساب زیاد دەکرێت. بۆ کارمەندانە: وەک داهات ناژمێردرێت و هەرگیز ناگەڕێندرێتەوە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trinkgeld kommt am Kartenterminal zur Rechnung dazu. Es gehört dem Personal: Es zählt nicht zum Umsatz und wird nie erstattet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le pourboire s'ajoute sur le terminal de carte en plus de l'addition. Il revient au personnel : il n'est pas compté dans les recettes et n'est jamais remboursé."
+          }
+        }
+      }
+    },
     "A year": {
       "extractionState": "manual",
       "localizations": {
@@ -6095,6 +6240,35 @@
         }
       }
     },
+    "Add a table": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة طاولة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زیادکردنی مێز"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tisch hinzufügen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une table"
+          }
+        }
+      }
+    },
     "Add a voucher": {
       "extractionState": "manual",
       "localizations": {
@@ -6582,6 +6756,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajoutez vos magasins dans Réglages › Magasins et choisissez un magasin quand vous scannez. Les chiffres de chaque magasin apparaissent alors ici côte à côte."
+          }
+        }
+      }
+    },
+    "Add your tables, then tap one to start its order. Send each course to the kitchen and take payment when they're done.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف طاولاتك، ثم اضغط على واحدة لبدء طلبها. أرسل كل طبق إلى المطبخ وخذ الدفع عند الانتهاء."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مێزەکانت زیاد بکە، پاشان دەست لە یەکێکیان بدە بۆ دەستپێکردنی داواکاری. هەر خولێک بنێرە بۆ مەتبەخ و لە کۆتاییدا پارە وەربگرە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügen Sie Ihre Tische hinzu und tippen Sie auf einen, um die Bestellung zu beginnen. Senden Sie jeden Gang an die Küche und kassieren Sie am Ende."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez vos tables, puis touchez-en une pour commencer sa commande. Envoyez chaque plat en cuisine et encaissez à la fin."
           }
         }
       }
@@ -9570,6 +9773,35 @@
         }
       }
     },
+    "Bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الفاتورة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حیساب"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechnung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Addition"
+          }
+        }
+      }
+    },
     "Billed %@, only %@ arrived": {
       "extractionState": "manual",
       "localizations": {
@@ -10667,6 +10899,35 @@
         }
       }
     },
+    "Card tips": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بقشيش البطاقة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بەخشیشی کارت"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trinkgeld per Karte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pourboires par carte"
+          }
+        }
+      }
+    },
     "Cash": {
       "extractionState": "manual",
       "localizations": {
@@ -11472,6 +11733,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modifie tous les écrans d'un coup, et vos rapports utilisent votre couleur. Le texte plus grand ne descend jamais sous la taille de texte de votre iPhone."
+          }
+        }
+      }
+    },
+    "Charge on the card machine": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ على جهاز البطاقة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بڕی سەر ئامێری کارت"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am Kartenterminal belasten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À débiter sur le terminal"
           }
         }
       }
@@ -16467,6 +16757,35 @@
         }
       }
     },
+    "Desserts": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحلويات"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شیرینی"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desserts"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desserts"
+          }
+        }
+      }
+    },
     "Difference": {
       "extractionState": "manual",
       "localizations": {
@@ -18478,6 +18797,35 @@
         }
       }
     },
+    "Finish this sale first": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكمل هذا البيع أولاً"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سەرەتا ئەم فرۆشتنە تەواو بکە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erst diesen Verkauf abschließen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminez d'abord cette vente"
+          }
+        }
+      }
+    },
     "Float": {
       "extractionState": "manual",
       "localizations": {
@@ -20313,6 +20661,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Combien de kg"
+          }
+        }
+      }
+    },
+    "How many people?": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كم عدد الأشخاص؟"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چەند کەس؟"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie viele Personen?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combien de personnes ?"
           }
         }
       }
@@ -24295,6 +24672,35 @@
         }
       }
     },
+    "Mains": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأطباق الرئيسية"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خواردنی سەرەکی"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hauptgerichte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plats"
+          }
+        }
+      }
+    },
     "Make a PDF": {
       "localizations": {
         "ar": {
@@ -28220,6 +28626,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pas encore de fournisseurs"
+          }
+        }
+      }
+    },
+    "No tables yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد طاولات بعد"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هێشتا مێز نییە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Tische"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas encore de tables"
           }
         }
       }
@@ -34283,6 +34718,35 @@
         }
       }
     },
+    "Person %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشخص %lld"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کەسی %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Person %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personne %lld"
+          }
+        }
+      }
+    },
     "Phone": {
       "extractionState": "manual",
       "localizations": {
@@ -34593,6 +35057,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plus %@ de TVA. Chaque ligne vérifiée deux fois."
+          }
+        }
+      }
+    },
+    "Plus a %@ tip on the card machine: charge %@ by card.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بالإضافة إلى بقشيش %1$@ على جهاز البطاقة: اخصم %2$@ بالبطاقة."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سەرباری بەخشیشی %1$@ لەسەر ئامێری کارت: %2$@ بە کارت وەربگرە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus %1$@ Trinkgeld am Kartenterminal: %2$@ per Karte belasten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus un pourboire de %1$@ sur le terminal : débitez %2$@ par carte."
           }
         }
       }
@@ -38250,6 +38743,35 @@
         }
       }
     },
+    "Remove this table": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة هذه الطاولة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لابردنی ئەم مێزە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Tisch entfernen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer cette table"
+          }
+        }
+      }
+    },
     "Rename": {
       "localizations": {
         "ar": {
@@ -39450,6 +39972,35 @@
         }
       }
     },
+    "Save to table": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ على الطاولة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پاشەکەوت لەسەر مێز"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am Tisch speichern"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder sur la table"
+          }
+        }
+      }
+    },
     "Saved in Reports": {
       "localizations": {
         "ar": {
@@ -40625,6 +41176,35 @@
         }
       }
     },
+    "Send %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال %@"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ناردنی %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ senden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer %@"
+          }
+        }
+      }
+    },
     "Send %lld problem reports": {
       "extractionState": "manual",
       "localizations": {
@@ -40766,6 +41346,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Envoyez-la par WhatsApp, SMS ou e-mail, puis touchez Je l'ai envoyée. Une fois la facture vérifiée, comparez-la ici."
+          }
+        }
+      }
+    },
+    "Send now": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال الآن"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ئێستا بنێرە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt senden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer maintenant"
           }
         }
       }
@@ -41026,6 +41635,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Envoyer ce résumé"
+          }
+        }
+      }
+    },
+    "Sent": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُرسل"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نێردرا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesendet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyé"
           }
         }
       }
@@ -42844,6 +43482,64 @@
         }
       }
     },
+    "Split %lld ways": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقسيم على %lld"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دابەشکردن بۆ %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durch %lld teilen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager en %lld"
+          }
+        }
+      }
+    },
+    "Split the bill": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقسيم الفاتورة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دابەشکردنی حیساب"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechnung teilen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partager l'addition"
+          }
+        }
+      }
+    },
     "Spreadsheet for this quarter": {
       "extractionState": "manual",
       "localizations": {
@@ -43388,6 +44084,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Commencée avec vos achats habituels chez eux. Modifiez les quantités, ou mettez-en une à 0 pour l'exclure."
+          }
+        }
+      }
+    },
+    "Starters": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المقبلات"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خواردنی سەرەتا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorspeisen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrées"
           }
         }
       }
@@ -44855,6 +45580,93 @@
         }
       }
     },
+    "Table": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طاولة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مێز"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tisch"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table"
+          }
+        }
+      }
+    },
+    "Table %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طاولة %lld"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مێزی %lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tisch %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table %lld"
+          }
+        }
+      }
+    },
+    "Tables": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الطاولات"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مێزەکان"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tische"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tables"
+          }
+        }
+      }
+    },
     "Tabs paid": {
       "extractionState": "manual",
       "localizations": {
@@ -44996,6 +45808,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retirer des articles d'une vente"
+          }
+        }
+      }
+    },
+    "Take payment": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أخذ الدفع"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وەرگرتنی پارە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kassieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encaisser"
+          }
+        }
+      }
+    },
+    "Take payment, park it or clear the basket before opening a table.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خذ الدفع أو أوقف البيع مؤقتاً أو أفرغ السلة قبل فتح طاولة."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پێش کردنەوەی مێز، پارە وەربگرە، فرۆشتنەکە ڕابگرە یان سەبەتەکە بەتاڵ بکە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kassieren, parken oder Warenkorb leeren, bevor Sie einen Tisch öffnen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encaissez, mettez en attente ou videz le panier avant d'ouvrir une table."
           }
         }
       }
@@ -47178,6 +48048,35 @@
         }
       }
     },
+    "The shares add up exactly to the bill. Take each one as its own payment on the next screen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجموع الحصص يساوي الفاتورة تماماً. خذ كل حصة كدفعة منفصلة في الشاشة التالية."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بەشەکان ڕێک کۆی حیسابەکە دەکەن. لە شاشەی دواتر هەر یەکێک وەک پارەدانێکی جیا وەربگرە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anteile ergeben genau die Rechnung. Kassieren Sie jeden auf dem nächsten Bildschirm als eigene Zahlung."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les parts font exactement le total. Encaissez chacune comme un paiement séparé à l'écran suivant."
+          }
+        }
+      }
+    },
     "The supplier billed me twice – keep both": {
       "extractionState": "manual",
       "localizations": {
@@ -48390,6 +49289,35 @@
         }
       }
     },
+    "This table has an order open. Take payment first.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لهذه الطاولة طلب مفتوح. خذ الدفع أولاً."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ئەم مێزە داواکارییەکی کراوەی هەیە. سەرەتا پارە وەربگرە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An diesem Tisch ist eine Bestellung offen. Zuerst kassieren."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette table a une commande en cours. Encaissez d'abord."
+          }
+        }
+      }
+    },
     "This tax year": {
       "extractionState": "manual",
       "localizations": {
@@ -49081,6 +50009,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nombre d'utilisations"
+          }
+        }
+      }
+    },
+    "Tip": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بقشيش"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بەخشیش"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trinkgeld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pourboire"
           }
         }
       }

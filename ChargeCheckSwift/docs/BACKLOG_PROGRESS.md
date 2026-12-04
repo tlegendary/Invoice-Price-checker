@@ -221,3 +221,8 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏸ needs Ramyar's de
   Invoice total, −Overcharged (incl. its VAT), −Missing, Net after deductions, New VAT, You should pay. Without VAT:
   Net, −Overcharged, You should pay (before VAT). Toggle remembered. "You should pay" shows from the moment the
   invoice is read (also on the result card). Fixes: missing/returned items weren't taken off "You should pay" here.
+- 4 Dec — CC-017 hospitality: Core `Hospitality` (tables, open tabs, send only what's new to the kitchen by course,
+  even split to the penny, tips rounded) + `Sale.tip` (on the card machine on top of the bill: not takings, not in the
+  payments, never refunded; shown as "Card tips" on the Z report). Till › Tables: table grid (free / open, total,
+  people, minutes), start an order, Send (now / drinks / starters / mains / desserts), Save to table, Bill with tip and
+  split. Not yet: tables shared between devices (kept on the device that opened them, like parked sales).
