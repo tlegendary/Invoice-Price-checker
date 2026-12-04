@@ -322,7 +322,22 @@ struct CustomerDetail: View {
                         Button {
                             opened = sale
                         } label: {
-                            LabeledContent(SalesText.time(sale.at) + " · #" + till.number(sale), value: Money.format(sale.total))
+                            LabeledContent {
+                                VStack(alignment: .trailing, spacing: 2) {
+                                    Text(Money.format(sale.total))
+                                    if till.options.loyaltyOn {
+                                        let change = CustomerMaths.pointsChange(sale, loyalty: till.options.loyalty)
+                                        if change.earned > 0 || change.spent > 0 {
+                                            Text([change.earned > 0 ? "+\(change.earned)" : nil, change.spent > 0 ? "−\(change.spent)" : nil]
+                                                .compactMap { $0 }.joined(separator: " ") + " " + String(localized: "points"))
+                                                .font(.caption)
+                                                .foregroundStyle(change.spent > 0 ? Color.orange : Color.green)
+                                        }
+                                    }
+                                }
+                            } label: {
+                                Text(SalesText.time(sale.at) + " · #" + till.number(sale))
+                            }
                         }
                         .foregroundStyle(.primary)
                     }

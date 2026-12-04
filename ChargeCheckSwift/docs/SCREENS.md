@@ -15,7 +15,7 @@ live inside these, so nobody faces 80 screens at once.
 | Stock: counts, transfers between shops | Stock › Stocktake, In transit | ✅ |
 | Purchasing: suppliers, orders, receiving | Suppliers tab, Make an order, deliveries in parts | ✅ |
 | Invoices: capture, check, matching, discrepancies | Invoices tab, invoice detail, credit notes, statements | ✅ |
-| Customers: profiles, history, loyalty | Till › customers, gift cards | 🟡 (loyalty screen) |
+| Customers: profiles, history, loyalty | Till › customers: profile, history with points earned and spent per sale, gift cards | ✅ |
 | Reports: sales, margins, stock, payments, VAT | Reports, Till › Sales (profit, low margins) | ✅ |
 | Payments: card machines, reconciliation | More › Card payments | 🟡 (live providers need merchant accounts) |
 | Security: roles, PINs, approvals, audit | Staff PINs, manager approval, History of changes | ✅ (supervisor role later) |
