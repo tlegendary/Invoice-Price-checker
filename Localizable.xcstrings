@@ -36910,6 +36910,35 @@
         }
       }
     },
+    "Print %lld waiting receipts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "طباعة %lld إيصالات بالانتظار"
+          }
+        },
+        "ckb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "چاپکردنی %lld پسوڵەی چاوەڕوان"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld wartende Belege drucken"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imprimer %lld tickets en attente"
+          }
+        }
+      }
+    },
     "Print a test receipt" : {
       "extractionState" : "manual",
       "localizations" : {
