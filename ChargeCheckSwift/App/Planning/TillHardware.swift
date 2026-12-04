@@ -52,6 +52,18 @@ final class ReceiptPrinter: NSObject, ObservableObject {
     /// The last problem, in words for the shop (nil: fine).
     @Published var problem: String?
     @Published private(set) var busy = false
+    /// Receipts waiting to print, kept until the printer has taken them (so a printer that's off or out of paper
+    /// never loses one). Saved, so they survive closing the app.
+    @Published private(set) var jobs: PrintQueue = ReceiptPrinter.savedJobs() {
+        didSet { if let data = try? JSONEncoder().encode(jobs) { UserDefaults.standard.set(data, forKey: Self.jobsKey) } }
+    }
+    private static let jobsKey = "till.printQueue"
+    private static func savedJobs() -> PrintQueue {
+        UserDefaults.standard.data(forKey: jobsKey).flatMap { try? JSONDecoder().decode(PrintQueue.self, from: $0) } ?? PrintQueue()
+    }
+    /// The job being sent now, and whether to open the drawer with it (only at the sale itself, never on a retry).
+    private var current: String?
+    private var drawerWith: String?
 
     struct FoundPrinter: Identifiable, Equatable {
         let id: UUID
@@ -75,16 +87,59 @@ final class ReceiptPrinter: NSObject, ObservableObject {
 
     // MARK: what the till asks for
 
-    func print(_ text: String, openDrawer: Bool) {
-        let picture = ReceiptImage.bitmap(text, width: settings.width)
+    /// Prints a receipt through the queue. `source` is what it's for (a sale's id): printing the same sale again
+    /// after it printed makes a copy marked COPY, so it can't pass for a second sale.
+    func print(_ text: String, openDrawer: Bool, source: String? = nil) {
+        let at = ISO8601DateFormatter().string(from: Date())
+        if let source, let done = jobs.jobs.first(where: { $0.source == source && $0.state == .printed }) {
+            if let copy = jobs.reprint(done.id, at: at) { jobs = jobs; _ = copy }
+        } else {
+            let job = PrintJob(kind: .receipt, source: source ?? UUID().uuidString, text: text, at: at)
+            if jobs.add(job), openDrawer { drawerWith = job.id }
+        }
+        pump()
+    }
+
+    /// Sends the next waiting receipt, if the printer isn't busy.
+    func pump() {
+        guard !busy, settings.kind != .none, let job = jobs.next else { return }
+        let picture = ReceiptImage.bitmap(job.text, width: settings.width)
         guard picture.height > 0 else {
+            // can't be drawn, so trying again won't help: put it straight with the ones waiting for a person
+            for _ in 0..<PrintQueue.maxAttempts { jobs.failed(job.id, error: "draw") }
             problem = String(localized: "The receipt couldn't be drawn for the printer.")
             return
         }
-        send(EscPos.receipt(width: picture.width, height: picture.height, pixels: picture.pixels, openDrawer: openDrawer && settings.drawer))
+        current = job.id
+        let drawer = drawerWith == job.id && settings.drawer
+        drawerWith = nil
+        send(EscPos.receipt(width: picture.width, height: picture.height, pixels: picture.pixels, openDrawer: drawer))
     }
 
-    func openDrawer() { send(EscPos.openDrawer) }
+    /// Receipts that failed three times wait for a person: this tries them (and anything waiting) again.
+    func retry() {
+        for job in jobs.failedJobs { _ = jobs.reprint(job.id, at: ISO8601DateFormatter().string(from: Date())) }
+        pump()
+    }
+
+    /// The printer took the job, or didn't.
+    private func finished(_ job: String?, _ ok: Bool, _ message: String? = nil) {
+        guard let id = job, id == current else { return }   // a drawer kick or a test isn't a queued job
+        current = nil
+        if ok {
+            jobs.printed(id)
+            jobs.trim(before: ISO8601DateFormatter().string(from: Date().addingTimeInterval(-7 * 86_400)))
+            pump()
+        } else {
+            jobs.failed(id, error: message ?? "")
+        }
+    }
+
+    /// Opens the drawer on its own (not while a receipt is being sent: that one carries the drawer kick itself).
+    func openDrawer() {
+        guard !busy else { return }
+        send(EscPos.openDrawer)
+    }
 
     func testPrint() {
         print(String(localized: "ChargeCheck test receipt") + "\n" + "English · العربية · کوردی · Deutsch · Français\n£1.23 €4.56\n\n" + String(localized: "The printer works."),
@@ -109,7 +164,11 @@ final class ReceiptPrinter: NSObject, ObservableObject {
 
     private func sendNetwork(_ bytes: [UInt8]) {
         let host = settings.host.trimmingCharacters(in: .whitespaces)
-        guard !host.isEmpty, let port = NWEndpoint.Port(rawValue: UInt16(clamping: settings.port)) else { return }
+        let job = current
+        guard !host.isEmpty, let port = NWEndpoint.Port(rawValue: UInt16(clamping: settings.port)) else {
+            finished(job, false, "no address")
+            return
+        }
         busy = true
         let connection = NWConnection(host: NWEndpoint.Host(host), port: port, using: .tcp)
         let timeout = DispatchWorkItem { [weak self] in
@@ -117,6 +176,7 @@ final class ReceiptPrinter: NSObject, ObservableObject {
             Task { @MainActor in
                 self?.busy = false
                 self?.problem = String(localized: "The printer at \(host) didn't answer. Check it's on and on the same Wi-Fi.")
+                self?.finished(job, false, "timeout")
             }
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 8, execute: timeout)
@@ -130,6 +190,7 @@ final class ReceiptPrinter: NSObject, ObservableObject {
                     Task { @MainActor in
                         self?.busy = false
                         if error != nil { self?.problem = String(localized: "The receipt didn't reach the printer.") }
+                        self?.finished(job, error == nil, error.map { "\($0)" })
                     }
                 })
             case .failed:
@@ -138,6 +199,7 @@ final class ReceiptPrinter: NSObject, ObservableObject {
                 Task { @MainActor in
                     self?.busy = false
                     self?.problem = String(localized: "The printer at \(host) didn't answer. Check it's on and on the same Wi-Fi.")
+                    self?.finished(job, false, "failed")
                 }
             default:
                 break
@@ -203,6 +265,7 @@ final class ReceiptPrinter: NSObject, ObservableObject {
         queue = []
         busy = false
         problem = message
+        finished(current, false, message)
     }
 
     private func flush() {
@@ -215,6 +278,7 @@ final class ReceiptPrinter: NSObject, ObservableObject {
             if !noReply { return }   // the next piece after the printer says it got this one
         }
         busy = false
+        finished(current, true)
     }
 }
 

@@ -271,7 +271,12 @@ struct TillView: View {
         .onReceive(ticker) { _ in
             Task { await till.sync(context: context) }
         }
-        .onChange(of: phase) { if phase == .active { Task { await till.sync(context: context) } } }
+        .onChange(of: phase) {
+            if phase == .active {
+                Task { await till.sync(context: context) }
+                printer.pump()   // anything that didn't print while the app was away
+            }
+        }
         .onChange(of: basket) { pushScreen() }
         .onChange(of: basketOff) { pushScreen() }
     }
@@ -503,6 +508,12 @@ struct TillView: View {
                             } label: { Label("Open the drawer", systemImage: "tray") }
                         }
                         Button { showDay = true } label: { Label("End of day", systemImage: "lock.rectangle.stack") }
+                        let waiting = printer.jobs.waiting + printer.jobs.failedJobs.count
+                        if waiting > 0 {
+                            Button { printer.retry() } label: {
+                                Label(String(localized: "Print \(waiting) waiting receipts"), systemImage: "printer.dotmatrix")
+                            }
+                        }
                     }
                     if till.parked.contains(where: { $0.shop == (shop ?? "") }) {
                         Button { recalling = true } label: { Label("Parked sales", systemImage: "pause.circle") }
@@ -1197,7 +1208,7 @@ struct TillView: View {
         let hadCash = sale.payments.contains { $0.kind == .cash }
         if printer.settings.isSet {
             if printer.settings.autoPrint {
-                printer.print(TillReceipt.text(sale), openDrawer: hadCash)
+                printer.print(TillReceipt.text(sale), openDrawer: hadCash, source: sale.id)
             } else if hadCash && printer.settings.drawer {
                 printer.openDrawer()
             }
@@ -1675,7 +1686,7 @@ struct ReceiptButtons: View {
             .buttonStyle(.bordered)
             Button {
                 if printer.settings.isSet {
-                    printer.print(text, openDrawer: false)
+                    printer.print(text, openDrawer: false, source: sale.id)
                 } else {
                     Printing.printText(text, title: String(localized: "Receipt"))
                 }
