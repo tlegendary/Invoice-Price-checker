@@ -1,6 +1,6 @@
-commit: ab1a61b0db01db3a3690baea09414756c9c7415e
-result: success
-when: Thu Dec  3 00:35:40 UTC 2026
+commit: 214c4f5cb764f2eef647862a3441a933724576f9
+result: failure
+when: Fri Dec  4 09:40:04 UTC 2026
 
 ⚙️  Generating plists...
 ⚙️  Generating project...
@@ -71,5 +71,127 @@ stringsdata files:       87
 126 |                 connection.send(content: Data(bytes), completion: .contentProcessed { error in
 132 |                         if error != nil { self?.problem = String(localized: "The receipt didn't reach the printer.") }
 Language sweep: 0 screens stopped
-Backups ChargeCheck-backup.json Exports Till  /Users/runner/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Data/Application/3C04C3CB-69D8-465B-8C1F-8F622F1B3544/Documents/Backups: ChargeCheck-2026-12-03.json  /Users/runner/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Data/Application/3C04C3CB-69D8-465B-8C1F-8F622F1B3544/Documents/Exports: demo-credit.pdf demo-prices.pdf demo-report.pdf  /Users/runner/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Data/Appl
-/tmp/shot-1-first-open.png /tmp/shot-10-check-free.png /tmp/shot-11-export.png /tmp/shot-12-price-history.png /tmp/shot-13-reports-before-vat.png /tmp/shot-14-invoice-credit.png /tmp/shot-15-invoice-credit-asked.png /tmp/shot-16-photo-dark.png /tmp/shot-2-prices.png /tmp/shot-20-ar-settings.png /tmp/shot-21-ckb-reports.png /tmp/shot-22-de-sample.png /tmp/shot-23-fr-prices.png /tmp/shot-24-ckb-check.png /tmp/shot-3-reports.png /tmp/shot-30-suppliers.png /tmp/shot-31-supplier-detail.png /tmp/shot-32-ckb-suppliers.png /tmp/shot-33-supplier-detail-receipt.png /tmp/shot-4-settings.png /tmp/shot-40-home.png /tmp/shot-41-more.png /tmp/shot-42-recently-deleted.png /tmp/shot-43-history.png /tmp/shot-44-ar-home.png /tmp/shot-5-prices-dark-blue.png /tmp/shot-50-free-home.png /tmp/shot-51-free-more.png /tmp/shot-52-free-supplier.png /tmp/shot-53-pack-reports.png /tmp/shot-54-pro-supplier.png /tmp/shot-55-plans.png /tmp/shot-60-shops-home-all.png /tmp/shot-61-shops-home-one.png /tmp/shot-62-shops-suppliers-one.png /tmp/shot-63-shops-reports-one.png /tmp/shot-7-sample-invoice.png /tmp/shot-8-sample-sideways.png /tmp/shot-L-ar-check-dark.png /tmp/shot-L-ar-check.png /tmp/shot-L-ar-home-dark.png /tmp/shot-L-ar-home.png /tmp/shot-L-ar-more-dark.png /tmp/shot-L-ar-more.png /tmp/shot-L-ar-prices-dark.png /tmp/shot-L-ar-prices.png /tmp/shot-L-ar-reports-dark.png /tmp/shot-L-ar-reports.png /tmp/shot-L-ar-settings-dark.png /tmp/shot-L-ar-settings.png /tmp/shot-L-ar-suppliers-dark.png /tmp/shot-L-ar-suppliers.png /tmp/shot-L-ckb-check.png /tmp/shot-L-ckb-home.png /tmp/shot-L-ckb-more.png /tmp/shot-L-ckb-prices.png /tmp/shot-L-ckb-reports.png /tmp/shot-L-ckb-settings.png /tmp/shot-L-ckb-suppliers.png /tmp/shot-L-de-check.png /tmp/shot-L-de-home.png /tmp/shot-L-de-more.png /tmp/shot-L-de-prices.png /tmp/shot-L-de-reports.png /tmp/shot-L-de-settings.png /tmp/shot-L-de-suppliers.png /tmp/shot-L-en-check-long.png /tmp/shot-L-en-check.png /tmp/shot-L-en-home-long.png /tmp/shot-L-en-home.png /tmp/shot-L-en-more-long.png /tmp/shot-L-en-more.png /tmp/shot-L-en-prices-long.png /tmp/shot-L-en-prices.png /tmp/shot-L-en-reports-long.png /tmp/shot-L-en-reports.png /tmp/shot-L-en-settings-long.png /tmp/shot-L-en-settings.png /tmp/shot-L-en-suppliers-long.png /tmp/shot-L-en-suppliers.png /tmp/shot-L-fr-check.png /tmp/shot-L-fr-home.png /tmp/shot-L-fr-more.png /tmp/shot-L-fr-prices.png /tmp/shot-L-fr-reports.png /tmp/shot-L-fr-settings.png /tmp/shot-L-fr-suppliers.png 
+Backups ChargeCheck-backup.json Exports Till  /Users/runner/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Data/Application/03D1E90A-FBF3-4088-8568-E2521EF025D6/Documents/Backups: ChargeCheck-2026-12-04.json  /Users/runner/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Data/Application/03D1E90A-FBF3-4088-8568-E2521EF025D6/Documents/Exports: demo-credit.pdf demo-prices.pdf demo-report.pdf  /Users/runner/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Data/Appl
+/tmp/shot-1-first-open.png /tmp/shot-10-check-free.png /tmp/shot-11-export.png /tmp/shot-12-price-history.png /tmp/shot-13-reports-before-vat.png /tmp/shot-14-invoice-credit.png /tmp/shot-15-invoice-credit-asked.png /tmp/shot-16-photo-dark.png /tmp/shot-2-prices.png /tmp/shot-20-ar-settings.png /tmp/shot-21-ckb-reports.png /tmp/shot-22-de-sample.png /tmp/shot-23-fr-prices.png /tmp/shot-24-ckb-check.png /tmp/shot-3-reports.png /tmp/shot-30-suppliers.png /tmp/shot-31-supplier-detail.png /tmp/shot-32-ckb-suppliers.png /tmp/shot-33-supplier-detail-receipt.png /tmp/shot-4-settings.png /tmp/shot-40-home.png /tmp/shot-41-more.png /tmp/shot-42-recently-deleted.png /tmp/shot-43-history.png /tmp/shot-44-ar-home.png /tmp/shot-5-prices-dark-blue.png /tmp/shot-50-free-home.png /tmp/shot-51-free-more.png /tmp/shot-52-free-supplier.png /tmp/shot-53-pack-reports.png /tmp/shot-54-pro-supplier.png /tmp/shot-55-plans.png /tmp/shot-60-shops-home-all.png /tmp/shot-61-shops-home-one.png /tmp/shot-62-shops-suppliers-one.png /tmp/shot-63-shops-reports-one.png /tmp/shot-7-sample-invoice.png /tmp/shot-8-sample-sideways.png /tmp/shot-L-ar-check-dark.png /tmp/shot-L-ar-check.png /tmp/shot-L-ar-home-dark.png /tmp/shot-L-ar-home.png /tmp/shot-L-ar-more-dark.png /tmp/shot-L-ar-more.png /tmp/shot-L-ar-prices-dark.png /tmp/shot-L-ar-prices.png /tmp/shot-L-ar-reports-dark.png /tmp/shot-L-ar-reports.png /tmp/shot-L-ar-settings-dark.png /tmp/shot-L-ar-settings.png /tmp/shot-L-ar-suppliers-dark.png /tmp/shot-L-ar-suppliers.png /tmp/shot-L-ckb-check.png /tmp/shot-L-ckb-home.png /tmp/shot-L-ckb-more.png /tmp/shot-L-ckb-prices.png /tmp/shot-L-ckb-reports.png /tmp/shot-L-ckb-settings.png /tmp/shot-L-ckb-suppliers.png /tmp/shot-L-de-check.png /tmp/shot-L-de-home.png /tmp/shot-L-de-more.png /tmp/shot-L-de-prices.png /tmp/shot-L-de-reports.png /tmp/shot-L-de-settings.png /tmp/shot-L-de-suppliers.png /tmp/shot-L-en-check-long.png /tmp/shot-L-en-check.png /tmp/shot-L-en-home-long.png /tmp/shot-L-en-home.png /tmp/shot-L-en-more-long.png /tmp/shot-L-en-more.png /tmp/shot-L-en-prices-long.png /tmp/shot-L-en-prices.png /tmp/shot-L-en-reports-long.png /tmp/shot-L-en-reports.png /tmp/shot-L-en-settings-long.png /tmp/shot-L-en-settings.png /tmp/shot-L-en-suppliers-long.png /tmp/shot-L-en-suppliers.png /tmp/shot-L-fr-check.png /tmp/shot-L-fr-home.png /tmp/shot-L-fr-more.png /tmp/shot-L-fr-prices.png /tmp/shot-L-fr-reports.png /tmp/shot-L-fr-settings.png /tmp/shot-L-fr-suppliers.png 	 Executed 10 tests, with 24 failures (0 unexpected) in 135.220 (135.415) seconds
+	 Executed 10 tests, with 24 failures (0 unexpected) in 135.220 (135.426) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.114 (0.116) seconds
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.616 (0.619) seconds
+	 Executed 6 tests, with 24 failures (0 unexpected) in 134.490 (134.679) seconds
+** TEST EXECUTE FAILED **
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:100: error: -[ChargeCheckTests.StoreTests testSubscribingUnlocksAndExpiryLocks] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("chargecheck_yearly")")
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:101: error: -[ChargeCheckTests.StoreTests testSubscribingUnlocksAndExpiryLocks] : XCTAssertTrue failed
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:102: error: -[ChargeCheckTests.StoreTests testSubscribingUnlocksAndExpiryLocks] : XCTAssertTrue failed
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:106: error: -[ChargeCheckTests.StoreTests testSubscribingUnlocksAndExpiryLocks] : XCTAssertTrue failed
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:121: error: -[ChargeCheckTests.StoreTests testMonthlyPlan] : XCTAssertNotNil failed
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:123: error: -[ChargeCheckTests.StoreTests testMonthlyPlan] : XCTAssertEqual failed: ("nil") is not equal to ("Optional("chargecheck_monthly")")
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:124: error: -[ChargeCheckTests.StoreTests testMonthlyPlan] : XCTAssertTrue failed
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:37: error: -[ChargeCheckTests.StoreTests testBuyingPacksAddsScansOnce] : failed - the store didn't take in chargecheck_scans_10 within 30 s
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:37: error: -[ChargeCheckTests.StoreTests testBuyingPacksAddsScansOnce] : failed - the store didn't take in chargecheck_scans_3 within 30 s
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:37: error: -[ChargeCheckTests.StoreTests testMonthlyPlan] : failed - the store didn't take in chargecheck_monthly within 30 s
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:37: error: -[ChargeCheckTests.StoreTests testSubscribingUnlocksAndExpiryLocks] : failed - the store didn't take in chargecheck_yearly within 30 s
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:49: error: -[ChargeCheckTests.StoreTests testProductsAndTrial] : XCTAssertEqual failed: ("[]") is not equal to ("["chargecheck_yearly", "chargecheck_monthly"]") - 0 of 2 plans and 0 of 3 packs returned by the App Store
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:50: error: -[ChargeCheckTests.StoreTests testProductsAndTrial] : XCTAssertEqual failed: ("[]") is not equal to ("["chargecheck_scans_3", "chargecheck_scans_10", "chargecheck_scans_30"]") - 0 of 2 plans and 0 of 3 packs returned by the App Store
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:51: error: -[ChargeCheckTests.StoreTests testProductsAndTrial] : XCTUnwrap failed: expected non-nil value of type "Product"
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:67: error: -[ChargeCheckTests.StoreTests testBuyingPacksAddsScansOnce] : XCTAssertNotNil failed
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:69: error: -[ChargeCheckTests.StoreTests testBuyingPacksAddsScansOnce] : XCTAssertEqual failed: ("0") is not equal to ("10") - handled several times, counted once
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:70: error: -[ChargeCheckTests.StoreTests testBuyingPacksAddsScansOnce] : XCTAssertTrue failed
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:72: error: -[ChargeCheckTests.StoreTests testBuyingPacksAddsScansOnce] : XCTAssertNotNil failed
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:74: error: -[ChargeCheckTests.StoreTests testBuyingPacksAddsScansOnce] : XCTAssertEqual failed: ("0") is not equal to ("13")
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:77: error: -[ChargeCheckTests.StoreTests testBuyingPacksAddsScansOnce] : XCTAssertEqual failed: ("0") is not equal to ("13")
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:80: error: -[ChargeCheckTests.StoreTests testBuyingPacksAddsScansOnce] : XCTAssertEqual failed: ("0") is not equal to ("13")
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:81: error: -[ChargeCheckTests.StoreTests testBuyingPacksAddsScansOnce] : XCTAssertEqual failed: ("0") is not equal to ("1")
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:82: error: -[ChargeCheckTests.StoreTests testBuyingPacksAddsScansOnce] : XCTAssertEqual failed: ("0") is not equal to ("12")
+/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/Tests/StoreTests.swift:98: error: -[ChargeCheckTests.StoreTests testSubscribingUnlocksAndExpiryLocks] : XCTAssertNotNil failed
++0000 ChargeCheck[68622:186814] [Client] Updating selectors failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection in
+2026-12-04 09:36:30.034030+0000 ChargeCheck[68622:186815] [Client] Synchronous remote object proxy returned error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.corete
+2026-12-04 09:36:30.122202+0000 ChargeCheck[68622:186815] [Client] Synchronous remote object proxy returned error: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.corete
+2026-12-04 09:36:30.706673+0000 ChargeCheck[68622:186814] [Client] Updating selectors failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was 
+2026-12-04 09:36:30.707354+0000 ChargeCheck[68622:186814] [Client] Updating selectors after delegate addition failed with: Error Domain=NSCocoaErrorDomain Code=4099 "The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcente
+on to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process." UserInfo={NSDebugDescription=The connection to service named com.apple.commcenter.coretelephony.xpc was invalidated: Connection init failed at lookup with error 3 - No such process.}
+Test Case '-[ChargeCheckTests.StoreTests testBuyingPacksAddsScansOnce]' failed (67.340 seconds).
+Test Case '-[ChargeCheckTests.StoreTests testBuyingPacksAddsScansOnce]' started.
+Test Case '-[ChargeCheckTests.StoreTests testMonthlyPlan]' failed (31.822 seconds).
+Test Case '-[ChargeCheckTests.StoreTests testMonthlyPlan]' started.
+Test Case '-[ChargeCheckTests.StoreTests testPicturePaywall]' passed (3.581 seconds).
+Test Case '-[ChargeCheckTests.StoreTests testPicturePaywall]' started.
+Test Case '-[ChargeCheckTests.StoreTests testProductsAndTrial]' failed (0.301 seconds).
+Test Case '-[ChargeCheckTests.StoreTests testProductsAndTrial]' started.
+Test Case '-[ChargeCheckTests.StoreTests testSubscribingUnlocksAndExpiryLocks]' failed (31.398 seconds).
+Test Case '-[ChargeCheckTests.StoreTests testSubscribingUnlocksAndExpiryLocks]' started.
+Test Case '-[ChargeCheckTests.StoreTests testUsingScansAndAdReward]' passed (0.047 seconds).
+Test Case '-[ChargeCheckTests.StoreTests testUsingScansAndAdReward]' started.
+Test Case '-[ChargeCheckTests.TillPermissionTests testACashierCantTakeCashOutOrCloseTheDayWithoutAManager]' passed (0.394 seconds).
+Test Case '-[ChargeCheckTests.TillPermissionTests testACashierCantTakeCashOutOrCloseTheDayWithoutAManager]' started.
+Test Case '-[ChargeCheckTests.TillPermissionTests testWrongManagerPinsLockThePad]' passed (0.223 seconds).
+Test Case '-[ChargeCheckTests.TillPermissionTests testWrongManagerPinsLockThePad]' started.
+Test Case '-[ChargeCheckTests.TillPinTests testPbkdf2MatchesThePublishedTestVector]' passed (0.001 seconds).
+Test Case '-[ChargeCheckTests.TillPinTests testPbkdf2MatchesThePublishedTestVector]' started.
+Test Case '-[ChargeCheckTests.TillPinTests testRealCredentialsWorkAndOldOnesUpgrade]' passed (0.113 seconds).
+Test Case '-[ChargeCheckTests.TillPinTests testRealCredentialsWorkAndOldOnesUpgrade]' started.
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testMonthlyPlan()
+	StoreTests.testMonthlyPlan()
+	StoreTests.testMonthlyPlan()
+	StoreTests.testMonthlyPlan()
+	StoreTests.testProductsAndTrial()
+	StoreTests.testProductsAndTrial()
+	StoreTests.testProductsAndTrial()
+	StoreTests.testSubscribingUnlocksAndExpiryLocks()
+	StoreTests.testSubscribingUnlocksAndExpiryLocks()
+	StoreTests.testSubscribingUnlocksAndExpiryLocks()
+	StoreTests.testSubscribingUnlocksAndExpiryLocks()
+	StoreTests.testSubscribingUnlocksAndExpiryLocks()
+	StoreTests.testSubscribingUnlocksAndExpiryLocks()
+
+** TEST EXECUTE FAILED **
+---- last lines ----
+Test Suite 'ChargeCheckTests.xctest' failed at 2026-12-04 09:38:52.333.
+	 Executed 10 tests, with 24 failures (0 unexpected) in 135.220 (135.415) seconds
+Test Suite 'All tests' failed at 2026-12-04 09:38:52.334.
+	 Executed 10 tests, with 24 failures (0 unexpected) in 135.220 (135.426) seconds
+2026-12-04 09:39:51.409 xcodebuild[66654:177012] [MT] IDETestOperationsObserverDebug: 249.925 elapsed -- Testing started completed.
+2026-12-04 09:39:51.411 xcodebuild[66654:177012] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-04 09:39:51.413 xcodebuild[66654:177012] [MT] IDETestOperationsObserverDebug: 249.925 sec, +249.925 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Invoice-Price-checker/Invoice-Price-checker/ChargeCheckSwift/build/Logs/Test/Test-ChargeCheck-2026.12.04_09-35-40-+0000.xcresult
+
+Failing tests:
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testBuyingPacksAddsScansOnce()
+	StoreTests.testMonthlyPlan()
+	StoreTests.testMonthlyPlan()
+	StoreTests.testMonthlyPlan()
+	StoreTests.testMonthlyPlan()
+	StoreTests.testProductsAndTrial()
+	StoreTests.testProductsAndTrial()
+	StoreTests.testProductsAndTrial()
+	StoreTests.testSubscribingUnlocksAndExpiryLocks()
+	StoreTests.testSubscribingUnlocksAndExpiryLocks()
+	StoreTests.testSubscribingUnlocksAndExpiryLocks()
+	StoreTests.testSubscribingUnlocksAndExpiryLocks()
+	StoreTests.testSubscribingUnlocksAndExpiryLocks()
+	StoreTests.testSubscribingUnlocksAndExpiryLocks()
+
+** TEST EXECUTE FAILED **
+
+Testing started
