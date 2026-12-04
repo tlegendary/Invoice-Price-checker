@@ -27,7 +27,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏸ needs Ramyar's de
 | CC-018 | Retail operations polish (P1) | 🟡 | transfers in transit (sent → received, shortages), stocktake sessions with variance at cost |
 | CC-019 | Profit reporting (P1) | 🟡 | COGS, costed net, coverage %, margin; low-margin alerts; hand-checked fixture test |
 | CC-020 | Web owner dashboard/backend design (P1) | 🟡 | docs/ADR-001-web-dashboard.md: CloudKit + CloudKit JS, threat model — waiting for Ramyar's approval |
-| CC-021 | Hardware test and print queue (P1) | 🟡 | Core PrintQueue (durable jobs, retries, COPY reprints, no duplicates); wiring into the printer + device sign-off need real hardware |
+| CC-021 | Hardware test and print queue (P1) | 🟡 | PrintQueue wired into the receipt printer: kept until printed (saved), 3 tries then waits, retry from the till menu and on reopening, printing a sale again makes a COPY; device sign-off needs real hardware |
 | CC-022 | Localization/accessibility audit (P1) | 🟡 | tools/l10n_check.py on every push: 2,028 strings, 0 missing, placeholders match; RTL arrows fixed |
 | CC-023 | App Store and privacy readiness (P0) | 🟡 | docs/RELEASE_CHECKLIST.md: code checks done; version, ASC products, privacy label, App Store workflow need Ramyar |
 | CC-024 | Operational monitoring/support (P1) | 🟡 | Redact + HealthReport (Core); Settings › Send app health to support |
@@ -226,3 +226,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏸ needs Ramyar's de
   payments, never refunded; shown as "Card tips" on the Z report). Till › Tables: table grid (free / open, total,
   people, minutes), start an order, Send (now / drinks / starters / mains / desserts), Save to table, Bill with tip and
   split. Not yet: tables shared between devices (kept on the device that opened them, like parked sales).
+- 4 Dec — Tables (CC-017), cashier guide, points per sale, shelf labels (merged into the beta branch; no beta sent
+  until the evening, Ramyar's request to save Codemagic minutes). CC-021: receipts now go through the saved print
+  queue; the drawer opens only with the sale's own receipt; a stand-alone drawer kick waits if a receipt is printing.
+  Exchanges: covered for now by "refund to store credit" on a customer's account; a one-step exchange is not built.
