@@ -10,19 +10,19 @@ live inside these, so nobody faces 80 screens at once.
 | Sell: register, receipts, cash, returns | Till tab: sale, split payments, refunds card-first, cash in/out, close day, layaways | ✅ |
 | Sell: orders on account, exchanges | Till: customer accounts; exchanges | 🟡 |
 | Products: list, prices, categories | More › Price list, Sort categories, price history | ✅ |
-| Products: barcode labels | — | ⬜ |
+| Products: barcode labels | Price list › Select items › Shelf labels: A4 sticky-label PDF (21, 24 or 65 a sheet), name, selling price, barcode | ✅ |
 | Stock: levels, low stock, movements | Till › Stock, Stock › Movements, Home low-stock | ✅ |
 | Stock: counts, transfers between shops | Stock › Stocktake, In transit | ✅ |
 | Purchasing: suppliers, orders, receiving | Suppliers tab, Make an order, deliveries in parts | ✅ |
 | Invoices: capture, check, matching, discrepancies | Invoices tab, invoice detail, credit notes, statements | ✅ |
-| Customers: profiles, history, loyalty | Till › customers, gift cards | 🟡 (loyalty screen) |
+| Customers: profiles, history, loyalty | Till › customers: profile, history with points earned and spent per sale, gift cards | ✅ |
 | Reports: sales, margins, stock, payments, VAT | Reports, Till › Sales (profit, low margins) | ✅ |
 | Payments: card machines, reconciliation | More › Card payments | 🟡 (live providers need merchant accounts) |
 | Security: roles, PINs, approvals, audit | Staff PINs, manager approval, History of changes | ✅ (supervisor role later) |
 | Hospitality: kitchen screen, recipes | More › Kitchen, Cost per dish | ✅ |
-| Hospitality: tables, tabs, tips, modifiers | — | ⬜ |
+| Hospitality: tables, tabs, tips, modifiers | Till › Tables (open tables, send courses to the kitchen, bill with tip and split); modifiers = item options | 🟡 (tables kept on one device) |
 | Branches, sync, backup | Shops, iCloud sharing, save warnings, backup + restore | ✅ |
-| First-run guide for a new cashier | — | ⬜ |
+| First-run guide for a new cashier | Till: shown once per device, menu › How the till works; offers training mode | ✅ |
 
 ## Shared building blocks (App/Views/DesignSystem.swift)
 - `DS` sizes (gap, padding, corner) — use instead of new numbers.

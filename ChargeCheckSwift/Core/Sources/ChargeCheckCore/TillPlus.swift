@@ -474,6 +474,15 @@ public enum CustomerMaths {
     }
 
     /// Money the points are worth.
+    /// Points a sale added (earned) and took away (spent), for the customer's points history.
+    public static func pointsChange(_ sale: Sale, loyalty: LoyaltySettings) -> (earned: Int, spent: Int) {
+        var spent = 0
+        if loyalty.worth > 0 {
+            for part in sale.payments where part.kind == .points { spent += Int((part.amount / loyalty.worth).rounded()) }
+        }
+        return (pointsEarned(sale, perPound: loyalty.perPound), spent)
+    }
+
     public static func worth(points: Int, loyalty: LoyaltySettings) -> Double { Money.round2(Double(max(0, points)) * loyalty.worth) }
 
     /// Can this much go on their tab?

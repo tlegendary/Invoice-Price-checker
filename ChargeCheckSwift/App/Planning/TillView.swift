@@ -107,6 +107,15 @@ struct TillView: View {
     @State private var voucherText = ""
     @State private var voucherProblem: String?
     @State private var layawayDeposit = false
+    /// The table whose order is in the basket (café / restaurant), and the tip chosen on its bill.
+    @State private var tab: OpenTab?
+    @State private var showTables = false
+    @State private var billing = false
+    @State private var tip = 0.0
+    @State private var finishFirst = false
+    /// The first-time guide for someone new on the till.
+    @State private var showGuide = !UserDefaults.standard.bool(forKey: CashierGuide.seenKey)
+        && !ProcessInfo.processInfo.arguments.contains("-startTab") && !Store.hostingTests
     @State private var wantsLayaway = false
     /// Every half minute: the other tills' sales and stock.
     private let ticker = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
@@ -289,7 +298,7 @@ struct TillView: View {
                 .ignoresSafeArea()
             }
             .sheet(isPresented: $paying) {
-                PaySheet(total: total, customer: customer) { payment, tendered, split in
+                PaySheet(total: total, customer: customer, tip: tip) { payment, tendered, split in
                     paying = false
                     finish(payment: payment, tendered: tendered, split: split)
                 }
@@ -308,6 +317,24 @@ struct TillView: View {
             }
             .sheet(isPresented: $recalling) {
                 ParkedList(shop: shop ?? "") { parked in restore(parked) }
+            }
+            .sheet(isPresented: $showGuide) {
+                CashierGuide { till.training = true }
+            }
+            .sheet(isPresented: $showTables) {
+                TablesView(shop: shop ?? "") { picked in load(picked) }
+            }
+            .sheet(isPresented: $billing) {
+                BillSheet(total: total, covers: tab?.covers ?? 1) { chosen in
+                    tip = chosen
+                    paying = true
+                }
+                .presentationDetents([.medium, .large])
+            }
+            .alert("Finish this sale first", isPresented: $finishFirst) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Take payment, park it or clear the basket before opening a table.")
             }
             .sheet(item: $cashSheet) { wrapper in
                 CashSheet(kind: wrapper.kind) { amount, note in
@@ -480,6 +507,7 @@ struct TillView: View {
                     if till.parked.contains(where: { $0.shop == (shop ?? "") }) {
                         Button { recalling = true } label: { Label("Parked sales", systemImage: "pause.circle") }
                     }
+                    Button { showTables = true } label: { Label("Tables", systemImage: "fork.knife") }
                     Section {
                         if let person = till.cashier?.name {
                             let isIn = till.isClockedIn(person)
@@ -491,6 +519,7 @@ struct TillView: View {
                         }
                         Button { showCustomer = true } label: { Label("Show the customer", systemImage: "person.crop.rectangle") }
                         Toggle(isOn: $till.training) { Label("Training mode", systemImage: "graduationcap") }
+                        Button { showGuide = true } label: { Label("How the till works", systemImage: "questionmark.circle") }
                     }
                     if shops.count > 1 && basket.isEmpty {
                         Menu {
@@ -677,11 +706,14 @@ struct TillView: View {
                 Spacer()
                 saleMenu
             }
+            if let tab {
+                tableBar(tab)
+            }
             if !basket.isEmpty {
                 basketLines
             }
             Button {
-                paying = true
+                if tab != nil { billing = true } else { paying = true }
             } label: {
                 HStack {
                     Text(basket.isEmpty ? String(localized: "Pay") : String(localized: "Pay \(Money.format(total))"))
@@ -1055,8 +1087,15 @@ struct TillView: View {
 
     private func restore(_ parked: ParkedSale) {
         guard let back = till.unpark(parked.id) else { return }
+        basket = basketLines(from: back.lines)
+        basketOff = 0
+        customer = till.customer(back.customer)
+    }
+
+    /// Lines from a parked sale or a table, back in the basket (deals worked out again from the basket).
+    private func basketLines(from lines: [SaleLine]) -> [BasketLine] {
         let byID = Dictionary(items.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
-        basket = back.lines.map { line in
+        return lines.map { line in
             let item = line.itemID.flatMap { byID[$0] }
             var restored = BasketLine(itemID: line.itemID, name: line.name, qty: line.qty, price: line.price, vat: line.vat, cost: line.cost,
                                       units: line.units ?? 1, offerQty: item?.till?.offer?.qty, offerPrice: item?.till?.offer?.price,
@@ -1065,8 +1104,77 @@ struct TillView: View {
             restored.manualOff = max(0, (line.discount ?? 0) - restored.offerOff - (line.deal == nil ? 0 : (line.discount ?? 0)))
             return restored
         }
+    }
+
+    // MARK: tables
+
+    /// Puts a table's order in the basket (keeping what's in the basket for the table that was open).
+    private func load(_ picked: OpenTab) {
+        if let current = tab {
+            saveToTable(current)
+        } else if !basket.isEmpty {
+            finishFirst = true
+            return
+        }
+        tab = picked
+        basket = basketLines(from: picked.lines)
         basketOff = 0
-        customer = till.customer(back.customer)
+        customer = till.customer(picked.customer)
+    }
+
+    /// Keeps the basket on the table and frees the till for the next order.
+    private func saveToTable(_ current: OpenTab) {
+        var kept = current
+        kept.lines = priced.map(\.sale)
+        kept.customer = customer?.id
+        till.saveTab(kept)
+        tab = nil
+        clear()
+    }
+
+    /// Sends what the table ordered since the last time to the kitchen screens, as a course.
+    private func sendToKitchen(course: String) {
+        guard var open = tab else { return }
+        let new = Hospitality.unsent(basket.map { ($0.name, $0.qty) }, sent: open.sent)
+        guard !new.isEmpty else { return }
+        let category = Dictionary(basket.map { ($0.name, $0.category) }, uniquingKeysWith: { a, _ in a })
+        let table = till.tables.first { $0.id == open.table }?.name ?? ""
+        let label = course.isEmpty ? table : table + " · " + String(localized: String.LocalizationValue(course))
+        KitchenStore.shared.send(order: open.id + "-" + String(open.sent.count) + "-" + UUID().uuidString.prefix(4),
+                                 label: label,
+                                 lines: new.map { ($0.name, $0.qty, (category[$0.name] ?? "").isEmpty ? nil : category[$0.name], []) })
+        open.sent = Hospitality.markSent(new, sent: open.sent)
+        open.lines = priced.map(\.sale)
+        till.saveTab(open)
+        tab = open
+    }
+
+    private func tableBar(_ open: OpenTab) -> some View {
+        let name = till.tables.first { $0.id == open.table }?.name ?? ""
+        let waiting = Hospitality.unsent(basket.map { ($0.name, $0.qty) }, sent: open.sent).reduce(0) { $0 + $1.qty }
+        return HStack(spacing: 8) {
+            Label("\(name) · \(open.covers) people", systemImage: "fork.knife")
+                .font(.subheadline.weight(.semibold))
+                .lineLimit(1)
+            Spacer(minLength: 4)
+            Menu {
+                ForEach(Hospitality.courses, id: \.self) { course in
+                    Button(course.isEmpty ? String(localized: "Send now") : String(localized: String.LocalizationValue(course))) {
+                        sendToKitchen(course: course)
+                    }
+                }
+            } label: {
+                Label(waiting > 0 ? String(localized: "Send \(waiting.formatted())") : String(localized: "Sent"), systemImage: "paperplane")
+            }
+            .buttonStyle(.bordered)
+            .disabled(waiting == 0)
+            Button {
+                saveToTable(open)
+            } label: { Label("Save to table", systemImage: "tray.and.arrow.down") }
+                .buttonStyle(.bordered)
+                .labelStyle(.iconOnly)
+                .accessibilityLabel(Text("Save to table"))
+        }
     }
 
     private func finish(payment: PaymentKind, tendered: Double?, split: [SalePayment]?) {
@@ -1074,10 +1182,18 @@ struct TillView: View {
         if wholeOff > 0 { lines = SaleMaths.shareDiscount(wholeOff, over: lines) }
         let sale = till.record(lines: lines, shop: shop ?? "", payment: payment, tendered: tendered, split: split,
                                customer: customer?.id, approvedBy: approvedBy.isEmpty ? nil : approvedBy.joined(separator: ", "),
-                               voucher: voucherOff > 0 ? voucher : nil, context: context)
-        // restaurant: the food and drink go to their stations' kitchen screens
-        KitchenStore.shared.send(order: sale.id, label: String(localized: "Receipt \(till.number(sale))"),
-                                 lines: basket.map { ($0.name, $0.qty, $0.category.isEmpty ? nil : $0.category, []) })
+                               voucher: voucherOff > 0 ? voucher : nil, tip: tip, context: context)
+        if let open = tab {
+            // a table: anything not yet sent goes to the kitchen now, then the table is free again
+            sendToKitchen(course: "")
+            till.closeTab(open.id)
+            tab = nil
+        } else {
+            // restaurant: the food and drink go to their stations' kitchen screens
+            KitchenStore.shared.send(order: sale.id, label: String(localized: "Receipt \(till.number(sale))"),
+                                     lines: basket.map { ($0.name, $0.qty, $0.category.isEmpty ? nil : $0.category, []) })
+        }
+        tip = 0
         let hadCash = sale.payments.contains { $0.kind == .cash }
         if printer.settings.isSet {
             if printer.settings.autoPrint {
@@ -1192,6 +1308,8 @@ struct LineSheet: View {
 struct PaySheet: View {
     let total: Double
     var customer: Customer?
+    /// A table's tip: put through the card machine on top of the bill (not part of the payments).
+    var tip: Double = 0
     let onPaid: (PaymentKind, Double?, [SalePayment]?) -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
@@ -1229,6 +1347,13 @@ struct PaySheet: View {
                         .font(.system(size: 44, weight: .bold, design: .rounded))
                         .monospacedDigit()
                         .frame(maxWidth: .infinity)
+                    if tip > 0.004 {
+                        // the tip isn't part of the bill: it's added on the card machine
+                        Label("Plus a \(Money.format(tip)) tip on the card machine: charge \(Money.format(Hospitality.cardCharge(cardPart: due, tip: tip))) by card.",
+                              systemImage: "creditcard")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                     if !extras.isEmpty {
                         LabeledContent("Sale", value: Money.format(total))
                         ForEach(Array(extras.enumerated()), id: \.offset) { index, part in

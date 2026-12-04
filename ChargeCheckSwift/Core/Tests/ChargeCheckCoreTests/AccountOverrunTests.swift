@@ -41,4 +41,12 @@ final class AccountOverrunTests: XCTestCase {
         let s = sale("1", "2026-11-02T10:00:00Z", till: "A", price: 50, [SalePayment(kind: .tab, amount: 50, ref: "ali")], payment: .tab)
         XCTAssertEqual(AccountOverruns.find(customers: [ali], sales: [s], events: [], loyalty: loyalty), [])
     }
+
+    func testPointsHistoryShowsEarnedAndSpent() {
+        let s = sale("1", "2026-11-02T10:00:00Z", till: "A", price: 10,
+                     [SalePayment(kind: .points, amount: 2, ref: "ali"), SalePayment(kind: .cash, amount: 8)], payment: .points)
+        let change = CustomerMaths.pointsChange(s, loyalty: loyalty)
+        XCTAssertEqual(change.spent, 200)
+        XCTAssertEqual(change.earned, 8, "points are earned only on the money paid, not on points")
+    }
 }
