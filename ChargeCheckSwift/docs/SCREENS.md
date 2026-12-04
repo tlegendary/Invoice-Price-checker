@@ -10,7 +10,7 @@ live inside these, so nobody faces 80 screens at once.
 | Sell: register, receipts, cash, returns | Till tab: sale, split payments, refunds card-first, cash in/out, close day, layaways | ✅ |
 | Sell: orders on account, exchanges | Till: customer accounts; exchanges | 🟡 |
 | Products: list, prices, categories | More › Price list, Sort categories, price history | ✅ |
-| Products: barcode labels | — | ⬜ |
+| Products: barcode labels | Price list › Select items › Shelf labels: A4 sticky-label PDF (21, 24 or 65 a sheet), name, selling price, barcode | ✅ |
 | Stock: levels, low stock, movements | Till › Stock, Stock › Movements, Home low-stock | ✅ |
 | Stock: counts, transfers between shops | Stock › Stocktake, In transit | ✅ |
 | Purchasing: suppliers, orders, receiving | Suppliers tab, Make an order, deliveries in parts | ✅ |

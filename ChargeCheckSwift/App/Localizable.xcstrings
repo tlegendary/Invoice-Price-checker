@@ -2231,6 +2231,35 @@
         }
       }
     },
+    "%lld items have no selling price, so their price is left blank. Set it in the item under Selling at the till.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld منتجات بلا سعر بيع، لذلك يُترك سعرها فارغاً. حدّده في المنتج ضمن البيع في الكاشير."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld کاڵا نرخی فرۆشتنیان نییە، بۆیە نرخەکەیان بەتاڵ دەمێنێتەوە. لە کاڵاکەدا لە بەشی فرۆشتن لە کاشێر دایبنێ."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Artikel haben keinen Verkaufspreis, ihr Preis bleibt leer. Legen Sie ihn im Artikel unter Verkauf an der Kasse fest."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld articles n'ont pas de prix de vente : leur prix reste vide. Indiquez-le dans l'article sous Vente en caisse."
+          }
+        }
+      }
+    },
     "%lld items running low": {
       "extractionState": "manual",
       "localizations": {
@@ -2427,6 +2456,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld chiffres sur 4"
+          }
+        }
+      }
+    },
+    "%lld of each": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld من كل منتج"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld لە هەر یەکێک"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld von jedem"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de chaque"
           }
         }
       }
@@ -4400,6 +4458,64 @@
     "20%": {
       "shouldTranslate": false
     },
+    "21 per sheet (3 × 7)": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "21 لكل ورقة (3 × 7)"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "21 بۆ هەر پەڕەیەک (3 × 7)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "21 pro Bogen (3 × 7)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "21 par planche (3 × 7)"
+          }
+        }
+      }
+    },
+    "24 per sheet (3 × 8)": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 لكل ورقة (3 × 8)"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 بۆ هەر پەڕەیەک (3 × 8)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 pro Bogen (3 × 8)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "24 par planche (3 × 8)"
+          }
+        }
+      }
+    },
     "30 days": {
       "extractionState": "manual",
       "localizations": {
@@ -4460,6 +4576,35 @@
     },
     "5%": {
       "shouldTranslate": false
+    },
+    "65 per sheet (5 × 13)": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "65 لكل ورقة (5 × 13)"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "65 بۆ هەر پەڕەیەک (5 × 13)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "65 pro Bogen (5 × 13)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "65 par planche (5 × 13)"
+          }
+        }
+      }
     },
     "7 days": {
       "extractionState": "manual",
@@ -23466,6 +23611,64 @@
         }
       }
     },
+    "Label sheet": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ورقة الملصقات"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پەڕەی لەیبڵ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etikettenbogen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planche d'étiquettes"
+          }
+        }
+      }
+    },
+    "Labels": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملصقات"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لەیبڵەکان"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiketten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étiquettes"
+          }
+        }
+      }
+    },
     "Language and money": {
       "localizations": {
         "ar": {
@@ -24926,6 +25129,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Créez une commande à partir de vos achats habituels et envoyez-la par WhatsApp, SMS ou e-mail. À l'arrivée de la facture, ChargeCheck compare ce que vous avez commandé, reçu et payé."
+          }
+        }
+      }
+    },
+    "Make the labels": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء الملصقات"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دروستکردنی لەیبڵەکان"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiketten erstellen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer les étiquettes"
           }
         }
       }
@@ -33485,6 +33717,35 @@
         }
       }
     },
+    "Pages": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصفحات"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لاپەڕەکان"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seiten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages"
+          }
+        }
+      }
+    },
     "Paid": {
       "localizations": {
         "ar": {
@@ -36580,6 +36841,35 @@
         }
       }
     },
+    "Print at 100% (actual size), not “fit to page”, so the labels line up with the sheet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اطبع بحجم 100% (الحجم الفعلي) وليس «ملاءمة الصفحة» لتتطابق الملصقات مع الورقة."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بە 100% (قەبارەی ڕاستەقینە) چاپی بکە، نەک «گونجاندن بۆ لاپەڕە»، تا لەیبڵەکان لەگەڵ پەڕەکە ڕێک بن."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit 100 % (Originalgröße) drucken, nicht „an Seite anpassen“, damit die Etiketten auf den Bogen passen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imprimez à 100 % (taille réelle), pas « ajuster à la page », pour que les étiquettes tombent juste."
+          }
+        }
+      }
+    },
     "Print every receipt": {
       "extractionState": "manual",
       "localizations": {
@@ -36605,6 +36895,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Imprimer chaque ticket"
+          }
+        }
+      }
+    },
+    "Print or share the labels": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طباعة الملصقات أو مشاركتها"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چاپکردن یان هاوبەشکردنی لەیبڵەکان"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiketten drucken oder teilen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imprimer ou partager les étiquettes"
           }
         }
       }
@@ -42386,6 +42705,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Partage activé"
+          }
+        }
+      }
+    },
+    "Shelf labels": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملصقات الرفوف"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لەیبڵی ڕەف"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regaletiketten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étiquettes de rayon"
           }
         }
       }

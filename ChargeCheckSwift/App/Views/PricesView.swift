@@ -27,6 +27,7 @@ struct PricesView: View {
     @State private var editMode: EditMode = .inactive
     @State private var selected: Set<String> = []
     @State private var confirmDeleteSelected = false
+    @State private var printingLabels = false
     @AppStorage(Shops.listKey) private var shopData = Data()
 
     private var selecting: Bool { editMode.isEditing }
@@ -133,6 +134,9 @@ struct PricesView: View {
             .navigationTitle(selecting ? (selected.count == 1 ? String(localized: "1 selected") : String(localized: "\(selected.count) selected")) : String(localized: "Prices"))
             .themedScreen()
             .environment(\.editMode, $editMode)
+            .sheet(isPresented: $printingLabels) {
+                LabelPrintSheet(items: prices.filter { selected.contains($0.uid) }.map(\.item))
+            }
             .safeAreaInset(edge: .bottom) {
                 if selecting {
                     SelectionBar(count: selected.count, shops: Shops.decode(shopData), deleteTitle: String(localized: "Delete"),
@@ -182,6 +186,12 @@ struct PricesView: View {
                         Button(selected.count == shown.count && !shown.isEmpty ? String(localized: "Deselect all") : String(localized: "Select all")) {
                             selected = selected.count == shown.count ? [] : Set(shown.map { $0.uid })
                         }
+                    }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            printingLabels = true
+                        } label: { Label("Shelf labels", systemImage: "barcode") }
+                        .disabled(selected.isEmpty)
                     }
                     ToolbarItem(placement: .topBarTrailing) {
                         Button("Done") {
