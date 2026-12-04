@@ -113,6 +113,9 @@ struct TillView: View {
     @State private var billing = false
     @State private var tip = 0.0
     @State private var finishFirst = false
+    /// The first-time guide for someone new on the till.
+    @State private var showGuide = !UserDefaults.standard.bool(forKey: CashierGuide.seenKey)
+        && !ProcessInfo.processInfo.arguments.contains("-startTab") && !Store.hostingTests
     @State private var wantsLayaway = false
     /// Every half minute: the other tills' sales and stock.
     private let ticker = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
@@ -315,6 +318,9 @@ struct TillView: View {
             .sheet(isPresented: $recalling) {
                 ParkedList(shop: shop ?? "") { parked in restore(parked) }
             }
+            .sheet(isPresented: $showGuide) {
+                CashierGuide { till.training = true }
+            }
             .sheet(isPresented: $showTables) {
                 TablesView(shop: shop ?? "") { picked in load(picked) }
             }
@@ -513,6 +519,7 @@ struct TillView: View {
                         }
                         Button { showCustomer = true } label: { Label("Show the customer", systemImage: "person.crop.rectangle") }
                         Toggle(isOn: $till.training) { Label("Training mode", systemImage: "graduationcap") }
+                        Button { showGuide = true } label: { Label("How the till works", systemImage: "questionmark.circle") }
                     }
                     if shops.count > 1 && basket.isEmpty {
                         Menu {

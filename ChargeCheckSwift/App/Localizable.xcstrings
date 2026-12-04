@@ -8596,6 +8596,35 @@
         }
       }
     },
+    "Ask a manager when it says so": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اطلب المدير عند ظهور ذلك"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کاتێک داوای کرد بەڕێوەبەر بانگ بکە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fragen Sie eine Führungskraft, wenn es verlangt wird"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appelez un responsable quand c'est demandé"
+          }
+        }
+      }
+    },
     "Ask for ID": {
       "extractionState": "manual",
       "localizations": {
@@ -17648,6 +17677,35 @@
         }
       }
     },
+    "End of the day": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نهاية اليوم"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کۆتایی ڕۆژ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tagesende"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin de journée"
+          }
+        }
+      }
+    },
     "Ended %lld days ago": {
       "extractionState": "manual",
       "localizations": {
@@ -20805,6 +20863,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comment les fournisseurs écrivent cet article sur leurs factures, séparé par des virgules. L’app s’en sert pour le reconnaître."
+          }
+        }
+      }
+    },
+    "How the till works": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كيف يعمل الكاشير"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کاشێر چۆن کار دەکات"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So funktioniert die Kasse"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment marche la caisse"
           }
         }
       }
@@ -26991,6 +27078,35 @@
         }
       }
     },
+    "Next": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التالي"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دواتر"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivant"
+          }
+        }
+      }
+    },
     "Next sale": {
       "extractionState": "manual",
       "localizations": {
@@ -31556,6 +31672,35 @@
         }
       }
     },
+    "Open the menu and choose End of day. Count the cash in the drawer and type it in; the till shows any difference.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح القائمة واختر نهاية اليوم. عُدّ النقد في الدرج واكتبه؛ سيعرض الكاشير أي فرق."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مێنیو بکەرەوە و کۆتایی ڕۆژ هەڵبژێرە. پارەی ناو چەکمەجە بژمێرە و بینووسە؛ کاشێر هەر جیاوازییەک پیشان دەدات."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnen Sie das Menü und wählen Sie Tagesabschluss. Zählen Sie das Bargeld in der Schublade und geben Sie es ein; die Kasse zeigt jede Differenz."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez le menu et choisissez Fin de journée. Comptez les espèces du tiroir et saisissez-les ; la caisse affiche tout écart."
+          }
+        }
+      }
+    },
     "Open the till": {
       "extractionState": "manual",
       "localizations": {
@@ -35291,6 +35436,35 @@
         }
       }
     },
+    "Practise in training mode": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تدرّب في وضع التدريب"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لە دۆخی ڕاهێناندا ڕابهێنە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Übungsmodus üben"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S'entraîner en mode formation"
+          }
+        }
+      }
+    },
     "Price": {
       "extractionState": "manual",
       "localizations": {
@@ -38484,6 +38658,35 @@
         }
       }
     },
+    "Refunds, discounts, opening the drawer and other money changes need a manager's PIN. That keeps everyone safe.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسترداد والخصومات وفتح الدرج وتغييرات المال الأخرى تحتاج رمز المدير. هذا يحمي الجميع."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گەڕاندنەوەی پارە، داشکاندن، کردنەوەی چەکمەجە و گۆڕانکارییەکانی تری پارە پێویستیان بە PINی بەڕێوەبەرە. ئەمە هەمووان دەپارێزێت."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstattungen, Rabatte, das Öffnen der Schublade und andere Geldänderungen brauchen die PIN einer Führungskraft. Das schützt alle."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remboursements, remises, ouverture du tiroir et autres opérations d'argent demandent le code d'un responsable. Cela protège tout le monde."
+          }
+        }
+      }
+    },
     "Remove": {
       "localizations": {
         "ar": {
@@ -39106,6 +39309,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restauré."
+          }
+        }
+      }
+    },
+    "Ring it up": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل البيع"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فرۆشتنەکە تۆمار بکە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eintippen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer la vente"
           }
         }
       }
@@ -42819,6 +43051,35 @@
         }
       }
     },
+    "Skip": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تخطٍّ"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تێپەڕاندن"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überspringen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passer"
+          }
+        }
+      }
+    },
     "Small": {
       "extractionState": "manual",
       "localizations": {
@@ -44026,6 +44287,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Repartir de zéro"
+          }
+        }
+      }
+    },
+    "Start selling": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابدأ البيع"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دەست بە فرۆشتن بکە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkauf starten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer à vendre"
           }
         }
       }
@@ -46044,6 +46334,35 @@
         }
       }
     },
+    "Tap Pay, then cash, card or both. For cash, type what they gave you and the till shows the change.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط دفع، ثم نقداً أو بطاقة أو كليهما. للنقد، اكتب المبلغ المُعطى وسيعرض الكاشير الباقي."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دەست لە پارەدان بدە، پاشان نەختینە، کارت یان هەردووکیان. بۆ نەختینە، ئەو بڕەی پێیان دایت بنووسە و کاشێر پاشماوە پیشان دەدات."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen Sie auf Bezahlen, dann bar, Karte oder beides. Bei Barzahlung geben Sie den erhaltenen Betrag ein, die Kasse zeigt das Wechselgeld."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez Payer, puis espèces, carte ou les deux. Pour les espèces, tapez ce qu'on vous a donné et la caisse affiche la monnaie."
+          }
+        }
+      }
+    },
     "Tap an item to switch between all arrived and none arrived, or use − and + for part of it.": {
       "extractionState": "manual",
       "localizations": {
@@ -46069,6 +46388,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Touchez un article pour passer de « tout arrivé » à « rien arrivé », ou utilisez − et + pour une partie."
+          }
+        }
+      }
+    },
+    "Tap an item, search for it, or scan its barcode. Tap a line in the basket to change how many or take money off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اضغط على منتج أو ابحث عنه أو امسح الباركود. اضغط على سطر في السلة لتغيير الكمية أو لخصم مبلغ."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دەست لە کاڵایەک بدە، بەدوایدا بگەڕێ یان بارکۆدەکەی سکان بکە. دەست لە هێڵێکی سەبەتە بدە بۆ گۆڕینی ژمارە یان داشکاندن."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen Sie auf einen Artikel, suchen Sie ihn oder scannen Sie den Barcode. Tippen Sie auf eine Zeile im Warenkorb, um die Menge zu ändern oder einen Rabatt zu geben."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez un article, cherchez-le ou scannez son code-barres. Touchez une ligne du panier pour changer la quantité ou faire une remise."
           }
         }
       }

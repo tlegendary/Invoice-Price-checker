@@ -22,7 +22,7 @@ live inside these, so nobody faces 80 screens at once.
 | Hospitality: kitchen screen, recipes | More › Kitchen, Cost per dish | ✅ |
 | Hospitality: tables, tabs, tips, modifiers | Till › Tables (open tables, send courses to the kitchen, bill with tip and split); modifiers = item options | 🟡 (tables kept on one device) |
 | Branches, sync, backup | Shops, iCloud sharing, save warnings, backup + restore | ✅ |
-| First-run guide for a new cashier | — | ⬜ |
+| First-run guide for a new cashier | Till: shown once per device, menu › How the till works; offers training mode | ✅ |
 
 ## Shared building blocks (App/Views/DesignSystem.swift)
 - `DS` sizes (gap, padding, corner) — use instead of new numbers.
