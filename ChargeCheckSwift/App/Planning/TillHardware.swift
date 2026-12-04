@@ -92,7 +92,7 @@ final class ReceiptPrinter: NSObject, ObservableObject {
     func print(_ text: String, openDrawer: Bool, source: String? = nil) {
         let at = ISO8601DateFormatter().string(from: Date())
         if let source, let done = jobs.jobs.first(where: { $0.source == source && $0.state == .printed }) {
-            if let copy = jobs.reprint(done.id, at: at) { jobs = jobs; _ = copy }
+            _ = jobs.reprint(done.id, at: at)
         } else {
             let job = PrintJob(kind: .receipt, source: source ?? UUID().uuidString, text: text, at: at)
             if jobs.add(job), openDrawer { drawerWith = job.id }
