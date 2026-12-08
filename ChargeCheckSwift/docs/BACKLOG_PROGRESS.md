@@ -238,3 +238,10 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏸ needs Ramyar's de
   exchanged share back to the original payment (`Exchanges.resolve`). Manager say-so asked at Pay, as any refund.
   Payment kinds a phone doesn't know now read as "Other" instead of failing. Tests: ExchangeTests (unit). Screenshots
   added for tables, guide, returns, shelf labels (70–74). The "Test: add 5 free scans" button is removed (Ramyar).
+- 9 Dec — Invoice delete crash fixed (PR #87): a deleted invoice was read by lists that hadn't refreshed yet.
+- 9 Dec — Tables shared between phones (Ramyar's yes): tables and open orders go through iCloud like sales ("Tables ~X",
+  "Tabs ~X"), merged the same way on every phone (Core `HospitalitySync.swift`): every phone's items kept, items taken
+  off stay off, paid stays paid with exactly what was paid, items added after paying become "Ordered after the bill
+  was paid" (never lost, never charged twice), two phones opening one table become one order. Item ids now stay the
+  same through the basket. A table open in the basket picks up items from other phones. Limit: phones catch up every
+  ~30 seconds while the till is open (iCloud), not instantly. Tests: HospitalitySyncTests (unit).

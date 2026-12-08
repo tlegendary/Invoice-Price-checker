@@ -20,7 +20,7 @@ live inside these, so nobody faces 80 screens at once.
 | Payments: card machines, reconciliation | More › Card payments | 🟡 (live providers need merchant accounts) |
 | Security: roles, PINs, approvals, audit | Staff PINs, manager approval, History of changes | ✅ (supervisor role later) |
 | Hospitality: kitchen screen, recipes | More › Kitchen, Cost per dish | ✅ |
-| Hospitality: tables, tabs, tips, modifiers | Till › Tables (open tables, send courses to the kitchen, bill with tip and split); modifiers = item options | 🟡 (tables kept on one device) |
+| Hospitality: tables, tabs, tips, modifiers | Till › Tables (open tables, send courses to the kitchen, bill with tip and split); modifiers = item options | ✅ (shared between phones through iCloud, every ~30 s) |
 | Branches, sync, backup | Shops, iCloud sharing, save warnings, backup + restore | ✅ |
 | First-run guide for a new cashier | Till: shown once per device, menu › How the till works; offers training mode | ✅ |
 

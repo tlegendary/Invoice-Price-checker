@@ -50,7 +50,8 @@ struct BasketLine: Identifiable, Equatable {
     var countable: Bool { !weighed && giftCard == nil }
 
     var sale: SaleLine {
-        SaleLine(itemID: itemID, name: name, qty: qty, price: price, vat: vat, cost: cost, units: units == 1 ? nil : units,
+        // the same id each time, so a table's items are the same items on every phone
+        SaleLine(id: id, itemID: itemID, name: name, qty: qty, price: price, vat: vat, cost: cost, units: units == 1 ? nil : units,
                  discount: discount > 0 ? discount : nil, weighed: weighed ? true : nil, batch: batch, giftCard: giftCard,
                  deal: dealOff > 0 ? dealName : nil)
     }
@@ -121,6 +122,10 @@ struct TillView: View {
     @State private var exchange: ExchangeStart?
     @State private var showReturns = false
     @State private var exchangeProblem = false
+    /// The items of the open table that are in the basket (taking one out of the basket takes it off the table).
+    @State private var tableLineIDs: Set<String> = []
+    /// Something changed on the open table from another phone (paid there, or joined with another order).
+    @State private var tableNotice: String?
     /// Every half minute: the other tills' sales and stock.
     private let ticker = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
 
@@ -338,6 +343,10 @@ struct TillView: View {
                     if customer == nil { customer = till.customer(start.sale.customer) }
                 }
             }
+            .alert(tableNotice ?? "", isPresented: Binding(get: { tableNotice != nil }, set: { if !$0 { tableNotice = nil } })) {
+                Button("OK", role: .cancel) {}
+            }
+            .onChange(of: till.allTabs) { refreshTable() }
             .alert("The exchange couldn't be saved", isPresented: $exchangeProblem) {
                 Button("OK", role: .cancel) {}
             } message: {
@@ -981,6 +990,7 @@ struct TillView: View {
 
     private func clear() {
         exchange = nil
+        tableLineIDs = []
         basket = []
         basketOff = 0
         voucher = nil
@@ -1144,6 +1154,7 @@ struct TillView: View {
                                       weighed: line.weighed == true, batch: line.batch, giftCard: line.giftCard, category: item?.cat ?? "")
             // what was off, less what the offer gives again now (deals are worked out again from the basket)
             restored.manualOff = max(0, (line.discount ?? 0) - restored.offerOff - (line.deal == nil ? 0 : (line.discount ?? 0)))
+            restored.id = line.id
             return restored
         }
     }
@@ -1158,20 +1169,58 @@ struct TillView: View {
             finishFirst = true
             return
         }
+        let picked = till.tab(id: picked.id) ?? picked
         tab = picked
         basket = basketLines(from: picked.lines)
+        tableLineIDs = Set(picked.lines.map(\.id))
         basketOff = 0
         customer = till.customer(picked.customer)
     }
+
+    /// Items of the table taken out of the basket here.
+    private var tableRemoved: Set<String> { tableLineIDs.subtracting(basket.map(\.id)) }
 
     /// Keeps the basket on the table and frees the till for the next order.
     private func saveToTable(_ current: OpenTab) {
         var kept = current
         kept.lines = priced.map(\.sale)
         kept.customer = customer?.id
-        till.saveTab(kept)
+        till.saveTab(kept, removing: tableRemoved)
         tab = nil
         clear()
+    }
+
+    /// Another phone changed the table that's in the basket: its new items come in; if it was paid there, what was
+    /// paid for leaves the basket (never charged twice) and anything else stays as items ordered after the bill.
+    private func refreshTable() {
+        guard let open = tab, let stored = till.tab(id: open.id) else { return }
+        let table = till.tables.first { $0.id == stored.table }?.name ?? ""
+        if stored.closedAt != nil {
+            let paid = Set(stored.lines.map(\.id))
+            let before = basket.count
+            basket.removeAll { paid.contains($0.id) }
+            tableNotice = before == basket.count ? nil
+                : String(localized: "\(table) was paid on another phone. Only what was added here since is left.")
+            if basket.isEmpty {
+                tab = nil
+                clear()
+            } else {
+                tab = till.saveTab(OpenTab(id: stored.id, shop: stored.shop, table: stored.table, covers: stored.covers,
+                                           openedAt: stored.openedAt, lines: priced.map(\.sale), sent: open.sent))
+                tableLineIDs = Set(basket.map(\.id))
+            }
+            return
+        }
+        if stored.id != open.id {
+            tableNotice = String(localized: "\(table) was also opened on another phone. The two orders are now one.")
+        }
+        let have = Set(basket.map(\.id)).union(tableLineIDs)
+        let added = stored.lines.filter { !have.contains($0.id) }
+        if !added.isEmpty {
+            basket += basketLines(from: added)
+            tableLineIDs.formUnion(added.map(\.id))
+        }
+        tab = stored
     }
 
     /// Sends what the table ordered since the last time to the kitchen screens, as a course.
@@ -1187,8 +1236,8 @@ struct TillView: View {
                                  lines: new.map { ($0.name, $0.qty, (category[$0.name] ?? "").isEmpty ? nil : category[$0.name], []) })
         open.sent = Hospitality.markSent(new, sent: open.sent)
         open.lines = priced.map(\.sale)
-        till.saveTab(open)
-        tab = open
+        tab = till.saveTab(open, removing: tableRemoved)
+        tableLineIDs = Set(basket.map(\.id))
     }
 
     /// The cloud check's screenshots (simulator only): "-demoTill tables / guide / returns".
@@ -1287,7 +1336,7 @@ struct TillView: View {
         if let open = tab {
             // a table: anything not yet sent goes to the kitchen now, then the table is free again
             sendToKitchen(course: "")
-            till.closeTab(open.id)
+            till.closeTab(open.id, billed: sale.lines, removing: tableRemoved)
             tab = nil
         } else {
             // restaurant: the food and drink go to their stations' kitchen screens

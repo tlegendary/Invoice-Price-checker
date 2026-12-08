@@ -6,11 +6,13 @@ struct TablesView: View {
     let shop: String
     let pick: (OpenTab) -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var context
     @ObservedObject private var till = TillStore.shared
     @State private var editing: DiningTable?
     @State private var seating: DiningTable?
 
     private var tables: [DiningTable] { till.tables.filter { $0.shop == shop || $0.shop.isEmpty } }
+    private var late: [OpenTab] { till.lateTabs.filter { tab in tables.contains { $0.id == tab.table } } }
 
     var body: some View {
         NavigationStack {
@@ -26,6 +28,30 @@ struct TablesView: View {
                     }
                     .padding(.top, 40)
                 }
+                if !late.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Label("Ordered after the bill was paid", systemImage: "exclamationmark.triangle.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.orange)
+                        Text("Another phone added these after the table paid. Take payment, or take the items off.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                        ForEach(late) { tab in
+                            Button {
+                                pick(tab)
+                                dismiss()
+                            } label: {
+                                LabeledContent(till.tables.first { $0.id == tab.table }?.name ?? "") {
+                                    Text(Money.format(tab.total)).monospacedDigit()
+                                }
+                                .padding(DS.pad)
+                                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: DS.corner))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding([.horizontal, .top])
+                }
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: DS.gap)], spacing: DS.gap) {
                     ForEach(tables) { table in
                         tile(table)
@@ -33,6 +59,8 @@ struct TablesView: View {
                 }
                 .padding()
             }
+            .refreshable { await till.sync(context: context) }
+            .task { await till.sync(context: context) }
             .navigationTitle("Tables")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } }
@@ -100,6 +128,14 @@ struct TablesView: View {
         .buttonStyle(.plain)
         .contextMenu {
             Button { editing = table } label: { Label("Edit", systemImage: "pencil") }
+            if let tab, tab.lines.isEmpty {
+                // opened by mistake: nothing on it, so nothing to pay
+                Button(role: .destructive) {
+                    till.closeTab(tab.id, billed: [])
+                } label: {
+                    Label("Clear this table", systemImage: "xmark.circle")
+                }
+            }
         }
         .accessibilityElement(children: .combine)
     }

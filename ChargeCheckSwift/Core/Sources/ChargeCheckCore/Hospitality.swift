@@ -6,12 +6,18 @@ public struct DiningTable: Codable, Equatable, Hashable, Identifiable, Sendable 
     public var name: String
     public var seats: Int
     public var shop: String
+    /// Last changed (ISO): the latest change wins when phones share tables.
+    public var updated: String?
+    /// Removed (kept so a phone that hasn't heard yet can't bring it back).
+    public var removed: Bool?
 
-    public init(id: String = UUID().uuidString, name: String, seats: Int = 4, shop: String = "") {
+    public init(id: String = UUID().uuidString, name: String, seats: Int = 4, shop: String = "", updated: String? = nil, removed: Bool? = nil) {
         self.id = id
         self.name = name
         self.seats = seats
         self.shop = shop
+        self.updated = updated
+        self.removed = removed
     }
 }
 
@@ -28,9 +34,19 @@ public struct OpenTab: Codable, Equatable, Identifiable, Sendable {
     public var customer: String?
     /// How many of each item (by name) have already gone to the kitchen, so sending again only sends what's new.
     public var sent: [String: Double]
+    /// Last changed (ISO). Phones share open orders; see `Hospitality.mergeTabs`. (Fields below since 9 Dec 2026.)
+    public var updated: String?
+    /// Paid (or cleared). Kept 30 days so a phone that hasn't heard yet can't bring it back as open. On a paid
+    /// order `lines` are exactly what was paid for.
+    public var closedAt: String?
+    /// Two phones opened the same table at once: this order was joined into that one.
+    public var mergedInto: String?
+    /// Lines taken off (their ids), so another phone's older copy can't bring them back.
+    public var removedLines: [String]?
 
     public init(id: String = UUID().uuidString, shop: String, table: String, covers: Int, openedAt: String,
-                openedBy: String? = nil, lines: [SaleLine] = [], customer: String? = nil, sent: [String: Double] = [:]) {
+                openedBy: String? = nil, lines: [SaleLine] = [], customer: String? = nil, sent: [String: Double] = [:],
+                updated: String? = nil, closedAt: String? = nil, mergedInto: String? = nil, removedLines: [String]? = nil) {
         self.id = id
         self.shop = shop
         self.table = table
@@ -40,7 +56,15 @@ public struct OpenTab: Codable, Equatable, Identifiable, Sendable {
         self.lines = lines
         self.customer = customer
         self.sent = sent
+        self.updated = updated
+        self.closedAt = closedAt
+        self.mergedInto = mergedInto
+        self.removedLines = removedLines
     }
+
+    public var isOpen: Bool { closedAt == nil && mergedInto == nil }
+    /// Items ordered on another phone after this table's bill was paid: an order of their own, to pay or clear.
+    public var isLate: Bool { id.hasSuffix(Hospitality.lateSuffix) }
 
     /// What the table owes so far (lines after their discounts), to the penny.
     public var total: Double { Money.round2(lines.pennySum { $0.gross }) }
