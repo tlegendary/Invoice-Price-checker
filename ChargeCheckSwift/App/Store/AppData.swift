@@ -196,7 +196,12 @@ enum AppData {
     }
 
     static func deleteReports(_ ids: Set<String>, context: ModelContext) {
-        for stored in (try? context.fetch(FetchDescriptor<StoredReport>())) ?? [] where ids.contains(stored.uid) {
+        guard !ids.isEmpty else { return }
+        // only the invoices being deleted, each once (a list can ask twice if tapped twice)
+        let wanted = Array(ids)
+        let found = (try? context.fetch(FetchDescriptor<StoredReport>(predicate: #Predicate<StoredReport> { wanted.contains($0.uid) }))) ?? []
+        var done = Set<String>()
+        for stored in found where stored.isLive && done.insert(stored.uid).inserted {
             if let entry = stored.entry { Records.shared.binInvoice(entry) }
             context.delete(stored)
         }
