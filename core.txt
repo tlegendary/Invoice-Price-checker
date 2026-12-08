@@ -1,366 +1,365 @@
-commit: f8cec9b3a12000fa405eb0e247bcdda743bba9d9
+commit: ebdabfd5e6428044ca6bada6bc9771a9dc594031
 result: success
-when: Tue Dec  8 02:47:43 UTC 2026
+when: Tue Dec  8 22:26:27 UTC 2026
 
-oiceDetailsTests.testArabicLabelsRead' passed (0.0 seconds)
-Test Case 'InvoiceDetailsTests.testDatesAndPricesAreNotInvoiceNumbers' started at 2026-12-08 02:47:35.869
+se 'InvoiceDetailsTests.testDatesAndPricesAreNotInvoiceNumbers' started at 2026-12-08 22:26:21.295
 Test Case 'InvoiceDetailsTests.testDatesAndPricesAreNotInvoiceNumbers' passed (0.0 seconds)
-Test Case 'InvoiceDetailsTests.testDueAndExpiryDatesAreSkipped' started at 2026-12-08 02:47:35.869
+Test Case 'InvoiceDetailsTests.testDueAndExpiryDatesAreSkipped' started at 2026-12-08 22:26:21.295
 Test Case 'InvoiceDetailsTests.testDueAndExpiryDatesAreSkipped' passed (0.001 seconds)
-Test Case 'InvoiceDetailsTests.testHeaderBoxWithValuesUnderneath' started at 2026-12-08 02:47:35.869
-Test Case 'InvoiceDetailsTests.testHeaderBoxWithValuesUnderneath' passed (0.0 seconds)
-Test Case 'InvoiceDetailsTests.testNumberKeepsItsYear' started at 2026-12-08 02:47:35.870
-Test Case 'InvoiceDetailsTests.testNumberKeepsItsYear' passed (0.0 seconds)
-Test Case 'InvoiceDetailsTests.testNumberOnTheRowAboveItsLabel' started at 2026-12-08 02:47:35.870
-Test Case 'InvoiceDetailsTests.testNumberOnTheRowAboveItsLabel' passed (0.001 seconds)
-Test Case 'InvoiceDetailsTests.testOtherWordings' started at 2026-12-08 02:47:35.871
+Test Case 'InvoiceDetailsTests.testHeaderBoxWithValuesUnderneath' started at 2026-12-08 22:26:21.296
+Test Case 'InvoiceDetailsTests.testHeaderBoxWithValuesUnderneath' passed (0.001 seconds)
+Test Case 'InvoiceDetailsTests.testNumberKeepsItsYear' started at 2026-12-08 22:26:21.296
+Test Case 'InvoiceDetailsTests.testNumberKeepsItsYear' passed (0.001 seconds)
+Test Case 'InvoiceDetailsTests.testNumberOnTheRowAboveItsLabel' started at 2026-12-08 22:26:21.297
+Test Case 'InvoiceDetailsTests.testNumberOnTheRowAboveItsLabel' passed (0.002 seconds)
+Test Case 'InvoiceDetailsTests.testOtherWordings' started at 2026-12-08 22:26:21.299
 Test Case 'InvoiceDetailsTests.testOtherWordings' passed (0.001 seconds)
-Test Case 'InvoiceDetailsTests.testPostcodeIsNotTheInvoiceNumber' started at 2026-12-08 02:47:35.872
+Test Case 'InvoiceDetailsTests.testPostcodeIsNotTheInvoiceNumber' started at 2026-12-08 22:26:21.299
 Test Case 'InvoiceDetailsTests.testPostcodeIsNotTheInvoiceNumber' passed (0.0 seconds)
-Test Suite 'InvoiceDetailsTests' passed at 2026-12-08 02:47:35.872
-	 Executed 9 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
-Test Suite 'KitchenTests' started at 2026-12-08 02:47:35.872
-Test Case 'KitchenTests.testARecallPutsItBack' started at 2026-12-08 02:47:35.872
+Test Suite 'InvoiceDetailsTests' passed at 2026-12-08 22:26:21.300
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.009 (0.009) seconds
+Test Suite 'KitchenTests' started at 2026-12-08 22:26:21.300
+Test Case 'KitchenTests.testARecallPutsItBack' started at 2026-12-08 22:26:21.300
 Test Case 'KitchenTests.testARecallPutsItBack' passed (0.0 seconds)
-Test Case 'KitchenTests.testAnOrderIsSplitByStation' started at 2026-12-08 02:47:35.873
+Test Case 'KitchenTests.testAnOrderIsSplitByStation' started at 2026-12-08 22:26:21.300
 Test Case 'KitchenTests.testAnOrderIsSplitByStation' passed (0.0 seconds)
-Test Case 'KitchenTests.testItemsAddedLaterGoAsAnAddOnWithOnlyTheNewOnes' started at 2026-12-08 02:47:35.873
+Test Case 'KitchenTests.testItemsAddedLaterGoAsAnAddOnWithOnlyTheNewOnes' started at 2026-12-08 22:26:21.300
 Test Case 'KitchenTests.testItemsAddedLaterGoAsAnAddOnWithOnlyTheNewOnes' passed (0.0 seconds)
-Test Case 'KitchenTests.testPrinterText' started at 2026-12-08 02:47:35.873
-Test Case 'KitchenTests.testPrinterText' passed (0.0 seconds)
-Test Case 'KitchenTests.testTwoIPadsTappingTheSameTicketLoseNothing' started at 2026-12-08 02:47:35.873
+Test Case 'KitchenTests.testPrinterText' started at 2026-12-08 22:26:21.300
+Test Case 'KitchenTests.testPrinterText' passed (0.001 seconds)
+Test Case 'KitchenTests.testTwoIPadsTappingTheSameTicketLoseNothing' started at 2026-12-08 22:26:21.301
 Test Case 'KitchenTests.testTwoIPadsTappingTheSameTicketLoseNothing' passed (0.0 seconds)
-Test Suite 'KitchenTests' passed at 2026-12-08 02:47:35.874
+Test Suite 'KitchenTests' passed at 2026-12-08 22:26:21.301
 	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'LabelsTests' started at 2026-12-08 02:47:35.874
-Test Case 'LabelsTests.testCopiesAndBarcodes' started at 2026-12-08 02:47:35.874
+Test Suite 'LabelsTests' started at 2026-12-08 22:26:21.301
+Test Case 'LabelsTests.testCopiesAndBarcodes' started at 2026-12-08 22:26:21.301
 Test Case 'LabelsTests.testCopiesAndBarcodes' passed (0.0 seconds)
-Test Case 'LabelsTests.testLabelsFillTheSheetAcrossThenDown' started at 2026-12-08 02:47:35.874
+Test Case 'LabelsTests.testLabelsFillTheSheetAcrossThenDown' started at 2026-12-08 22:26:21.301
 Test Case 'LabelsTests.testLabelsFillTheSheetAcrossThenDown' passed (0.0 seconds)
-Test Suite 'LabelsTests' passed at 2026-12-08 02:47:35.874
+Test Suite 'LabelsTests' passed at 2026-12-08 22:26:21.301
 	 Executed 2 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
-Test Suite 'LanguageTests' started at 2026-12-08 02:47:35.874
-Test Case 'LanguageTests.testArabicInvoiceInDinars' started at 2026-12-08 02:47:35.874
+Test Suite 'LanguageTests' started at 2026-12-08 22:26:21.301
+Test Case 'LanguageTests.testArabicInvoiceInDinars' started at 2026-12-08 22:26:21.301
 Test Case 'LanguageTests.testArabicInvoiceInDinars' passed (0.001 seconds)
-Test Case 'LanguageTests.testCurrencies' started at 2026-12-08 02:47:35.875
+Test Case 'LanguageTests.testCurrencies' started at 2026-12-08 22:26:21.302
 Test Case 'LanguageTests.testCurrencies' passed (0.0 seconds)
-Test Case 'LanguageTests.testEnglishIsUnchanged' started at 2026-12-08 02:47:35.875
+Test Case 'LanguageTests.testEnglishIsUnchanged' started at 2026-12-08 22:26:21.303
 Test Case 'LanguageTests.testEnglishIsUnchanged' passed (0.0 seconds)
-Test Case 'LanguageTests.testGermanInvoice' started at 2026-12-08 02:47:35.875
+Test Case 'LanguageTests.testGermanInvoice' started at 2026-12-08 22:26:21.303
 Test Case 'LanguageTests.testGermanInvoice' passed (0.001 seconds)
-Test Case 'LanguageTests.testNamesInOtherAlphabetsMatch' started at 2026-12-08 02:47:35.875
-Test Case 'LanguageTests.testNamesInOtherAlphabetsMatch' passed (0.006 seconds)
-Test Case 'LanguageTests.testPackSizeWarning' started at 2026-12-08 02:47:35.881
-Test Case 'LanguageTests.testPackSizeWarning' passed (0.0 seconds)
-Test Suite 'LanguageTests' passed at 2026-12-08 02:47:35.881
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
-Test Suite 'LedgerTests' started at 2026-12-08 02:47:35.881
-Test Case 'LedgerTests.testAPackIsOnlyCountedOnce' started at 2026-12-08 02:47:35.881
+Test Case 'LanguageTests.testNamesInOtherAlphabetsMatch' started at 2026-12-08 22:26:21.304
+Test Case 'LanguageTests.testNamesInOtherAlphabetsMatch' passed (0.022 seconds)
+Test Case 'LanguageTests.testPackSizeWarning' started at 2026-12-08 22:26:21.326
+Test Case 'LanguageTests.testPackSizeWarning' passed (0.001 seconds)
+Test Suite 'LanguageTests' passed at 2026-12-08 22:26:21.326
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.025 (0.025) seconds
+Test Suite 'LedgerTests' started at 2026-12-08 22:26:21.326
+Test Case 'LedgerTests.testAPackIsOnlyCountedOnce' started at 2026-12-08 22:26:21.326
 Test Case 'LedgerTests.testAPackIsOnlyCountedOnce' passed (0.0 seconds)
-Test Case 'LedgerTests.testProductsMatchAppStoreConnect' started at 2026-12-08 02:47:35.882
+Test Case 'LedgerTests.testProductsMatchAppStoreConnect' started at 2026-12-08 22:26:21.326
 Test Case 'LedgerTests.testProductsMatchAppStoreConnect' passed (0.0 seconds)
-Test Case 'LedgerTests.testRestoringABackupCannotBringBackUsedScans' started at 2026-12-08 02:47:35.882
+Test Case 'LedgerTests.testRestoringABackupCannotBringBackUsedScans' started at 2026-12-08 22:26:21.326
 Test Case 'LedgerTests.testRestoringABackupCannotBringBackUsedScans' passed (0.0 seconds)
-Test Case 'LedgerTests.testSavedAndLoaded' started at 2026-12-08 02:47:35.882
+Test Case 'LedgerTests.testSavedAndLoaded' started at 2026-12-08 22:26:21.327
 Test Case 'LedgerTests.testSavedAndLoaded' passed (0.0 seconds)
-Test Case 'LedgerTests.testUsingScans' started at 2026-12-08 02:47:35.882
+Test Case 'LedgerTests.testUsingScans' started at 2026-12-08 22:26:21.327
 Test Case 'LedgerTests.testUsingScans' passed (0.0 seconds)
-Test Suite 'LedgerTests' passed at 2026-12-08 02:47:35.882
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
-Test Suite 'MoneyInsightsTests' started at 2026-12-08 02:47:35.882
-Test Case 'MoneyInsightsTests.testBigItemsWithCheaperElsewhere' started at 2026-12-08 02:47:35.882
-Test Case 'MoneyInsightsTests.testBigItemsWithCheaperElsewhere' passed (0.002 seconds)
-Test Case 'MoneyInsightsTests.testBudgets' started at 2026-12-08 02:47:35.884
+Test Suite 'LedgerTests' passed at 2026-12-08 22:26:21.327
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'MoneyInsightsTests' started at 2026-12-08 22:26:21.327
+Test Case 'MoneyInsightsTests.testBigItemsWithCheaperElsewhere' started at 2026-12-08 22:26:21.327
+Test Case 'MoneyInsightsTests.testBigItemsWithCheaperElsewhere' passed (0.001 seconds)
+Test Case 'MoneyInsightsTests.testBudgets' started at 2026-12-08 22:26:21.328
 Test Case 'MoneyInsightsTests.testBudgets' passed (0.001 seconds)
-Test Case 'MoneyInsightsTests.testCreditSpeed' started at 2026-12-08 02:47:35.885
+Test Case 'MoneyInsightsTests.testCreditSpeed' started at 2026-12-08 22:26:21.329
 Test Case 'MoneyInsightsTests.testCreditSpeed' passed (0.001 seconds)
-Test Case 'MoneyInsightsTests.testDealsEnding' started at 2026-12-08 02:47:35.886
+Test Case 'MoneyInsightsTests.testDealsEnding' started at 2026-12-08 22:26:21.330
 Test Case 'MoneyInsightsTests.testDealsEnding' passed (0.001 seconds)
-Test Case 'MoneyInsightsTests.testSpendingByCategoryThisMonthAndLast' started at 2026-12-08 02:47:35.886
-Test Case 'MoneyInsightsTests.testSpendingByCategoryThisMonthAndLast' passed (0.0 seconds)
-Test Case 'MoneyInsightsTests.testUnitPrices' started at 2026-12-08 02:47:35.887
+Test Case 'MoneyInsightsTests.testSpendingByCategoryThisMonthAndLast' started at 2026-12-08 22:26:21.331
+Test Case 'MoneyInsightsTests.testSpendingByCategoryThisMonthAndLast' passed (0.001 seconds)
+Test Case 'MoneyInsightsTests.testUnitPrices' started at 2026-12-08 22:26:21.332
 Test Case 'MoneyInsightsTests.testUnitPrices' passed (0.0 seconds)
-Test Case 'MoneyInsightsTests.testVATByQuarterAndSupplier' started at 2026-12-08 02:47:35.887
-Test Case 'MoneyInsightsTests.testVATByQuarterAndSupplier' passed (0.001 seconds)
-Test Case 'MoneyInsightsTests.testYearlyCostOfARise' started at 2026-12-08 02:47:35.888
-Test Case 'MoneyInsightsTests.testYearlyCostOfARise' passed (0.001 seconds)
-Test Suite 'MoneyInsightsTests' passed at 2026-12-08 02:47:35.888
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.006 (0.006) seconds
-Test Suite 'MoneyRoundingInUseTests' started at 2026-12-08 02:47:35.888
-Test Case 'MoneyRoundingInUseTests.testInvoiceSavedBeforeTheFixIsStillFoundAsTheSameInvoice' started at 2026-12-08 02:47:35.888
+Test Case 'MoneyInsightsTests.testVATByQuarterAndSupplier' started at 2026-12-08 22:26:21.332
+Test Case 'MoneyInsightsTests.testVATByQuarterAndSupplier' passed (0.102 seconds)
+Test Case 'MoneyInsightsTests.testYearlyCostOfARise' started at 2026-12-08 22:26:21.434
+Test Case 'MoneyInsightsTests.testYearlyCostOfARise' passed (0.102 seconds)
+Test Suite 'MoneyInsightsTests' passed at 2026-12-08 22:26:21.536
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.209 (0.209) seconds
+Test Suite 'MoneyRoundingInUseTests' started at 2026-12-08 22:26:21.536
+Test Case 'MoneyRoundingInUseTests.testInvoiceSavedBeforeTheFixIsStillFoundAsTheSameInvoice' started at 2026-12-08 22:26:21.536
 Test Case 'MoneyRoundingInUseTests.testInvoiceSavedBeforeTheFixIsStillFoundAsTheSameInvoice' passed (0.0 seconds)
-Test Case 'MoneyRoundingInUseTests.testNoMinusZero' started at 2026-12-08 02:47:35.889
-Test Case 'MoneyRoundingInUseTests.testNoMinusZero' passed (0.101 seconds)
-Test Case 'MoneyRoundingInUseTests.testWeighedLineAndItsVat' started at 2026-12-08 02:47:35.989
-Test Case 'MoneyRoundingInUseTests.testWeighedLineAndItsVat' passed (0.0 seconds)
-Test Suite 'MoneyRoundingInUseTests' passed at 2026-12-08 02:47:35.989
+Test Case 'MoneyRoundingInUseTests.testNoMinusZero' started at 2026-12-08 22:26:21.536
+Test Case 'MoneyRoundingInUseTests.testNoMinusZero' passed (0.0 seconds)
+Test Case 'MoneyRoundingInUseTests.testWeighedLineAndItsVat' started at 2026-12-08 22:26:21.537
+Test Case 'MoneyRoundingInUseTests.testWeighedLineAndItsVat' passed (0.1 seconds)
+Test Suite 'MoneyRoundingInUseTests' passed at 2026-12-08 22:26:21.637
 	 Executed 3 tests, with 0 failures (0 unexpected) in 0.101 (0.101) seconds
-Test Suite 'MoneyRoundingTests' started at 2026-12-08 02:47:35.989
-Test Case 'MoneyRoundingTests.testEveryHalfPennyUpTo2000' started at 2026-12-08 02:47:35.989
-Test Case 'MoneyRoundingTests.testEveryHalfPennyUpTo2000' passed (0.014 seconds)
-Test Case 'MoneyRoundingTests.testHalfPenniesRoundUp' started at 2026-12-08 02:47:36.003
+Test Suite 'MoneyRoundingTests' started at 2026-12-08 22:26:21.637
+Test Case 'MoneyRoundingTests.testEveryHalfPennyUpTo2000' started at 2026-12-08 22:26:21.637
+Test Case 'MoneyRoundingTests.testEveryHalfPennyUpTo2000' passed (0.027 seconds)
+Test Case 'MoneyRoundingTests.testHalfPenniesRoundUp' started at 2026-12-08 22:26:21.664
 Test Case 'MoneyRoundingTests.testHalfPenniesRoundUp' passed (0.0 seconds)
-Test Case 'MoneyRoundingTests.testMinusAmountsRoundLikePlusAmounts' started at 2026-12-08 02:47:36.003
-Test Case 'MoneyRoundingTests.testMinusAmountsRoundLikePlusAmounts' passed (0.003 seconds)
-Test Case 'MoneyRoundingTests.testOddValuesAreSafe' started at 2026-12-08 02:47:36.006
+Test Case 'MoneyRoundingTests.testMinusAmountsRoundLikePlusAmounts' started at 2026-12-08 22:26:21.664
+Test Case 'MoneyRoundingTests.testMinusAmountsRoundLikePlusAmounts' passed (0.005 seconds)
+Test Case 'MoneyRoundingTests.testOddValuesAreSafe' started at 2026-12-08 22:26:21.669
 Test Case 'MoneyRoundingTests.testOddValuesAreSafe' passed (0.0 seconds)
-Test Case 'MoneyRoundingTests.testOrdinaryAmountsAreUnchanged' started at 2026-12-08 02:47:36.006
+Test Case 'MoneyRoundingTests.testOrdinaryAmountsAreUnchanged' started at 2026-12-08 22:26:21.669
 Test Case 'MoneyRoundingTests.testOrdinaryAmountsAreUnchanged' passed (0.0 seconds)
-Test Case 'MoneyRoundingTests.testRoundingTwiceChangesNothing' started at 2026-12-08 02:47:36.006
+Test Case 'MoneyRoundingTests.testRoundingTwiceChangesNothing' started at 2026-12-08 22:26:21.669
 Test Case 'MoneyRoundingTests.testRoundingTwiceChangesNothing' passed (0.0 seconds)
-Test Case 'MoneyRoundingTests.testWeighedLineTotals' started at 2026-12-08 02:47:36.006
-Test Case 'MoneyRoundingTests.testWeighedLineTotals' passed (0.056 seconds)
-Test Case 'MoneyRoundingTests.testWorkedOutHalfPenniesRoundUp' started at 2026-12-08 02:47:36.062
+Test Case 'MoneyRoundingTests.testWeighedLineTotals' started at 2026-12-08 22:26:21.669
+Test Case 'MoneyRoundingTests.testWeighedLineTotals' passed (0.113 seconds)
+Test Case 'MoneyRoundingTests.testWorkedOutHalfPenniesRoundUp' started at 2026-12-08 22:26:21.782
 Test Case 'MoneyRoundingTests.testWorkedOutHalfPenniesRoundUp' passed (0.0 seconds)
-Test Suite 'MoneyRoundingTests' passed at 2026-12-08 02:47:36.062
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.073 (0.073) seconds
-Test Suite 'NameIdeasTests' started at 2026-12-08 02:47:36.062
-Test Case 'NameIdeasTests.testBurgerBoxCodeOnItsOwn' started at 2026-12-08 02:47:36.062
+Test Suite 'MoneyRoundingTests' passed at 2026-12-08 22:26:21.782
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.145 (0.145) seconds
+Test Suite 'NameIdeasTests' started at 2026-12-08 22:26:21.782
+Test Case 'NameIdeasTests.testBurgerBoxCodeOnItsOwn' started at 2026-12-08 22:26:21.782
 Test Case 'NameIdeasTests.testBurgerBoxCodeOnItsOwn' passed (0.0 seconds)
-Test Case 'NameIdeasTests.testNotOfferedTwiceOrTooLoose' started at 2026-12-08 02:47:36.062
+Test Case 'NameIdeasTests.testNotOfferedTwiceOrTooLoose' started at 2026-12-08 22:26:21.782
 Test Case 'NameIdeasTests.testNotOfferedTwiceOrTooLoose' passed (0.0 seconds)
-Test Case 'NameIdeasTests.testNothingThatFitsAnotherItem' started at 2026-12-08 02:47:36.063
+Test Case 'NameIdeasTests.testNothingThatFitsAnotherItem' started at 2026-12-08 22:26:21.782
 Test Case 'NameIdeasTests.testNothingThatFitsAnotherItem' passed (0.0 seconds)
-Test Case 'NameIdeasTests.testQuarterPounderGetsShorthand' started at 2026-12-08 02:47:36.063
+Test Case 'NameIdeasTests.testQuarterPounderGetsShorthand' started at 2026-12-08 22:26:21.783
 Test Case 'NameIdeasTests.testQuarterPounderGetsShorthand' passed (0.0 seconds)
-Test Case 'NameIdeasTests.testSizesAndCodes' started at 2026-12-08 02:47:36.063
+Test Case 'NameIdeasTests.testSizesAndCodes' started at 2026-12-08 22:26:21.783
 Test Case 'NameIdeasTests.testSizesAndCodes' passed (0.0 seconds)
-Test Case 'NameIdeasTests.testSuggestedNameIsThenRecognisedWithConfidence' started at 2026-12-08 02:47:36.063
+Test Case 'NameIdeasTests.testSuggestedNameIsThenRecognisedWithConfidence' started at 2026-12-08 22:26:21.783
 Test Case 'NameIdeasTests.testSuggestedNameIsThenRecognisedWithConfidence' passed (0.0 seconds)
-Test Suite 'NameIdeasTests' passed at 2026-12-08 02:47:36.063
+Test Suite 'NameIdeasTests' passed at 2026-12-08 22:26:21.783
 	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'OrderReceiptTests' started at 2026-12-08 02:47:36.063
-Test Case 'OrderReceiptTests.testAnOrderThatComesInTwoParts' started at 2026-12-08 02:47:36.063
+Test Suite 'OrderReceiptTests' started at 2026-12-08 22:26:21.783
+Test Case 'OrderReceiptTests.testAnOrderThatComesInTwoParts' started at 2026-12-08 22:26:21.783
 Test Case 'OrderReceiptTests.testAnOrderThatComesInTwoParts' passed (0.0 seconds)
-Test Case 'OrderReceiptTests.testMissingLinesDeliverNothingAndExtrasAreShown' started at 2026-12-08 02:47:36.064
+Test Case 'OrderReceiptTests.testMissingLinesDeliverNothingAndExtrasAreShown' started at 2026-12-08 22:26:21.784
 Test Case 'OrderReceiptTests.testMissingLinesDeliverNothingAndExtrasAreShown' passed (0.0 seconds)
-Test Case 'OrderReceiptTests.testNotYetAndOldOrdersStillLoad' started at 2026-12-08 02:47:36.064
+Test Case 'OrderReceiptTests.testNotYetAndOldOrdersStillLoad' started at 2026-12-08 22:26:21.784
 Test Case 'OrderReceiptTests.testNotYetAndOldOrdersStillLoad' passed (0.0 seconds)
-Test Suite 'OrderReceiptTests' passed at 2026-12-08 02:47:36.064
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
-Test Suite 'OrderTests' started at 2026-12-08 02:47:36.064
-Test Case 'OrderTests.testAllAsOrderedHasNoGaps' started at 2026-12-08 02:47:36.064
+Test Suite 'OrderReceiptTests' passed at 2026-12-08 22:26:21.784
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'OrderTests' started at 2026-12-08 22:26:21.784
+Test Case 'OrderTests.testAllAsOrderedHasNoGaps' started at 2026-12-08 22:26:21.784
 Test Case 'OrderTests.testAllAsOrderedHasNoGaps' passed (0.0 seconds)
-Test Case 'OrderTests.testMessageAndLikelyInvoice' started at 2026-12-08 02:47:36.064
+Test Case 'OrderTests.testMessageAndLikelyInvoice' started at 2026-12-08 22:26:21.784
 Test Case 'OrderTests.testMessageAndLikelyInvoice' passed (0.001 seconds)
-Test Case 'OrderTests.testMissingLineDeliveredNothing' started at 2026-12-08 02:47:36.065
+Test Case 'OrderTests.testMissingLineDeliveredNothing' started at 2026-12-08 22:26:21.786
 Test Case 'OrderTests.testMissingLineDeliveredNothing' passed (0.0 seconds)
-Test Case 'OrderTests.testOrderedDeliveredInvoiced' started at 2026-12-08 02:47:36.065
+Test Case 'OrderTests.testOrderedDeliveredInvoiced' started at 2026-12-08 22:26:21.786
 Test Case 'OrderTests.testOrderedDeliveredInvoiced' passed (0.0 seconds)
-Test Case 'OrderTests.testOrdersSurviveABackup' started at 2026-12-08 02:47:36.065
+Test Case 'OrderTests.testOrdersSurviveABackup' started at 2026-12-08 22:26:21.787
 Test Case 'OrderTests.testOrdersSurviveABackup' passed (0.0 seconds)
-Test Case 'OrderTests.testUsualQuantities' started at 2026-12-08 02:47:36.066
+Test Case 'OrderTests.testUsualQuantities' started at 2026-12-08 22:26:21.787
 Test Case 'OrderTests.testUsualQuantities' passed (0.0 seconds)
-Test Suite 'OrderTests' passed at 2026-12-08 02:47:36.066
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
-Test Suite 'OverspendTests' started at 2026-12-08 02:47:36.066
-Test Case 'OverspendTests.testSpendingWithinTheBalanceIsFine' started at 2026-12-08 02:47:36.066
-Test Case 'OverspendTests.testSpendingWithinTheBalanceIsFine' passed (0.1 seconds)
-Test Case 'OverspendTests.testTheSameSaleInTwoFilesCountsOnce' started at 2026-12-08 02:47:36.166
+Test Suite 'OrderTests' passed at 2026-12-08 22:26:21.787
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'OverspendTests' started at 2026-12-08 22:26:21.787
+Test Case 'OverspendTests.testSpendingWithinTheBalanceIsFine' started at 2026-12-08 22:26:21.787
+Test Case 'OverspendTests.testSpendingWithinTheBalanceIsFine' passed (0.0 seconds)
+Test Case 'OverspendTests.testTheSameSaleInTwoFilesCountsOnce' started at 2026-12-08 22:26:21.788
 Test Case 'OverspendTests.testTheSameSaleInTwoFilesCountsOnce' passed (0.0 seconds)
-Test Case 'OverspendTests.testTwoOfflineTillsSpendingTheSameCardAreFoundAndNothingIsLost' started at 2026-12-08 02:47:36.166
+Test Case 'OverspendTests.testTwoOfflineTillsSpendingTheSameCardAreFoundAndNothingIsLost' started at 2026-12-08 22:26:21.788
 Test Case 'OverspendTests.testTwoOfflineTillsSpendingTheSameCardAreFoundAndNothingIsLost' passed (0.0 seconds)
-Test Suite 'OverspendTests' passed at 2026-12-08 02:47:36.166
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.1 (0.1) seconds
-Test Suite 'OverviewTests' started at 2026-12-08 02:47:36.166
-Test Case 'OverviewTests.testDueDateIgnoresAnUnlikelyPrintedDate' started at 2026-12-08 02:47:36.166
-Test Case 'OverviewTests.testDueDateIgnoresAnUnlikelyPrintedDate' passed (0.0 seconds)
-Test Case 'OverviewTests.testDueDates' started at 2026-12-08 02:47:36.167
-Test Case 'OverviewTests.testDueDates' passed (0.102 seconds)
-Test Case 'OverviewTests.testHomeFigures' started at 2026-12-08 02:47:36.269
-Test Case 'OverviewTests.testHomeFigures' passed (0.001 seconds)
-Test Case 'OverviewTests.testLateCreditsAndLostMoney' started at 2026-12-08 02:47:36.270
-Test Case 'OverviewTests.testLateCreditsAndLostMoney' passed (0.001 seconds)
-Test Case 'OverviewTests.testSearchEverything' started at 2026-12-08 02:47:36.270
-Test Case 'OverviewTests.testSearchEverything' passed (0.0 seconds)
-Test Suite 'OverviewTests' passed at 2026-12-08 02:47:36.271
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.104 (0.104) seconds
-Test Suite 'PackGuessTests' started at 2026-12-08 02:47:36.271
-Test Case 'PackGuessTests.testGuesses' started at 2026-12-08 02:47:36.271
-Test Case 'PackGuessTests.testGuesses' passed (0.0 seconds)
-Test Suite 'PackGuessTests' passed at 2026-12-08 02:47:36.271
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
-Test Suite 'ParserTests' started at 2026-12-08 02:47:36.271
-Test Case 'ParserTests.testCheckingAnInvoice' started at 2026-12-08 02:47:36.271
-Test Case 'ParserTests.testCheckingAnInvoice' passed (0.001 seconds)
-Test Case 'ParserTests.testCleanNames' started at 2026-12-08 02:47:36.272
-Test Case 'ParserTests.testCleanNames' passed (0.059 seconds)
-Test Case 'ParserTests.testConsensus' started at 2026-12-08 02:47:36.331
-Test Case 'ParserTests.testConsensus' passed (0.002 seconds)
-Test Case 'ParserTests.testKnownWords' started at 2026-12-08 02:47:36.333
-Test Case 'ParserTests.testKnownWords' passed (0.0 seconds)
-Test Case 'ParserTests.testLines' started at 2026-12-08 02:47:36.334
-Test Case 'ParserTests.testLines' passed (0.166 seconds)
-Test Case 'ParserTests.testMergingTwoReads' started at 2026-12-08 02:47:36.500
-Test Case 'ParserTests.testMergingTwoReads' passed (0.067 seconds)
-Test Case 'ParserTests.testRowsFromPositions' started at 2026-12-08 02:47:36.567
-Test Case 'ParserTests.testRowsFromPositions' passed (0.002 seconds)
-Test Case 'ParserTests.testWholeInvoices' started at 2026-12-08 02:47:36.569
-Test Case 'ParserTests.testWholeInvoices' passed (0.027 seconds)
-Test Suite 'ParserTests' passed at 2026-12-08 02:47:36.596
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.325 (0.325) seconds
-Test Suite 'PayAmountTests' started at 2026-12-08 02:47:36.596
-Test Case 'PayAmountTests.testAMisreadTotalIsNotUsed' started at 2026-12-08 02:47:36.596
-Test Case 'PayAmountTests.testAMisreadTotalIsNotUsed' passed (0.0 seconds)
-Test Case 'PayAmountTests.testAMissedLineIsNoticedFromTheInvoiceTotalAlone' started at 2026-12-08 02:47:36.596
-Test Case 'PayAmountTests.testAMissedLineIsNoticedFromTheInvoiceTotalAlone' passed (0.0 seconds)
-Test Case 'PayAmountTests.testThePrintedTotalIsWhatIsInvoiced' started at 2026-12-08 02:47:36.596
-Test Case 'PayAmountTests.testThePrintedTotalIsWhatIsInvoiced' passed (0.0 seconds)
-Test Suite 'PayAmountTests' passed at 2026-12-08 02:47:36.597
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'PayBreakdownTests' started at 2026-12-08 02:47:36.597
-Test Case 'PayBreakdownTests.testAnOverchargeComesOffTheNetAndItsVatOffTheVat' started at 2026-12-08 02:47:36.597
-Test Case 'PayBreakdownTests.testAnOverchargeComesOffTheNetAndItsVatOffTheVat' passed (0.0 seconds)
-Test Case 'PayBreakdownTests.testEachLinesOwnVatRateIsUsedWhenItsKnown' started at 2026-12-08 02:47:36.597
-Test Case 'PayBreakdownTests.testEachLinesOwnVatRateIsUsedWhenItsKnown' passed (0.0 seconds)
-Test Case 'PayBreakdownTests.testEveryInvoiceAddsUp' started at 2026-12-08 02:47:36.597
-Test Case 'PayBreakdownTests.testEveryInvoiceAddsUp' passed (0.042 seconds)
-Test Case 'PayBreakdownTests.testEveryScreensTotalsAddUp' started at 2026-12-08 02:47:36.639
-Test Case 'PayBreakdownTests.testEveryScreensTotalsAddUp' passed (0.225 seconds)
-Test Case 'PayBreakdownTests.testMisreadOrMissingNet' started at 2026-12-08 02:47:36.864
-Test Case 'PayBreakdownTests.testMisreadOrMissingNet' passed (0.0 seconds)
-Test Case 'PayBreakdownTests.testMissingItemsComeOffWithTheirVat' started at 2026-12-08 02:47:36.864
-Test Case 'PayBreakdownTests.testMissingItemsComeOffWithTheirVat' passed (0.0 seconds)
-Test Case 'PayBreakdownTests.testNothingGoesBelowZero' started at 2026-12-08 02:47:36.865
-Test Case 'PayBreakdownTests.testNothingGoesBelowZero' passed (0.0 seconds)
-Test Case 'PayBreakdownTests.testOldNamesGiveTheSameFigures' started at 2026-12-08 02:47:36.865
-Test Case 'PayBreakdownTests.testOldNamesGiveTheSameFigures' passed (0.0 seconds)
-Test Case 'PayBreakdownTests.testUnknownVatIsNeverGuessed' started at 2026-12-08 02:47:36.865
-Test Case 'PayBreakdownTests.testUnknownVatIsNeverGuessed' passed (0.0 seconds)
-Test Case 'PayBreakdownTests.testVatComesOffOnlyForItemsThatHadVat' started at 2026-12-08 02:47:36.865
-Test Case 'PayBreakdownTests.testVatComesOffOnlyForItemsThatHadVat' passed (0.0 seconds)
-Test Suite 'PayBreakdownTests' passed at 2026-12-08 02:47:36.865
-	 Executed 10 tests, with 0 failures (0 unexpected) in 0.268 (0.268) seconds
-Test Suite 'PaymentRunnerTests' started at 2026-12-08 02:47:36.865
-Test Case 'PaymentRunnerTests.testATimeoutIsCheckedNotChargedAgain' started at 2026-12-08 02:47:36.865
-Test Case 'PaymentRunnerTests.testATimeoutIsCheckedNotChargedAgain' passed (0.1 seconds)
-Test Case 'PaymentRunnerTests.testATimeoutTheCardCompanyNeverGotIsNothingTaken' started at 2026-12-08 02:47:36.965
-Test Case 'PaymentRunnerTests.testATimeoutTheCardCompanyNeverGotIsNothingTaken' passed (0.0 seconds)
-Test Case 'PaymentRunnerTests.testAfterACrashOpenAttemptsAreCheckedOnLaunch' started at 2026-12-08 02:47:36.966
-Test Case 'PaymentRunnerTests.testAfterACrashOpenAttemptsAreCheckedOnLaunch' passed (0.0 seconds)
-Test Case 'PaymentRunnerTests.testApproveDeclineCancel' started at 2026-12-08 02:47:36.966
-Test Case 'PaymentRunnerTests.testApproveDeclineCancel' passed (0.0 seconds)
-Test Case 'PaymentRunnerTests.testIfItCantBeSavedFirstTheCardIsNeverAsked' started at 2026-12-08 02:47:36.966
-Test Case 'PaymentRunnerTests.testIfItCantBeSavedFirstTheCardIsNeverAsked' passed (0.0 seconds)
-Test Case 'PaymentRunnerTests.testOfflineIsUnknownUntilChecked' started at 2026-12-08 02:47:36.966
-Test Case 'PaymentRunnerTests.testOfflineIsUnknownUntilChecked' passed (0.0 seconds)
-Test Case 'PaymentRunnerTests.testRefundsGoThroughTheCardCompanyAndAreCapped' started at 2026-12-08 02:47:36.966
-Test Case 'PaymentRunnerTests.testRefundsGoThroughTheCardCompanyAndAreCapped' passed (0.0 seconds)
-Test Case 'PaymentRunnerTests.testSendingTheSameAttemptAgainNeverChargesTwice' started at 2026-12-08 02:47:36.967
-Test Case 'PaymentRunnerTests.testSendingTheSameAttemptAgainNeverChargesTwice' passed (0.0 seconds)
-Test Suite 'PaymentRunnerTests' passed at 2026-12-08 02:47:36.967
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.102 (0.102) seconds
-Test Suite 'PaymentTests' started at 2026-12-08 02:47:36.967
-Test Case 'PaymentTests.testADeclinedCardCanBeFollowedByAnother' started at 2026-12-08 02:47:36.967
-Test Case 'PaymentTests.testADeclinedCardCanBeFollowedByAnother' passed (0.0 seconds)
-Test Case 'PaymentTests.testAProviderPaymentIsVerifiedOnlyByTheProvider' started at 2026-12-08 02:47:36.967
-Test Case 'PaymentTests.testAProviderPaymentIsVerifiedOnlyByTheProvider' passed (0.1 seconds)
-Test Case 'PaymentTests.testATimeoutMeansUnknownNotFailed' started at 2026-12-08 02:47:37.067
-Test Case 'PaymentTests.testATimeoutMeansUnknownNotFailed' passed (0.0 seconds)
-Test Case 'PaymentTests.testCardMachinePaymentsAreRecordedAsConfirmedNotVerified' started at 2026-12-08 02:47:37.067
-Test Case 'PaymentTests.testCardMachinePaymentsAreRecordedAsConfirmedNotVerified' passed (0.0 seconds)
-Test Case 'PaymentTests.testCashAndASeparateCardMachineAreConfirmedByAPersonNotVerified' started at 2026-12-08 02:47:37.067
-Test Case 'PaymentTests.testCashAndASeparateCardMachineAreConfirmedByAPersonNotVerified' passed (0.0 seconds)
-Test Case 'PaymentTests.testContradictingAnswersAreNeverAppliedSilently' started at 2026-12-08 02:47:37.068
-Test Case 'PaymentTests.testContradictingAnswersAreNeverAppliedSilently' passed (0.0 seconds)
-Test Case 'PaymentTests.testItSurvivesBeingSavedAndLoaded' started at 2026-12-08 02:47:37.068
-Test Case 'PaymentTests.testItSurvivesBeingSavedAndLoaded' passed (0.001 seconds)
-Test Case 'PaymentTests.testRefundsNeverExceedWhatWasPaidAndRepeatsCountOnce' started at 2026-12-08 02:47:37.068
-Test Case 'PaymentTests.testRefundsNeverExceedWhatWasPaidAndRepeatsCountOnce' passed (0.1 seconds)
-Test Case 'PaymentTests.testRepeatedCallbacksChangeNothing' started at 2026-12-08 02:47:37.168
-Test Case 'PaymentTests.testRepeatedCallbacksChangeNothing' passed (0.0 seconds)
-Test Case 'PaymentTests.testSplitPaymentsAddUpExactly' started at 2026-12-08 02:47:37.169
-Test Case 'PaymentTests.testSplitPaymentsAddUpExactly' passed (0.0 seconds)
-Test Suite 'PaymentTests' passed at 2026-12-08 02:47:37.169
-	 Executed 10 tests, with 0 failures (0 unexpected) in 0.202 (0.202) seconds
-Test Suite 'PenceTests' started at 2026-12-08 02:47:37.169
-Test Case 'PenceTests.testABadFigureIsNeverLeftOutQuietly' started at 2026-12-08 02:47:37.169
-Test Case 'PenceTests.testABadFigureIsNeverLeftOutQuietly' passed (0.0 seconds)
-Test Case 'PenceTests.testOrderDoesntMatter' started at 2026-12-08 02:47:37.169
-Test Case 'PenceTests.testOrderDoesntMatter' passed (0.003 seconds)
-Test Case 'PenceTests.testPoundsToPence' started at 2026-12-08 02:47:37.172
-Test Case 'PenceTests.testPoundsToPence' passed (0.0 seconds)
-Test Case 'PenceTests.testTotalsAreExact' started at 2026-12-08 02:47:37.172
-Test Case 'PenceTests.testTotalsAreExact' passed (0.001 seconds)
-Test Suite 'PenceTests' passed at 2026-12-08 02:47:37.173
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
-Test Suite 'PinCredentialTests' started at 2026-12-08 02:47:37.173
-Test Case 'PinCredentialTests.testAPinTypedInArabicDigitsIsTheSamePin' started at 2026-12-08 02:47:37.173
-Test Case 'PinCredentialTests.testAPinTypedInArabicDigitsIsTheSamePin' passed (0.0 seconds)
-Test Case 'PinCredentialTests.testDamagedCredentialsNeverLetAnyoneIn' started at 2026-12-08 02:47:37.173
-Test Case 'PinCredentialTests.testDamagedCredentialsNeverLetAnyoneIn' passed (0.0 seconds)
-Test Case 'PinCredentialTests.testNewCredentialsAreSaltedAndNeverHoldThePin' started at 2026-12-08 02:47:37.174
-Test Case 'PinCredentialTests.testNewCredentialsAreSaltedAndNeverHoldThePin' passed (0.1 seconds)
-Test Case 'PinCredentialTests.testOldPinsAreUpgradedOnTheFirstRightSignIn' started at 2026-12-08 02:47:37.274
-Test Case 'PinCredentialTests.testOldPinsAreUpgradedOnTheFirstRightSignIn' passed (0.0 seconds)
-Test Case 'PinCredentialTests.testPinRules' started at 2026-12-08 02:47:37.274
-Test Case 'PinCredentialTests.testPinRules' passed (0.0 seconds)
-Test Case 'PinCredentialTests.testRightAndWrongPins' started at 2026-12-08 02:47:37.274
-Test Case 'PinCredentialTests.testRightAndWrongPins' passed (0.0 seconds)
-Test Case 'PinCredentialTests.testSha256MatchesTheStandard' started at 2026-12-08 02:47:37.275
-Test Case 'PinCredentialTests.testSha256MatchesTheStandard' passed (0.0 seconds)
-Test Case 'PinCredentialTests.testWeakerCredentialsAreStrengthened' started at 2026-12-08 02:47:37.275
-Test Case 'PinCredentialTests.testWeakerCredentialsAreStrengthened' passed (0.0 seconds)
-Test Suite 'PinCredentialTests' passed at 2026-12-08 02:47:37.275
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.102 (0.102) seconds
-Test Suite 'PlanTests' started at 2026-12-08 02:47:37.275
-Test Case 'PlanTests.testFreeSeesThirtyDays' started at 2026-12-08 02:47:37.275
-Test Case 'PlanTests.testFreeSeesThirtyDays' passed (0.001 seconds)
-Test Case 'PlanTests.testPackBoughtStaysAfterScansAreUsed' started at 2026-12-08 02:47:37.276
-Test Case 'PlanTests.testPackBoughtStaysAfterScansAreUsed' passed (0.0 seconds)
-Test Case 'PlanTests.testWhatEachTierUnlocks' started at 2026-12-08 02:47:37.276
-Test Case 'PlanTests.testWhatEachTierUnlocks' passed (0.0 seconds)
-Test Suite 'PlanTests' passed at 2026-12-08 02:47:37.276
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'PreparedMatchTests' started at 2026-12-08 02:47:37.276
-Test Case 'PreparedMatchTests.testPreparedMatchingGivesTheSameAnswers' started at 2026-12-08 02:47:37.276
-Test Case 'PreparedMatchTests.testPreparedMatchingGivesTheSameAnswers' passed (0.0 seconds)
-Test Suite 'PreparedMatchTests' passed at 2026-12-08 02:47:37.276
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
-Test Suite 'PriceRiseTests' started at 2026-12-08 02:47:37.276
-Test Case 'PriceRiseTests.testRisesAgainstTheSameSupplierOnly' started at 2026-12-08 02:47:37.276
-Test Case 'PriceRiseTests.testRisesAgainstTheSameSupplierOnly' passed (0.0 seconds)
-Test Case 'PriceRiseTests.testRisesOnANewInvoice' started at 2026-12-08 02:47:37.277
-Test Case 'PriceRiseTests.testRisesOnANewInvoice' passed (0.0 seconds)
-Test Suite 'PriceRiseTests' passed at 2026-12-08 02:47:37.277
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
-Test Suite 'PriceToolsTests' started at 2026-12-08 02:47:37.277
-Test Case 'PriceToolsTests.testCheaperPricesNeverRiseAndNeedASureLine' started at 2026-12-08 02:47:37.277
-Test Case 'PriceToolsTests.testCheaperPricesNeverRiseAndNeedASureLine' passed (0.0 seconds)
-Test Case 'PriceToolsTests.testHistoryIsOldestFirstAndSkipsMissingItems' started at 2026-12-08 02:47:37.277
-Test Case 'PriceToolsTests.testHistoryIsOldestFirstAndSkipsMissingItems' passed (0.0 seconds)
-Test Case 'PriceToolsTests.testLearnsTheNamesSuppliersUse' started at 2026-12-08 02:47:37.277
-Test Case 'PriceToolsTests.testLearnsTheNamesSuppliersUse' passed (0.0 seconds)
-Test Case 'PriceToolsTests.testSpreadsheetLists' started at 2026-12-08 02:47:37.278
-Test Case 'PriceToolsTests.testSpreadsheetLists' passed (0.0 seconds)
-Test Suite 'PriceToolsTests' passed at 2026-12-08 02:47:37.278
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'PrintQueueTests' started at 2026-12-08 02:47:37.278
-Test Case 'PrintQueueTests.testAPrinterThatsOffNeverLosesTheReceipt' started at 2026-12-08 02:47:37.278
-Test Case 'PrintQueueTests.testAPrinterThatsOffNeverLosesTheReceipt' passed (0.0 seconds)
-Test Case 'PrintQueueTests.testAReprintOnPurposeIsMarkedCopy' started at 2026-12-08 02:47:37.278
-Test Case 'PrintQueueTests.testAReprintOnPurposeIsMarkedCopy' passed (0.0 seconds)
-Test Case 'PrintQueueTests.testTheSameReceiptIsNeverQueuedTwiceByAccident' started at 2026-12-08 02:47:37.278
-Test Case 'PrintQueueTests.testTheSameReceiptIsNeverQueuedTwiceByAccident' passed (0.0 seconds)
-Test Suite 'PrintQueueTests' passed at 2026-12-08 02:47:37.278
+Test Suite 'OverspendTests' passed at 2026-12-08 22:26:21.788
 	 Executed 3 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
-Test Suite 'ProfitReportTests' started at 2026-12-08 02:47:37.278
-Test Case 'ProfitReportTests.testAgainstAHandCalculatedDay' started at 2026-12-08 02:47:37.278
-Test Case 'ProfitReportTests.testAgainstAHandCalculatedDay' passed (0.0 seconds)
-Test Case 'ProfitReportTests.testLowMarginItemsAreFlaggedLossesFirst' started at 2026-12-08 02:47:37.278
-Test Case 'ProfitReportTests.testLowMarginItemsAreFlaggedLossesFirst' passed (0.0 seconds)
-Test Suite 'ProfitReportTests' passed at 2026-12-08 02:47:37.278
+Test Suite 'OverviewTests' started at 2026-12-08 22:26:21.788
+Test Case 'OverviewTests.testDueDateIgnoresAnUnlikelyPrintedDate' started at 2026-12-08 22:26:21.788
+Test Case 'OverviewTests.testDueDateIgnoresAnUnlikelyPrintedDate' passed (0.101 seconds)
+Test Case 'OverviewTests.testDueDates' started at 2026-12-08 22:26:21.889
+Test Case 'OverviewTests.testDueDates' passed (0.004 seconds)
+Test Case 'OverviewTests.testHomeFigures' started at 2026-12-08 22:26:21.893
+Test Case 'OverviewTests.testHomeFigures' passed (0.001 seconds)
+Test Case 'OverviewTests.testLateCreditsAndLostMoney' started at 2026-12-08 22:26:21.894
+Test Case 'OverviewTests.testLateCreditsAndLostMoney' passed (0.001 seconds)
+Test Case 'OverviewTests.testSearchEverything' started at 2026-12-08 22:26:21.895
+Test Case 'OverviewTests.testSearchEverything' passed (0.001 seconds)
+Test Suite 'OverviewTests' passed at 2026-12-08 22:26:21.895
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.107 (0.107) seconds
+Test Suite 'PackGuessTests' started at 2026-12-08 22:26:21.895
+Test Case 'PackGuessTests.testGuesses' started at 2026-12-08 22:26:21.895
+Test Case 'PackGuessTests.testGuesses' passed (0.0 seconds)
+Test Suite 'PackGuessTests' passed at 2026-12-08 22:26:21.896
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'ParserTests' started at 2026-12-08 22:26:21.896
+Test Case 'ParserTests.testCheckingAnInvoice' started at 2026-12-08 22:26:21.896
+Test Case 'ParserTests.testCheckingAnInvoice' passed (0.002 seconds)
+Test Case 'ParserTests.testCleanNames' started at 2026-12-08 22:26:21.897
+Test Case 'ParserTests.testCleanNames' passed (0.098 seconds)
+Test Case 'ParserTests.testConsensus' started at 2026-12-08 22:26:21.995
+Test Case 'ParserTests.testConsensus' passed (0.004 seconds)
+Test Case 'ParserTests.testKnownWords' started at 2026-12-08 22:26:21.999
+Test Case 'ParserTests.testKnownWords' passed (0.0 seconds)
+Test Case 'ParserTests.testLines' started at 2026-12-08 22:26:21.999
+Test Case 'ParserTests.testLines' passed (0.28 seconds)
+Test Case 'ParserTests.testMergingTwoReads' started at 2026-12-08 22:26:22.280
+Test Case 'ParserTests.testMergingTwoReads' passed (0.121 seconds)
+Test Case 'ParserTests.testRowsFromPositions' started at 2026-12-08 22:26:22.400
+Test Case 'ParserTests.testRowsFromPositions' passed (0.004 seconds)
+Test Case 'ParserTests.testWholeInvoices' started at 2026-12-08 22:26:22.405
+Test Case 'ParserTests.testWholeInvoices' passed (0.047 seconds)
+Test Suite 'ParserTests' passed at 2026-12-08 22:26:22.452
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.556 (0.556) seconds
+Test Suite 'PayAmountTests' started at 2026-12-08 22:26:22.452
+Test Case 'PayAmountTests.testAMisreadTotalIsNotUsed' started at 2026-12-08 22:26:22.452
+Test Case 'PayAmountTests.testAMisreadTotalIsNotUsed' passed (0.0 seconds)
+Test Case 'PayAmountTests.testAMissedLineIsNoticedFromTheInvoiceTotalAlone' started at 2026-12-08 22:26:22.452
+Test Case 'PayAmountTests.testAMissedLineIsNoticedFromTheInvoiceTotalAlone' passed (0.0 seconds)
+Test Case 'PayAmountTests.testThePrintedTotalIsWhatIsInvoiced' started at 2026-12-08 22:26:22.453
+Test Case 'PayAmountTests.testThePrintedTotalIsWhatIsInvoiced' passed (0.0 seconds)
+Test Suite 'PayAmountTests' passed at 2026-12-08 22:26:22.453
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'PayBreakdownTests' started at 2026-12-08 22:26:22.453
+Test Case 'PayBreakdownTests.testAnOverchargeComesOffTheNetAndItsVatOffTheVat' started at 2026-12-08 22:26:22.453
+Test Case 'PayBreakdownTests.testAnOverchargeComesOffTheNetAndItsVatOffTheVat' passed (0.0 seconds)
+Test Case 'PayBreakdownTests.testEachLinesOwnVatRateIsUsedWhenItsKnown' started at 2026-12-08 22:26:22.453
+Test Case 'PayBreakdownTests.testEachLinesOwnVatRateIsUsedWhenItsKnown' passed (0.0 seconds)
+Test Case 'PayBreakdownTests.testEveryInvoiceAddsUp' started at 2026-12-08 22:26:22.453
+Test Case 'PayBreakdownTests.testEveryInvoiceAddsUp' passed (0.079 seconds)
+Test Case 'PayBreakdownTests.testEveryScreensTotalsAddUp' started at 2026-12-08 22:26:22.532
+Test Case 'PayBreakdownTests.testEveryScreensTotalsAddUp' passed (0.235 seconds)
+Test Case 'PayBreakdownTests.testMisreadOrMissingNet' started at 2026-12-08 22:26:22.767
+Test Case 'PayBreakdownTests.testMisreadOrMissingNet' passed (0.0 seconds)
+Test Case 'PayBreakdownTests.testMissingItemsComeOffWithTheirVat' started at 2026-12-08 22:26:22.767
+Test Case 'PayBreakdownTests.testMissingItemsComeOffWithTheirVat' passed (0.0 seconds)
+Test Case 'PayBreakdownTests.testNothingGoesBelowZero' started at 2026-12-08 22:26:22.767
+Test Case 'PayBreakdownTests.testNothingGoesBelowZero' passed (0.0 seconds)
+Test Case 'PayBreakdownTests.testOldNamesGiveTheSameFigures' started at 2026-12-08 22:26:22.767
+Test Case 'PayBreakdownTests.testOldNamesGiveTheSameFigures' passed (0.0 seconds)
+Test Case 'PayBreakdownTests.testUnknownVatIsNeverGuessed' started at 2026-12-08 22:26:22.768
+Test Case 'PayBreakdownTests.testUnknownVatIsNeverGuessed' passed (0.0 seconds)
+Test Case 'PayBreakdownTests.testVatComesOffOnlyForItemsThatHadVat' started at 2026-12-08 22:26:22.768
+Test Case 'PayBreakdownTests.testVatComesOffOnlyForItemsThatHadVat' passed (0.0 seconds)
+Test Suite 'PayBreakdownTests' passed at 2026-12-08 22:26:22.768
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.315 (0.315) seconds
+Test Suite 'PaymentRunnerTests' started at 2026-12-08 22:26:22.768
+Test Case 'PaymentRunnerTests.testATimeoutIsCheckedNotChargedAgain' started at 2026-12-08 22:26:22.768
+Test Case 'PaymentRunnerTests.testATimeoutIsCheckedNotChargedAgain' passed (0.0 seconds)
+Test Case 'PaymentRunnerTests.testATimeoutTheCardCompanyNeverGotIsNothingTaken' started at 2026-12-08 22:26:22.768
+Test Case 'PaymentRunnerTests.testATimeoutTheCardCompanyNeverGotIsNothingTaken' passed (0.0 seconds)
+Test Case 'PaymentRunnerTests.testAfterACrashOpenAttemptsAreCheckedOnLaunch' started at 2026-12-08 22:26:22.768
+Test Case 'PaymentRunnerTests.testAfterACrashOpenAttemptsAreCheckedOnLaunch' passed (0.0 seconds)
+Test Case 'PaymentRunnerTests.testApproveDeclineCancel' started at 2026-12-08 22:26:22.769
+Test Case 'PaymentRunnerTests.testApproveDeclineCancel' passed (0.0 seconds)
+Test Case 'PaymentRunnerTests.testIfItCantBeSavedFirstTheCardIsNeverAsked' started at 2026-12-08 22:26:22.769
+Test Case 'PaymentRunnerTests.testIfItCantBeSavedFirstTheCardIsNeverAsked' passed (0.0 seconds)
+Test Case 'PaymentRunnerTests.testOfflineIsUnknownUntilChecked' started at 2026-12-08 22:26:22.769
+Test Case 'PaymentRunnerTests.testOfflineIsUnknownUntilChecked' passed (0.0 seconds)
+Test Case 'PaymentRunnerTests.testRefundsGoThroughTheCardCompanyAndAreCapped' started at 2026-12-08 22:26:22.769
+Test Case 'PaymentRunnerTests.testRefundsGoThroughTheCardCompanyAndAreCapped' passed (0.0 seconds)
+Test Case 'PaymentRunnerTests.testSendingTheSameAttemptAgainNeverChargesTwice' started at 2026-12-08 22:26:22.770
+Test Case 'PaymentRunnerTests.testSendingTheSameAttemptAgainNeverChargesTwice' passed (0.0 seconds)
+Test Suite 'PaymentRunnerTests' passed at 2026-12-08 22:26:22.770
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'PaymentTests' started at 2026-12-08 22:26:22.770
+Test Case 'PaymentTests.testADeclinedCardCanBeFollowedByAnother' started at 2026-12-08 22:26:22.770
+Test Case 'PaymentTests.testADeclinedCardCanBeFollowedByAnother' passed (0.0 seconds)
+Test Case 'PaymentTests.testAProviderPaymentIsVerifiedOnlyByTheProvider' started at 2026-12-08 22:26:22.770
+Test Case 'PaymentTests.testAProviderPaymentIsVerifiedOnlyByTheProvider' passed (0.0 seconds)
+Test Case 'PaymentTests.testATimeoutMeansUnknownNotFailed' started at 2026-12-08 22:26:22.770
+Test Case 'PaymentTests.testATimeoutMeansUnknownNotFailed' passed (0.0 seconds)
+Test Case 'PaymentTests.testCardMachinePaymentsAreRecordedAsConfirmedNotVerified' started at 2026-12-08 22:26:22.770
+Test Case 'PaymentTests.testCardMachinePaymentsAreRecordedAsConfirmedNotVerified' passed (0.0 seconds)
+Test Case 'PaymentTests.testCashAndASeparateCardMachineAreConfirmedByAPersonNotVerified' started at 2026-12-08 22:26:22.770
+Test Case 'PaymentTests.testCashAndASeparateCardMachineAreConfirmedByAPersonNotVerified' passed (0.0 seconds)
+Test Case 'PaymentTests.testContradictingAnswersAreNeverAppliedSilently' started at 2026-12-08 22:26:22.770
+Test Case 'PaymentTests.testContradictingAnswersAreNeverAppliedSilently' passed (0.0 seconds)
+Test Case 'PaymentTests.testItSurvivesBeingSavedAndLoaded' started at 2026-12-08 22:26:22.771
+Test Case 'PaymentTests.testItSurvivesBeingSavedAndLoaded' passed (0.001 seconds)
+Test Case 'PaymentTests.testRefundsNeverExceedWhatWasPaidAndRepeatsCountOnce' started at 2026-12-08 22:26:22.771
+Test Case 'PaymentTests.testRefundsNeverExceedWhatWasPaidAndRepeatsCountOnce' passed (0.0 seconds)
+Test Case 'PaymentTests.testRepeatedCallbacksChangeNothing' started at 2026-12-08 22:26:22.771
+Test Case 'PaymentTests.testRepeatedCallbacksChangeNothing' passed (0.0 seconds)
+Test Case 'PaymentTests.testSplitPaymentsAddUpExactly' started at 2026-12-08 22:26:22.772
+Test Case 'PaymentTests.testSplitPaymentsAddUpExactly' passed (0.0 seconds)
+Test Suite 'PaymentTests' passed at 2026-12-08 22:26:22.772
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'PenceTests' started at 2026-12-08 22:26:22.772
+Test Case 'PenceTests.testABadFigureIsNeverLeftOutQuietly' started at 2026-12-08 22:26:22.772
+Test Case 'PenceTests.testABadFigureIsNeverLeftOutQuietly' passed (0.0 seconds)
+Test Case 'PenceTests.testOrderDoesntMatter' started at 2026-12-08 22:26:22.772
+Test Case 'PenceTests.testOrderDoesntMatter' passed (0.008 seconds)
+Test Case 'PenceTests.testPoundsToPence' started at 2026-12-08 22:26:22.779
+Test Case 'PenceTests.testPoundsToPence' passed (0.0 seconds)
+Test Case 'PenceTests.testTotalsAreExact' started at 2026-12-08 22:26:22.780
+Test Case 'PenceTests.testTotalsAreExact' passed (0.002 seconds)
+Test Suite 'PenceTests' passed at 2026-12-08 22:26:22.782
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.01 (0.01) seconds
+Test Suite 'PinCredentialTests' started at 2026-12-08 22:26:22.782
+Test Case 'PinCredentialTests.testAPinTypedInArabicDigitsIsTheSamePin' started at 2026-12-08 22:26:22.782
+Test Case 'PinCredentialTests.testAPinTypedInArabicDigitsIsTheSamePin' passed (0.001 seconds)
+Test Case 'PinCredentialTests.testDamagedCredentialsNeverLetAnyoneIn' started at 2026-12-08 22:26:22.782
+Test Case 'PinCredentialTests.testDamagedCredentialsNeverLetAnyoneIn' passed (0.0 seconds)
+Test Case 'PinCredentialTests.testNewCredentialsAreSaltedAndNeverHoldThePin' started at 2026-12-08 22:26:22.783
+Test Case 'PinCredentialTests.testNewCredentialsAreSaltedAndNeverHoldThePin' passed (0.001 seconds)
+Test Case 'PinCredentialTests.testOldPinsAreUpgradedOnTheFirstRightSignIn' started at 2026-12-08 22:26:22.783
+Test Case 'PinCredentialTests.testOldPinsAreUpgradedOnTheFirstRightSignIn' passed (0.001 seconds)
+Test Case 'PinCredentialTests.testPinRules' started at 2026-12-08 22:26:22.784
+Test Case 'PinCredentialTests.testPinRules' passed (0.0 seconds)
+Test Case 'PinCredentialTests.testRightAndWrongPins' started at 2026-12-08 22:26:22.784
+Test Case 'PinCredentialTests.testRightAndWrongPins' passed (0.001 seconds)
+Test Case 'PinCredentialTests.testSha256MatchesTheStandard' started at 2026-12-08 22:26:22.785
+Test Case 'PinCredentialTests.testSha256MatchesTheStandard' passed (0.0 seconds)
+Test Case 'PinCredentialTests.testWeakerCredentialsAreStrengthened' started at 2026-12-08 22:26:22.785
+Test Case 'PinCredentialTests.testWeakerCredentialsAreStrengthened' passed (0.0 seconds)
+Test Suite 'PinCredentialTests' passed at 2026-12-08 22:26:22.785
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'PlanTests' started at 2026-12-08 22:26:22.785
+Test Case 'PlanTests.testFreeSeesThirtyDays' started at 2026-12-08 22:26:22.785
+Test Case 'PlanTests.testFreeSeesThirtyDays' passed (0.101 seconds)
+Test Case 'PlanTests.testPackBoughtStaysAfterScansAreUsed' started at 2026-12-08 22:26:22.887
+Test Case 'PlanTests.testPackBoughtStaysAfterScansAreUsed' passed (0.0 seconds)
+Test Case 'PlanTests.testWhatEachTierUnlocks' started at 2026-12-08 22:26:22.887
+Test Case 'PlanTests.testWhatEachTierUnlocks' passed (0.0 seconds)
+Test Suite 'PlanTests' passed at 2026-12-08 22:26:22.887
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.102 (0.102) seconds
+Test Suite 'PreparedMatchTests' started at 2026-12-08 22:26:22.887
+Test Case 'PreparedMatchTests.testPreparedMatchingGivesTheSameAnswers' started at 2026-12-08 22:26:22.887
+Test Case 'PreparedMatchTests.testPreparedMatchingGivesTheSameAnswers' passed (0.001 seconds)
+Test Suite 'PreparedMatchTests' passed at 2026-12-08 22:26:22.888
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'PriceRiseTests' started at 2026-12-08 22:26:22.888
+Test Case 'PriceRiseTests.testRisesAgainstTheSameSupplierOnly' started at 2026-12-08 22:26:22.888
+Test Case 'PriceRiseTests.testRisesAgainstTheSameSupplierOnly' passed (0.0 seconds)
+Test Case 'PriceRiseTests.testRisesOnANewInvoice' started at 2026-12-08 22:26:22.888
+Test Case 'PriceRiseTests.testRisesOnANewInvoice' passed (0.0 seconds)
+Test Suite 'PriceRiseTests' passed at 2026-12-08 22:26:22.888
 	 Executed 2 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
-Test Suite 'RealInvoiceTests' started at 2026-12-08 02:47:37.278
-Test Case 'RealInvoiceTests.testFiveCleanLines' started at 2026-12-08 02:47:37.278
+Test Suite 'PriceToolsTests' started at 2026-12-08 22:26:22.888
+Test Case 'PriceToolsTests.testCheaperPricesNeverRiseAndNeedASureLine' started at 2026-12-08 22:26:22.888
+Test Case 'PriceToolsTests.testCheaperPricesNeverRiseAndNeedASureLine' passed (0.0 seconds)
+Test Case 'PriceToolsTests.testHistoryIsOldestFirstAndSkipsMissingItems' started at 2026-12-08 22:26:22.888
+Test Case 'PriceToolsTests.testHistoryIsOldestFirstAndSkipsMissingItems' passed (0.001 seconds)
+Test Case 'PriceToolsTests.testLearnsTheNamesSuppliersUse' started at 2026-12-08 22:26:22.889
+Test Case 'PriceToolsTests.testLearnsTheNamesSuppliersUse' passed (0.001 seconds)
+Test Case 'PriceToolsTests.testSpreadsheetLists' started at 2026-12-08 22:26:22.890
+Test Case 'PriceToolsTests.testSpreadsheetLists' passed (0.0 seconds)
+Test Suite 'PriceToolsTests' passed at 2026-12-08 22:26:22.890
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'PrintQueueTests' started at 2026-12-08 22:26:22.890
+Test Case 'PrintQueueTests.testAPrinterThatsOffNeverLosesTheReceipt' started at 2026-12-08 22:26:22.890
+Test Case 'PrintQueueTests.testAPrinterThatsOffNeverLosesTheReceipt' passed (0.0 seconds)
+Test Case 'PrintQueueTests.testAReprintOnPurposeIsMarkedCopy' started at 2026-12-08 22:26:22.890
+Test Case 'PrintQueueTests.testAReprintOnPurposeIsMarkedCopy' passed (0.0 seconds)
+Test Case 'PrintQueueTests.testTheSameReceiptIsNeverQueuedTwiceByAccident' started at 2026-12-08 22:26:22.890
+Test Case 'PrintQueueTests.testTheSameReceiptIsNeverQueuedTwiceByAccident' passed (0.0 seconds)
+Test Suite 'PrintQueueTests' passed at 2026-12-08 22:26:22.891
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'ProfitReportTests' started at 2026-12-08 22:26:22.891
+Test Case 'ProfitReportTests.testAgainstAHandCalculatedDay' started at 2026-12-08 22:26:22.891
+Test Case 'ProfitReportTests.testAgainstAHandCalculatedDay' passed (0.0 seconds)
+Test Case 'ProfitReportTests.testLowMarginItemsAreFlaggedLossesFirst' started at 2026-12-08 22:26:22.891
+Test Case 'ProfitReportTests.testLowMarginItemsAreFlaggedLossesFirst' passed (0.0 seconds)
+Test Suite 'ProfitReportTests' passed at 2026-12-08 22:26:22.891
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'RealInvoiceTests' started at 2026-12-08 22:26:22.891
+Test Case 'RealInvoiceTests.testFiveCleanLines' started at 2026-12-08 22:26:22.891
 REAL-INVOICE clean: supplier=NORTHGATE WHOLESALE LTD no=80003 date=06/11/2026 net=Optional(267.91) total=Optional(267.91)
 3.0 | FRESH HALAL FILLET 110-130 9KG | 50.99 | vat 0.0 | 
 2.0 | FRESH PRIME WING | 15.99 | vat 0.0 | 
 1.0 | PANINI SESAME NIGELLA 130g | 23.99 | vat 0.0 | 
 1.0 | LAMBWESTON MOZRELLA STICK | 44.99 | vat 0.0 | 
 2.0 | AMERICANA A4.5 SEED BURGER BUN 4X12 | 6.99 | vat 0.0 | 
-Test Case 'RealInvoiceTests.testFiveCleanLines' passed (0.001 seconds)
-Test Case 'RealInvoiceTests.testHandwrittenPricesBeforeThePrintedOnes' started at 2026-12-08 02:47:37.279
+Test Case 'RealInvoiceTests.testFiveCleanLines' passed (0.002 seconds)
+Test Case 'RealInvoiceTests.testHandwrittenPricesBeforeThePrintedOnes' started at 2026-12-08 22:26:22.893
 REAL-INVOICE handwritten prices: supplier=NORTHGATE WHOLESALE LTD no=80004 date=05/11/2026 net=Optional(265.77) total=Optional(276.97)
 1.0 | FRESH PRIME WING | 15.99 | vat 0.0 | 
 1.0 | FRESH HALAL FILLET 110-130 9KG | 50.99 | vat 0.0 | 
@@ -371,10 +370,10 @@ REAL-INVOICE handwritten prices: supplier=NORTHGATE WHOLESALE LTD no=80004 date=
 1.0 | WIPE UP TISSU 10X500 19 | 23.99 | vat 20.0 | 
 3.0 | AMERICANA A4.5 SEED BURGER BUN 4X12 | 7.29 | vat 0.0 | 
 2.0 | HP10 BURGER BOXES | 15.99 | vat 20.0 | 
-Test Case 'RealInvoiceTests.testHandwrittenPricesBeforeThePrintedOnes' passed (0.001 seconds)
-Test Case 'RealInvoiceTests.testHandwrittenReturnAndMissingNotes' started at 2026-12-08 02:47:37.281
-Test Case 'RealInvoiceTests.testHandwrittenReturnAndMissingNotes' passed (0.1 seconds)
-Test Case 'RealInvoiceTests.testThirteenLinesWithHandwriting' started at 2026-12-08 02:47:37.381
+Test Case 'RealInvoiceTests.testHandwrittenPricesBeforeThePrintedOnes' passed (0.002 seconds)
+Test Case 'RealInvoiceTests.testHandwrittenReturnAndMissingNotes' started at 2026-12-08 22:26:22.895
+Test Case 'RealInvoiceTests.testHandwrittenReturnAndMissingNotes' passed (0.0 seconds)
+Test Case 'RealInvoiceTests.testThirteenLinesWithHandwriting' started at 2026-12-08 22:26:22.895
 REAL-INVOICE 13 lines: supplier=NORTHGATE WHOLESALE LTD no=80001 date=02/11/2026 net=Optional(546.73) total=Optional(546.73)
 1.0 | 1600GM FRESH HALAL CHICKEN | 41.99 | vat 0.0 | 
 2.0 | FRESH HALAL FILLET 110-130 9KG | 50.99 | vat 0.0 | 
@@ -389,15 +388,15 @@ REAL-INVOICE 13 lines: supplier=NORTHGATE WHOLESALE LTD no=80001 date=02/11/2026
 1.0 | DISCOVERY TORTILLA WRAP 10 | 14.99 | vat 0.0 | 
 5.0 | KETCH UP 2X4.5 LT | 6.99 | vat 0.0 | 
 1.0 | CHICKEN POPCORN 3KG | 19.99 | vat 0.0 | 
-Test Case 'RealInvoiceTests.testThirteenLinesWithHandwriting' passed (0.002 seconds)
-Test Case 'RealInvoiceTests.testTicksAndAScribbleNextToTheName' started at 2026-12-08 02:47:37.383
+Test Case 'RealInvoiceTests.testThirteenLinesWithHandwriting' passed (0.005 seconds)
+Test Case 'RealInvoiceTests.testTicksAndAScribbleNextToTheName' started at 2026-12-08 22:26:22.900
 REAL-INVOICE ticks: supplier=NORTHGATE WHOLESALE LTD no=80002 date=04/11/2026 net=Optional(164.95) total=Optional(164.95)
 1.0 | FRESH HALAL FILLET 110-130 9KG 11-130 | 50.99 | vat 0.0 | 
 1.0 | FRESH PRIME WING | 15.99 | vat 0.0 | 
 1.0 | 1600GM FRESH HALAL CHICKEN | 41.99 | vat 0.0 | 
 2.0 | KTC VEGETABLE OIL TIN 20 ltrs | 27.99 | vat 0.0 | 
-Test Case 'RealInvoiceTests.testTicksAndAScribbleNextToTheName' passed (0.101 seconds)
-Test Case 'RealInvoiceTests.testVatOnSomeLinesAndInchMarks' started at 2026-12-08 02:47:37.483
+Test Case 'RealInvoiceTests.testTicksAndAScribbleNextToTheName' passed (0.001 seconds)
+Test Case 'RealInvoiceTests.testVatOnSomeLinesAndInchMarks' started at 2026-12-08 22:26:22.902
 REAL-INVOICE some VAT: supplier=NORTHGATE WHOLESALE LTD no=80005 date=08/11/2026 net=Optional(675.82) total=Optional(685.22)
 6.0 | FRESH PRIME WING | 15.0 | vat 0.0 | 
 5.0 | FRESH HALAL FILLET 110-130 9KG | 49.99 | vat 0.0 | 
@@ -408,334 +407,334 @@ REAL-INVOICE some VAT: supplier=NORTHGATE WHOLESALE LTD no=80005 date=08/11/2026
 1.0 | 16 COLOUR PIZZA BOXES | 16.99 | vat 20.0 | 
 1.0 | BRAVO PIZZA FLOUR 16 Kg | 13.99 | vat 0.0 | 
 4.0 | ORIGINAL BREADING | 17.99 | vat 0.0 | 
-Test Case 'RealInvoiceTests.testVatOnSomeLinesAndInchMarks' passed (0.102 seconds)
-Test Suite 'RealInvoiceTests' passed at 2026-12-08 02:47:37.585
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.307 (0.307) seconds
-Test Suite 'RecipeTests' started at 2026-12-08 02:47:37.585
-Test Case 'RecipeTests.testAnIngredientThatCantBePricedIsShownNotGuessed' started at 2026-12-08 02:47:37.585
+Test Case 'RealInvoiceTests.testVatOnSomeLinesAndInchMarks' passed (0.002 seconds)
+Test Suite 'RealInvoiceTests' passed at 2026-12-08 22:26:22.904
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.013 (0.013) seconds
+Test Suite 'RecipeTests' started at 2026-12-08 22:26:22.904
+Test Case 'RecipeTests.testAnIngredientThatCantBePricedIsShownNotGuessed' started at 2026-12-08 22:26:22.904
 Test Case 'RecipeTests.testAnIngredientThatCantBePricedIsShownNotGuessed' passed (0.0 seconds)
-Test Case 'RecipeTests.testCostPerPortion' started at 2026-12-08 02:47:37.585
+Test Case 'RecipeTests.testCostPerPortion' started at 2026-12-08 22:26:22.904
 Test Case 'RecipeTests.testCostPerPortion' passed (0.0 seconds)
-Test Case 'RecipeTests.testOldSalesKeepTheRecipeTheyWereMadeWith' started at 2026-12-08 02:47:37.585
+Test Case 'RecipeTests.testOldSalesKeepTheRecipeTheyWereMadeWith' started at 2026-12-08 22:26:22.904
 Test Case 'RecipeTests.testOldSalesKeepTheRecipeTheyWereMadeWith' passed (0.0 seconds)
-Test Case 'RecipeTests.testUnitsConvertOnlyWithinTheirKind' started at 2026-12-08 02:47:37.586
+Test Case 'RecipeTests.testUnitsConvertOnlyWithinTheirKind' started at 2026-12-08 22:26:22.904
 Test Case 'RecipeTests.testUnitsConvertOnlyWithinTheirKind' passed (0.0 seconds)
-Test Suite 'RecipeTests' passed at 2026-12-08 02:47:37.586
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
-Test Suite 'RefundTenderTests' started at 2026-12-08 02:47:37.586
-Test Case 'RefundTenderTests.testACardAndCashSaleIsRefundedToTheCardFirstNotAllInCash' started at 2026-12-08 02:47:37.586
-Test Case 'RefundTenderTests.testACardAndCashSaleIsRefundedToTheCardFirstNotAllInCash' passed (0.0 seconds)
-Test Case 'RefundTenderTests.testOnePaymentSalesGoBackTheSameWay' started at 2026-12-08 02:47:37.586
-Test Case 'RefundTenderTests.testOnePaymentSalesGoBackTheSameWay' passed (0.0 seconds)
-Test Case 'RefundTenderTests.testPartialRefundsNeverGiveAnyWayBackMoreThanItPaid' started at 2026-12-08 02:47:37.586
-Test Case 'RefundTenderTests.testPartialRefundsNeverGiveAnyWayBackMoreThanItPaid' passed (0.0 seconds)
-Test Case 'RefundTenderTests.testTwoRefundsMadeFromTheSameStartingPointCantBothUseTheCard' started at 2026-12-08 02:47:37.586
-Test Case 'RefundTenderTests.testTwoRefundsMadeFromTheSameStartingPointCantBothUseTheCard' passed (0.0 seconds)
-Test Suite 'RefundTenderTests' passed at 2026-12-08 02:47:37.586
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
-Test Suite 'ReportTests' started at 2026-12-08 02:47:37.586
-Test Case 'ReportTests.testCopyNames' started at 2026-12-08 02:47:37.586
-Test Case 'ReportTests.testCopyNames' passed (0.001 seconds)
-Test Case 'ReportTests.testCreditMessage' started at 2026-12-08 02:47:37.587
-Test Case 'ReportTests.testCreditMessage' passed (0.0 seconds)
-Test Case 'ReportTests.testCredits' started at 2026-12-08 02:47:37.587
-Test Case 'ReportTests.testCredits' passed (0.0 seconds)
-Test Case 'ReportTests.testPeriods' started at 2026-12-08 02:47:37.587
-Test Case 'ReportTests.testPeriods' passed (0.0 seconds)
-Test Case 'ReportTests.testSpreadsheets' started at 2026-12-08 02:47:37.588
-Test Case 'ReportTests.testSpreadsheets' passed (0.1 seconds)
-Test Case 'ReportTests.testWhatToPay' started at 2026-12-08 02:47:37.688
-Test Case 'ReportTests.testWhatToPay' passed (0.0 seconds)
-Test Case 'ReportTests.testWhatToPayBeforeVat' started at 2026-12-08 02:47:37.688
-Test Case 'ReportTests.testWhatToPayBeforeVat' passed (0.0 seconds)
-Test Suite 'ReportTests' passed at 2026-12-08 02:47:37.689
-	 Executed 7 tests, with 0 failures (0 unexpected) in 0.102 (0.102) seconds
-Test Suite 'RetailTests' started at 2026-12-08 02:47:37.689
-Test Case 'RetailTests.testATransferIsInTransitUntilItArrivesAndShortagesShow' started at 2026-12-08 02:47:37.689
-Test Case 'RetailTests.testATransferIsInTransitUntilItArrivesAndShortagesShow' passed (0.0 seconds)
-Test Case 'RetailTests.testStocktakeVariancesAtCost' started at 2026-12-08 02:47:37.689
-Test Case 'RetailTests.testStocktakeVariancesAtCost' passed (0.0 seconds)
-Test Case 'RetailTests.testTheTillThatSaysItArrivedWins' started at 2026-12-08 02:47:37.689
-Test Case 'RetailTests.testTheTillThatSaysItArrivedWins' passed (0.0 seconds)
-Test Suite 'RetailTests' passed at 2026-12-08 02:47:37.689
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
-Test Suite 'SaveHealthTests' started at 2026-12-08 02:47:37.689
-Test Case 'SaveHealthTests.testAFailureStaysUntilTheSameThingSaves' started at 2026-12-08 02:47:37.689
-Test Case 'SaveHealthTests.testAFailureStaysUntilTheSameThingSaves' passed (0.1 seconds)
-Test Case 'SaveHealthTests.testRepeatsAreCountedNotListedTwice' started at 2026-12-08 02:47:37.789
-Test Case 'SaveHealthTests.testRepeatsAreCountedNotListedTwice' passed (0.0 seconds)
-Test Case 'SaveHealthTests.testTheListStaysSmall' started at 2026-12-08 02:47:37.789
-Test Case 'SaveHealthTests.testTheListStaysSmall' passed (0.0 seconds)
-Test Case 'SaveHealthTests.testTheWorstComesFirst' started at 2026-12-08 02:47:37.789
-Test Case 'SaveHealthTests.testTheWorstComesFirst' passed (0.0 seconds)
-Test Suite 'SaveHealthTests' passed at 2026-12-08 02:47:37.789
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.1 (0.1) seconds
-Test Suite 'SavingsSplitTests' started at 2026-12-08 02:47:37.789
-Test Case 'SavingsSplitTests.testABiggerCreditNeverClaimsMoreThanWasCaught' started at 2026-12-08 02:47:37.789
-Test Case 'SavingsSplitTests.testABiggerCreditNeverClaimsMoreThanWasCaught' passed (0.0 seconds)
-Test Case 'SavingsSplitTests.testOnlyMoneyActuallyKeptCountsAsSecured' started at 2026-12-08 02:47:37.790
-Test Case 'SavingsSplitTests.testOnlyMoneyActuallyKeptCountsAsSecured' passed (0.001 seconds)
-Test Suite 'SavingsSplitTests' passed at 2026-12-08 02:47:37.790
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'SecondReadTests' started at 2026-12-08 02:47:37.790
-Test Case 'SecondReadTests.testANewItemOnlyTheSecondReadSawIsStillAdded' started at 2026-12-08 02:47:37.790
-Test Case 'SecondReadTests.testANewItemOnlyTheSecondReadSawIsStillAdded' passed (0.1 seconds)
-Test Case 'SecondReadTests.testAnyInventedLetterIsCaught' started at 2026-12-08 02:47:37.891
-Test Case 'SecondReadTests.testAnyInventedLetterIsCaught' passed (0.0 seconds)
-Test Case 'SecondReadTests.testGarbledNameFallsBackToThePrice' started at 2026-12-08 02:47:37.891
-Test Case 'SecondReadTests.testGarbledNameFallsBackToThePrice' passed (0.1 seconds)
-Test Case 'SecondReadTests.testInventedLettersAreNotChosenOrKept' started at 2026-12-08 02:47:37.991
-Test Case 'SecondReadTests.testInventedLettersAreNotChosenOrKept' passed (0.1 seconds)
-Test Case 'SecondReadTests.testMissingLineIsKeptWhenTheTotalNeedsIt' started at 2026-12-08 02:47:38.092
-Test Case 'SecondReadTests.testMissingLineIsKeptWhenTheTotalNeedsIt' passed (0.0 seconds)
-Test Case 'SecondReadTests.testSameLineReadTwiceIsNotAdded' started at 2026-12-08 02:47:38.092
-Test Case 'SecondReadTests.testSameLineReadTwiceIsNotAdded' passed (0.0 seconds)
-Test Suite 'SecondReadTests' passed at 2026-12-08 02:47:38.093
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.302 (0.302) seconds
-Test Suite 'ShopCompareTests' started at 2026-12-08 02:47:38.093
-Test Case 'ShopCompareTests.testShopsSideBySide' started at 2026-12-08 02:47:38.093
-Test Case 'ShopCompareTests.testShopsSideBySide' passed (0.0 seconds)
-Test Suite 'ShopCompareTests' passed at 2026-12-08 02:47:38.093
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
-Test Suite 'ShopMoneySafetyTests' started at 2026-12-08 02:47:38.093
-Test Case 'ShopMoneySafetyTests.testDuplicatesAreNeverAcrossShops' started at 2026-12-08 02:47:38.093
-Test Case 'ShopMoneySafetyTests.testDuplicatesAreNeverAcrossShops' passed (0.0 seconds)
-Test Case 'ShopMoneySafetyTests.testEachShopSeesOnlyItsInvoicesAndPayments' started at 2026-12-08 02:47:38.093
-Test Case 'ShopMoneySafetyTests.testEachShopSeesOnlyItsInvoicesAndPayments' passed (0.001 seconds)
-Test Case 'ShopMoneySafetyTests.testFlaggedDuplicateIsNotMatchedAgainAndNeedsAttention' started at 2026-12-08 02:47:38.094
-Test Case 'ShopMoneySafetyTests.testFlaggedDuplicateIsNotMatchedAgainAndNeedsAttention' passed (0.0 seconds)
-Test Case 'ShopMoneySafetyTests.testNoMinusZero' started at 2026-12-08 02:47:38.094
-Test Case 'ShopMoneySafetyTests.testNoMinusZero' passed (0.0 seconds)
-Test Case 'ShopMoneySafetyTests.testOldBackupsStillReadAndNewFieldsStayOutUntilSet' started at 2026-12-08 02:47:38.094
-Test Case 'ShopMoneySafetyTests.testOldBackupsStillReadAndNewFieldsStayOutUntilSet' passed (0.0 seconds)
-Test Case 'ShopMoneySafetyTests.testPayingTickedInvoicesRemembersShopAndAmounts' started at 2026-12-08 02:47:38.095
-Test Case 'ShopMoneySafetyTests.testPayingTickedInvoicesRemembersShopAndAmounts' passed (0.0 seconds)
-Test Case 'ShopMoneySafetyTests.testTotalCheckAllowsVatRoundingOnLongInvoices' started at 2026-12-08 02:47:38.095
-Test Case 'ShopMoneySafetyTests.testTotalCheckAllowsVatRoundingOnLongInvoices' passed (0.1 seconds)
-Test Case 'ShopMoneySafetyTests.testUndoPaidOnEveryInvoiceRemovesThePayment' started at 2026-12-08 02:47:38.195
-Test Case 'ShopMoneySafetyTests.testUndoPaidOnEveryInvoiceRemovesThePayment' passed (0.0 seconds)
-Test Case 'ShopMoneySafetyTests.testUndoPaidTakesBackWhatWasPaidThen' started at 2026-12-08 02:47:38.195
-Test Case 'ShopMoneySafetyTests.testUndoPaidTakesBackWhatWasPaidThen' passed (0.0 seconds)
-Test Case 'ShopMoneySafetyTests.testUpdatingAnInvoiceKeepsItsCurrencyAndFlag' started at 2026-12-08 02:47:38.195
-Test Case 'ShopMoneySafetyTests.testUpdatingAnInvoiceKeepsItsCurrencyAndFlag' passed (0.0 seconds)
-Test Suite 'ShopMoneySafetyTests' passed at 2026-12-08 02:47:38.196
-	 Executed 10 tests, with 0 failures (0 unexpected) in 0.103 (0.103) seconds
-Test Suite 'ShopPriceTests' started at 2026-12-08 02:47:38.196
-Test Case 'ShopPriceTests.testEachShopIsCheckedAgainstItsOwnPrice' started at 2026-12-08 02:47:38.196
-Test Case 'ShopPriceTests.testEachShopIsCheckedAgainstItsOwnPrice' passed (0.0 seconds)
-Test Case 'ShopPriceTests.testItemsBelongToTheirShops' started at 2026-12-08 02:47:38.196
-Test Case 'ShopPriceTests.testItemsBelongToTheirShops' passed (0.1 seconds)
-Test Case 'ShopPriceTests.testLoweringAPriceChangesTheShopsOwnPrice' started at 2026-12-08 02:47:38.296
-Test Case 'ShopPriceTests.testLoweringAPriceChangesTheShopsOwnPrice' passed (0.0 seconds)
-Test Case 'ShopPriceTests.testOldItemsAndBackupsAreUnchanged' started at 2026-12-08 02:47:38.296
-Test Case 'ShopPriceTests.testOldItemsAndBackupsAreUnchanged' passed (0.001 seconds)
-Test Case 'ShopPriceTests.testTheItemsTellTheShop' started at 2026-12-08 02:47:38.297
-Test Case 'ShopPriceTests.testTheItemsTellTheShop' passed (0.0 seconds)
-Test Case 'ShopPriceTests.testTheSupplierTellsTheShop' started at 2026-12-08 02:47:38.297
-Test Case 'ShopPriceTests.testTheSupplierTellsTheShop' passed (0.101 seconds)
-Test Suite 'ShopPriceTests' passed at 2026-12-08 02:47:38.397
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.202 (0.202) seconds
-Test Suite 'StatementCheckTests' started at 2026-12-08 02:47:38.398
-Test Case 'StatementCheckTests.testComparesWithYourRecords' started at 2026-12-08 02:47:38.398
-Test Case 'StatementCheckTests.testComparesWithYourRecords' passed (0.001 seconds)
-Test Case 'StatementCheckTests.testReadsTheStatement' started at 2026-12-08 02:47:38.399
-Test Case 'StatementCheckTests.testReadsTheStatement' passed (0.001 seconds)
-Test Suite 'StatementCheckTests' passed at 2026-12-08 02:47:38.399
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
-Test Suite 'SupplierAccountTests' started at 2026-12-08 02:47:38.399
-Test Case 'SupplierAccountTests.testBackupKeepsPayments' started at 2026-12-08 02:47:38.399
-Test Case 'SupplierAccountTests.testBackupKeepsPayments' passed (0.0 seconds)
-Test Case 'SupplierAccountTests.testBalanceWithPaymentsTowardsTheBalance' started at 2026-12-08 02:47:38.400
-Test Case 'SupplierAccountTests.testBalanceWithPaymentsTowardsTheBalance' passed (0.101 seconds)
-Test Case 'SupplierAccountTests.testSameSupplierWhateverTheSpelling' started at 2026-12-08 02:47:38.500
-Test Case 'SupplierAccountTests.testSameSupplierWhateverTheSpelling' passed (0.0 seconds)
-Test Case 'SupplierAccountTests.testStartingBalanceIsPaidFirst' started at 2026-12-08 02:47:38.501
-Test Case 'SupplierAccountTests.testStartingBalanceIsPaidFirst' passed (0.0 seconds)
-Test Case 'SupplierAccountTests.testTickedInvoicesAndOldPaidMarks' started at 2026-12-08 02:47:38.501
-Test Case 'SupplierAccountTests.testTickedInvoicesAndOldPaidMarks' passed (0.1 seconds)
-Test Case 'SupplierAccountTests.testTotalOnlyInvoice' started at 2026-12-08 02:47:38.601
-Test Case 'SupplierAccountTests.testTotalOnlyInvoice' passed (0.0 seconds)
-Test Case 'SupplierAccountTests.testTotalsBeforeVatForSeveralSuppliers' started at 2026-12-08 02:47:38.602
-Test Case 'SupplierAccountTests.testTotalsBeforeVatForSeveralSuppliers' passed (0.0 seconds)
-Test Case 'SupplierAccountTests.testTrustedSuppliers' started at 2026-12-08 02:47:38.602
-Test Case 'SupplierAccountTests.testTrustedSuppliers' passed (0.0 seconds)
-Test Case 'SupplierAccountTests.testWhatsOwedBeforeAndAfterVat' started at 2026-12-08 02:47:38.602
-Test Case 'SupplierAccountTests.testWhatsOwedBeforeAndAfterVat' passed (0.0 seconds)
-Test Case 'SupplierAccountTests.testWidget' started at 2026-12-08 02:47:38.603
-Test Case 'SupplierAccountTests.testWidget' passed (0.1 seconds)
-Test Suite 'SupplierAccountTests' passed at 2026-12-08 02:47:38.703
-	 Executed 10 tests, with 0 failures (0 unexpected) in 0.303 (0.303) seconds
-Test Suite 'SupplierCurrencyTests' started at 2026-12-08 02:47:38.703
-Test Case 'SupplierCurrencyTests.testDollarSupplierKeptApart' started at 2026-12-08 02:47:38.703
-Test Case 'SupplierCurrencyTests.testDollarSupplierKeptApart' passed (0.001 seconds)
-Test Suite 'SupplierCurrencyTests' passed at 2026-12-08 02:47:38.704
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'SupplierPriceTests' started at 2026-12-08 02:47:38.704
-Test Case 'SupplierPriceTests.testRowsForASupplier' started at 2026-12-08 02:47:38.704
-Test Case 'SupplierPriceTests.testRowsForASupplier' passed (0.065 seconds)
-Test Case 'SupplierPriceTests.testSettingAndRemoving' started at 2026-12-08 02:47:38.769
-Test Case 'SupplierPriceTests.testSettingAndRemoving' passed (0.0 seconds)
-Test Suite 'SupplierPriceTests' passed at 2026-12-08 02:47:38.769
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.065 (0.065) seconds
-Test Suite 'SupplierProfileTests' started at 2026-12-08 02:47:38.769
-Test Case 'SupplierProfileTests.testScoreAndFigures' started at 2026-12-08 02:47:38.769
-Test Case 'SupplierProfileTests.testScoreAndFigures' passed (0.001 seconds)
-Test Suite 'SupplierProfileTests' passed at 2026-12-08 02:47:38.770
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'SupportTests' started at 2026-12-08 02:47:38.770
-Test Case 'SupportTests.testPrivateDetailsAreTakenOut' started at 2026-12-08 02:47:38.770
-Test Case 'SupportTests.testPrivateDetailsAreTakenOut' passed (0.0 seconds)
-Test Case 'SupportTests.testTheReportHoldsNothingPrivate' started at 2026-12-08 02:47:38.771
-Test Case 'SupportTests.testTheReportHoldsNothingPrivate' passed (0.0 seconds)
-Test Suite 'SupportTests' passed at 2026-12-08 02:47:38.771
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'SyncOutboxTests' started at 2026-12-08 02:47:38.771
-Test Case 'SyncOutboxTests.testItSurvivesAnAppRestart' started at 2026-12-08 02:47:38.771
-Test Case 'SyncOutboxTests.testItSurvivesAnAppRestart' passed (0.0 seconds)
-Test Case 'SyncOutboxTests.testItWaitsLongerAfterEachFailureButNeverMoreThanAnHour' started at 2026-12-08 02:47:38.771
-Test Case 'SyncOutboxTests.testItWaitsLongerAfterEachFailureButNeverMoreThanAnHour' passed (0.0 seconds)
-Test Case 'SyncOutboxTests.testOfflineThenBackOnline' started at 2026-12-08 02:47:38.771
-Test Case 'SyncOutboxTests.testOfflineThenBackOnline' passed (0.0 seconds)
-Test Suite 'SyncOutboxTests' passed at 2026-12-08 02:47:38.771
-	 Executed 3 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
-Test Suite 'TeamSyncTests' started at 2026-12-08 02:47:38.771
-Test Case 'TeamSyncTests.testOwnerSendsEverythingOnce' started at 2026-12-08 02:47:38.771
-Test Case 'TeamSyncTests.testOwnerSendsEverythingOnce' passed (0.0 seconds)
-Test Case 'TeamSyncTests.testRecordNames' started at 2026-12-08 02:47:38.772
-Test Case 'TeamSyncTests.testRecordNames' passed (0.0 seconds)
-Test Case 'TeamSyncTests.testRoundTripAndStableHash' started at 2026-12-08 02:47:38.772
-Test Case 'TeamSyncTests.testRoundTripAndStableHash' passed (0.0 seconds)
-Test Case 'TeamSyncTests.testStaffOnlySendReports' started at 2026-12-08 02:47:38.772
-Test Case 'TeamSyncTests.testStaffOnlySendReports' passed (0.0 seconds)
-Test Suite 'TeamSyncTests' passed at 2026-12-08 02:47:38.772
+Test Suite 'RecipeTests' passed at 2026-12-08 22:26:22.904
 	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'TillAuthorityTests' started at 2026-12-08 02:47:38.772
-Test Case 'TillAuthorityTests.testALockoutSurvivesSavingAndLoading' started at 2026-12-08 02:47:38.772
-Test Case 'TillAuthorityTests.testALockoutSurvivesSavingAndLoading' passed (0.0 seconds)
-Test Case 'TillAuthorityTests.testAYesFromTheFutureIsRefused' started at 2026-12-08 02:47:38.772
-Test Case 'TillAuthorityTests.testAYesFromTheFutureIsRefused' passed (0.0 seconds)
-Test Case 'TillAuthorityTests.testAYesIsForOneActionOnce' started at 2026-12-08 02:47:38.772
-Test Case 'TillAuthorityTests.testAYesIsForOneActionOnce' passed (0.0 seconds)
-Test Case 'TillAuthorityTests.testAYesRunsOut' started at 2026-12-08 02:47:38.772
-Test Case 'TillAuthorityTests.testAYesRunsOut' passed (0.0 seconds)
-Test Case 'TillAuthorityTests.testOnePinCanSayYesToSeveralThingsTogether' started at 2026-12-08 02:47:38.772
-Test Case 'TillAuthorityTests.testOnePinCanSayYesToSeveralThingsTogether' passed (0.0 seconds)
-Test Case 'TillAuthorityTests.testWhichCashNeedsAManager' started at 2026-12-08 02:47:38.772
-Test Case 'TillAuthorityTests.testWhichCashNeedsAManager' passed (0.0 seconds)
-Test Case 'TillAuthorityTests.testWrongPinsLockThePadForLongerEachTime' started at 2026-12-08 02:47:38.772
-Test Case 'TillAuthorityTests.testWrongPinsLockThePadForLongerEachTime' passed (0.0 seconds)
-Test Suite 'TillAuthorityTests' passed at 2026-12-08 02:47:38.772
-	 Executed 7 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
-Test Suite 'TillMoreTests' started at 2026-12-08 02:47:38.772
-Test Case 'TillMoreTests.testItemOptions' started at 2026-12-08 02:47:38.772
-Test Case 'TillMoreTests.testItemOptions' passed (0.0 seconds)
-Test Case 'TillMoreTests.testLayawayDepositsAndCollection' started at 2026-12-08 02:47:38.773
-Test Case 'TillMoreTests.testLayawayDepositsAndCollection' passed (0.0 seconds)
-Test Case 'TillMoreTests.testStoreCreditIsANegativeAccount' started at 2026-12-08 02:47:38.773
-Test Case 'TillMoreTests.testStoreCreditIsANegativeAccount' passed (0.0 seconds)
-Test Case 'TillMoreTests.testVariants' started at 2026-12-08 02:47:38.773
-Test Case 'TillMoreTests.testVariants' passed (0.0 seconds)
-Test Case 'TillMoreTests.testVouchers' started at 2026-12-08 02:47:38.773
-Test Case 'TillMoreTests.testVouchers' passed (0.0 seconds)
-Test Suite 'TillMoreTests' passed at 2026-12-08 02:47:38.773
-	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'TillPlusTests' started at 2026-12-08 02:47:38.773
-Test Case 'TillPlusTests.testAMixedRefundGoesBackWhereItCameFrom' started at 2026-12-08 02:47:38.773
-Test Case 'TillPlusTests.testAMixedRefundGoesBackWhereItCameFrom' passed (0.0 seconds)
-Test Case 'TillPlusTests.testCashiersNeedAManagerForRefundsOnceThereIsOne' started at 2026-12-08 02:47:38.773
-Test Case 'TillPlusTests.testCashiersNeedAManagerForRefundsOnceThereIsOne' passed (0.0 seconds)
-Test Case 'TillPlusTests.testEachTillHasItsOwnDrawerAtTheEndOfTheDay' started at 2026-12-08 02:47:38.774
-Test Case 'TillPlusTests.testEachTillHasItsOwnDrawerAtTheEndOfTheDay' passed (0.0 seconds)
-Test Case 'TillPlusTests.testEachTillHasItsOwnFileAndSalesMergeOnce' started at 2026-12-08 02:47:38.774
-Test Case 'TillPlusTests.testEachTillHasItsOwnFileAndSalesMergeOnce' passed (0.0 seconds)
-Test Case 'TillPlusTests.testExpiryDatesAsTheyArePrintedOnBoxes' started at 2026-12-08 02:47:38.774
-Test Case 'TillPlusTests.testExpiryDatesAsTheyArePrintedOnBoxes' passed (0.0 seconds)
-Test Case 'TillPlusTests.testGiftCardsAreNotTakingsUntilTheyAreSpent' started at 2026-12-08 02:47:38.774
-Test Case 'TillPlusTests.testGiftCardsAreNotTakingsUntilTheyAreSpent' passed (0.0 seconds)
-Test Case 'TillPlusTests.testHoursWorked' started at 2026-12-08 02:47:38.774
-Test Case 'TillPlusTests.testHoursWorked' passed (0.0 seconds)
-Test Case 'TillPlusTests.testMealDealTakesTheDearestItemsThatFit' started at 2026-12-08 02:47:38.775
-Test Case 'TillPlusTests.testMealDealTakesTheDearestItemsThatFit' passed (0.0 seconds)
-Test Case 'TillPlusTests.testPointsTabAndGiftCards' started at 2026-12-08 02:47:38.775
-Test Case 'TillPlusTests.testPointsTabAndGiftCards' passed (0.0 seconds)
-Test Case 'TillPlusTests.testReceiptPictureBytes' started at 2026-12-08 02:47:38.775
-Test Case 'TillPlusTests.testReceiptPictureBytes' passed (0.0 seconds)
-Test Case 'TillPlusTests.testShortestDatedBatchesAreSoldFirst' started at 2026-12-08 02:47:38.775
-Test Case 'TillPlusTests.testShortestDatedBatchesAreSoldFirst' passed (0.001 seconds)
-Test Case 'TillPlusTests.testTheLatestStockCountWinsAcrossTills' started at 2026-12-08 02:47:38.776
-Test Case 'TillPlusTests.testTheLatestStockCountWinsAcrossTills' passed (0.0 seconds)
-Test Case 'TillPlusTests.testWeighedItemsAndScaleLabels' started at 2026-12-08 02:47:38.776
-Test Case 'TillPlusTests.testWeighedItemsAndScaleLabels' passed (0.0 seconds)
-Test Suite 'TillPlusTests' passed at 2026-12-08 02:47:38.776
-	 Executed 13 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
-Test Suite 'TillProTests' started at 2026-12-08 02:47:38.776
-Test Case 'TillProTests.testEndOfDayCash' started at 2026-12-08 02:47:38.776
-Test Case 'TillProTests.testEndOfDayCash' passed (0.0 seconds)
-Test Case 'TillProTests.testImportFromAnotherTill' started at 2026-12-08 02:47:38.776
-Test Case 'TillProTests.testImportFromAnotherTill' passed (0.0 seconds)
-Test Case 'TillProTests.testMultiBuyAndBasketDiscount' started at 2026-12-08 02:47:38.777
-Test Case 'TillProTests.testMultiBuyAndBasketDiscount' passed (0.0 seconds)
-Test Case 'TillProTests.testReceiptDetails' started at 2026-12-08 02:47:38.777
-Test Case 'TillProTests.testReceiptDetails' passed (0.0 seconds)
-Test Case 'TillProTests.testReports' started at 2026-12-08 02:47:38.777
-Test Case 'TillProTests.testReports' passed (0.001 seconds)
-Test Case 'TillProTests.testSellingAWholePackTakesTheWholePackOffStock' started at 2026-12-08 02:47:38.778
-Test Case 'TillProTests.testSellingAWholePackTakesTheWholePackOffStock' passed (0.1 seconds)
-Test Case 'TillProTests.testSplitPaymentAndPartRefund' started at 2026-12-08 02:47:38.878
-Test Case 'TillProTests.testSplitPaymentAndPartRefund' passed (0.0 seconds)
-Test Case 'TillProTests.testTillOnlyItemsAreNeverMatchedToInvoices' started at 2026-12-08 02:47:38.878
-Test Case 'TillProTests.testTillOnlyItemsAreNeverMatchedToInvoices' passed (0.0 seconds)
-Test Suite 'TillProTests' passed at 2026-12-08 02:47:38.878
-	 Executed 8 tests, with 0 failures (0 unexpected) in 0.102 (0.102) seconds
-Test Suite 'TillTests' started at 2026-12-08 02:47:38.878
-Test Case 'TillTests.testReceiptAndBarcodes' started at 2026-12-08 02:47:38.878
-Test Case 'TillTests.testReceiptAndBarcodes' passed (0.0 seconds)
-Test Case 'TillTests.testReordersPerSupplier' started at 2026-12-08 02:47:38.878
-Test Case 'TillTests.testReordersPerSupplier' passed (0.0 seconds)
-Test Case 'TillTests.testSalesSummaryWithVATCostAndRefund' started at 2026-12-08 02:47:38.879
-Test Case 'TillTests.testSalesSummaryWithVATCostAndRefund' passed (0.1 seconds)
-Test Case 'TillTests.testStockFromCountDeliveriesAndSales' started at 2026-12-08 02:47:38.979
-Test Case 'TillTests.testStockFromCountDeliveriesAndSales' passed (0.0 seconds)
-Test Case 'TillTests.testTillInfoIsSavedWithTheItem' started at 2026-12-08 02:47:38.979
-Test Case 'TillTests.testTillInfoIsSavedWithTheItem' passed (0.2 seconds)
-Test Case 'TillTests.testUnitCostAndProfit' started at 2026-12-08 02:47:39.180
-Test Case 'TillTests.testUnitCostAndProfit' passed (0.0 seconds)
-Test Suite 'TillTests' passed at 2026-12-08 02:47:39.180
-	 Executed 6 tests, with 0 failures (0 unexpected) in 0.302 (0.302) seconds
-Test Suite 'TodaySummaryTests' started at 2026-12-08 02:47:39.180
-Test Case 'TodaySummaryTests.testANewDay' started at 2026-12-08 02:47:39.180
-Test Case 'TodaySummaryTests.testANewDay' passed (0.0 seconds)
-Test Case 'TodaySummaryTests.testLowStockShowsTheShortestFirstAndCountsTheRest' started at 2026-12-08 02:47:39.180
-Test Case 'TodaySummaryTests.testLowStockShowsTheShortestFirstAndCountsTheRest' passed (0.0 seconds)
-Test Suite 'TodaySummaryTests' passed at 2026-12-08 02:47:39.180
-	 Executed 2 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
-Test Suite 'UnsureMatchTests' started at 2026-12-08 02:47:39.180
-Test Case 'UnsureMatchTests.testSureAndUnknownMatchesUnchanged' started at 2026-12-08 02:47:39.180
-Test Case 'UnsureMatchTests.testSureAndUnknownMatchesUnchanged' passed (0.0 seconds)
-Test Case 'UnsureMatchTests.testUnsureMatchIsNotCountedUntilConfirmed' started at 2026-12-08 02:47:39.180
-Test Case 'UnsureMatchTests.testUnsureMatchIsNotCountedUntilConfirmed' passed (0.001 seconds)
-Test Suite 'UnsureMatchTests' passed at 2026-12-08 02:47:39.181
+Test Suite 'RefundTenderTests' started at 2026-12-08 22:26:22.904
+Test Case 'RefundTenderTests.testACardAndCashSaleIsRefundedToTheCardFirstNotAllInCash' started at 2026-12-08 22:26:22.904
+Test Case 'RefundTenderTests.testACardAndCashSaleIsRefundedToTheCardFirstNotAllInCash' passed (0.0 seconds)
+Test Case 'RefundTenderTests.testOnePaymentSalesGoBackTheSameWay' started at 2026-12-08 22:26:22.905
+Test Case 'RefundTenderTests.testOnePaymentSalesGoBackTheSameWay' passed (0.0 seconds)
+Test Case 'RefundTenderTests.testPartialRefundsNeverGiveAnyWayBackMoreThanItPaid' started at 2026-12-08 22:26:22.905
+Test Case 'RefundTenderTests.testPartialRefundsNeverGiveAnyWayBackMoreThanItPaid' passed (0.0 seconds)
+Test Case 'RefundTenderTests.testTwoRefundsMadeFromTheSameStartingPointCantBothUseTheCard' started at 2026-12-08 22:26:22.905
+Test Case 'RefundTenderTests.testTwoRefundsMadeFromTheSameStartingPointCantBothUseTheCard' passed (0.0 seconds)
+Test Suite 'RefundTenderTests' passed at 2026-12-08 22:26:22.905
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'ReportTests' started at 2026-12-08 22:26:22.905
+Test Case 'ReportTests.testCopyNames' started at 2026-12-08 22:26:22.905
+Test Case 'ReportTests.testCopyNames' passed (0.001 seconds)
+Test Case 'ReportTests.testCreditMessage' started at 2026-12-08 22:26:22.906
+Test Case 'ReportTests.testCreditMessage' passed (0.0 seconds)
+Test Case 'ReportTests.testCredits' started at 2026-12-08 22:26:22.906
+Test Case 'ReportTests.testCredits' passed (0.0 seconds)
+Test Case 'ReportTests.testPeriods' started at 2026-12-08 22:26:22.907
+Test Case 'ReportTests.testPeriods' passed (0.001 seconds)
+Test Case 'ReportTests.testSpreadsheets' started at 2026-12-08 22:26:22.907
+Test Case 'ReportTests.testSpreadsheets' passed (0.0 seconds)
+Test Case 'ReportTests.testWhatToPay' started at 2026-12-08 22:26:22.908
+Test Case 'ReportTests.testWhatToPay' passed (0.0 seconds)
+Test Case 'ReportTests.testWhatToPayBeforeVat' started at 2026-12-08 22:26:22.908
+Test Case 'ReportTests.testWhatToPayBeforeVat' passed (0.0 seconds)
+Test Suite 'ReportTests' passed at 2026-12-08 22:26:22.908
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'RetailTests' started at 2026-12-08 22:26:22.908
+Test Case 'RetailTests.testATransferIsInTransitUntilItArrivesAndShortagesShow' started at 2026-12-08 22:26:22.908
+Test Case 'RetailTests.testATransferIsInTransitUntilItArrivesAndShortagesShow' passed (0.0 seconds)
+Test Case 'RetailTests.testStocktakeVariancesAtCost' started at 2026-12-08 22:26:22.909
+Test Case 'RetailTests.testStocktakeVariancesAtCost' passed (0.0 seconds)
+Test Case 'RetailTests.testTheTillThatSaysItArrivedWins' started at 2026-12-08 22:26:22.909
+Test Case 'RetailTests.testTheTillThatSaysItArrivedWins' passed (0.0 seconds)
+Test Suite 'RetailTests' passed at 2026-12-08 22:26:22.909
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'SaveHealthTests' started at 2026-12-08 22:26:22.909
+Test Case 'SaveHealthTests.testAFailureStaysUntilTheSameThingSaves' started at 2026-12-08 22:26:22.909
+Test Case 'SaveHealthTests.testAFailureStaysUntilTheSameThingSaves' passed (0.0 seconds)
+Test Case 'SaveHealthTests.testRepeatsAreCountedNotListedTwice' started at 2026-12-08 22:26:22.909
+Test Case 'SaveHealthTests.testRepeatsAreCountedNotListedTwice' passed (0.0 seconds)
+Test Case 'SaveHealthTests.testTheListStaysSmall' started at 2026-12-08 22:26:22.909
+Test Case 'SaveHealthTests.testTheListStaysSmall' passed (0.0 seconds)
+Test Case 'SaveHealthTests.testTheWorstComesFirst' started at 2026-12-08 22:26:22.909
+Test Case 'SaveHealthTests.testTheWorstComesFirst' passed (0.0 seconds)
+Test Suite 'SaveHealthTests' passed at 2026-12-08 22:26:22.909
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'SavingsSplitTests' started at 2026-12-08 22:26:22.909
+Test Case 'SavingsSplitTests.testABiggerCreditNeverClaimsMoreThanWasCaught' started at 2026-12-08 22:26:22.909
+Test Case 'SavingsSplitTests.testABiggerCreditNeverClaimsMoreThanWasCaught' passed (0.0 seconds)
+Test Case 'SavingsSplitTests.testOnlyMoneyActuallyKeptCountsAsSecured' started at 2026-12-08 22:26:22.910
+Test Case 'SavingsSplitTests.testOnlyMoneyActuallyKeptCountsAsSecured' passed (0.001 seconds)
+Test Suite 'SavingsSplitTests' passed at 2026-12-08 22:26:22.911
 	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
-Test Suite 'VatFromPriceListTests' started at 2026-12-08 02:47:39.181
-Test Case 'VatFromPriceListTests.testInvoiceRatesAndMissingTotalsAreLeftAlone' started at 2026-12-08 02:47:39.181
+Test Suite 'SecondReadTests' started at 2026-12-08 22:26:22.911
+Test Case 'SecondReadTests.testANewItemOnlyTheSecondReadSawIsStillAdded' started at 2026-12-08 22:26:22.911
+Test Case 'SecondReadTests.testANewItemOnlyTheSecondReadSawIsStillAdded' passed (0.0 seconds)
+Test Case 'SecondReadTests.testAnyInventedLetterIsCaught' started at 2026-12-08 22:26:22.911
+Test Case 'SecondReadTests.testAnyInventedLetterIsCaught' passed (0.0 seconds)
+Test Case 'SecondReadTests.testGarbledNameFallsBackToThePrice' started at 2026-12-08 22:26:22.911
+Test Case 'SecondReadTests.testGarbledNameFallsBackToThePrice' passed (0.0 seconds)
+Test Case 'SecondReadTests.testInventedLettersAreNotChosenOrKept' started at 2026-12-08 22:26:22.912
+Test Case 'SecondReadTests.testInventedLettersAreNotChosenOrKept' passed (0.0 seconds)
+Test Case 'SecondReadTests.testMissingLineIsKeptWhenTheTotalNeedsIt' started at 2026-12-08 22:26:22.912
+Test Case 'SecondReadTests.testMissingLineIsKeptWhenTheTotalNeedsIt' passed (0.0 seconds)
+Test Case 'SecondReadTests.testSameLineReadTwiceIsNotAdded' started at 2026-12-08 22:26:22.912
+Test Case 'SecondReadTests.testSameLineReadTwiceIsNotAdded' passed (0.0 seconds)
+Test Suite 'SecondReadTests' passed at 2026-12-08 22:26:22.913
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'ShopCompareTests' started at 2026-12-08 22:26:22.913
+Test Case 'ShopCompareTests.testShopsSideBySide' started at 2026-12-08 22:26:22.913
+Test Case 'ShopCompareTests.testShopsSideBySide' passed (0.0 seconds)
+Test Suite 'ShopCompareTests' passed at 2026-12-08 22:26:22.913
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'ShopMoneySafetyTests' started at 2026-12-08 22:26:22.913
+Test Case 'ShopMoneySafetyTests.testDuplicatesAreNeverAcrossShops' started at 2026-12-08 22:26:22.913
+Test Case 'ShopMoneySafetyTests.testDuplicatesAreNeverAcrossShops' passed (0.0 seconds)
+Test Case 'ShopMoneySafetyTests.testEachShopSeesOnlyItsInvoicesAndPayments' started at 2026-12-08 22:26:22.913
+Test Case 'ShopMoneySafetyTests.testEachShopSeesOnlyItsInvoicesAndPayments' passed (0.001 seconds)
+Test Case 'ShopMoneySafetyTests.testFlaggedDuplicateIsNotMatchedAgainAndNeedsAttention' started at 2026-12-08 22:26:22.915
+Test Case 'ShopMoneySafetyTests.testFlaggedDuplicateIsNotMatchedAgainAndNeedsAttention' passed (0.001 seconds)
+Test Case 'ShopMoneySafetyTests.testNoMinusZero' started at 2026-12-08 22:26:22.916
+Test Case 'ShopMoneySafetyTests.testNoMinusZero' passed (0.0 seconds)
+Test Case 'ShopMoneySafetyTests.testOldBackupsStillReadAndNewFieldsStayOutUntilSet' started at 2026-12-08 22:26:22.916
+Test Case 'ShopMoneySafetyTests.testOldBackupsStillReadAndNewFieldsStayOutUntilSet' passed (0.0 seconds)
+Test Case 'ShopMoneySafetyTests.testPayingTickedInvoicesRemembersShopAndAmounts' started at 2026-12-08 22:26:22.916
+Test Case 'ShopMoneySafetyTests.testPayingTickedInvoicesRemembersShopAndAmounts' passed (0.0 seconds)
+Test Case 'ShopMoneySafetyTests.testTotalCheckAllowsVatRoundingOnLongInvoices' started at 2026-12-08 22:26:22.916
+Test Case 'ShopMoneySafetyTests.testTotalCheckAllowsVatRoundingOnLongInvoices' passed (0.0 seconds)
+Test Case 'ShopMoneySafetyTests.testUndoPaidOnEveryInvoiceRemovesThePayment' started at 2026-12-08 22:26:22.916
+Test Case 'ShopMoneySafetyTests.testUndoPaidOnEveryInvoiceRemovesThePayment' passed (0.0 seconds)
+Test Case 'ShopMoneySafetyTests.testUndoPaidTakesBackWhatWasPaidThen' started at 2026-12-08 22:26:22.916
+Test Case 'ShopMoneySafetyTests.testUndoPaidTakesBackWhatWasPaidThen' passed (0.0 seconds)
+Test Case 'ShopMoneySafetyTests.testUpdatingAnInvoiceKeepsItsCurrencyAndFlag' started at 2026-12-08 22:26:22.917
+Test Case 'ShopMoneySafetyTests.testUpdatingAnInvoiceKeepsItsCurrencyAndFlag' passed (0.0 seconds)
+Test Suite 'ShopMoneySafetyTests' passed at 2026-12-08 22:26:22.917
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'ShopPriceTests' started at 2026-12-08 22:26:22.917
+Test Case 'ShopPriceTests.testEachShopIsCheckedAgainstItsOwnPrice' started at 2026-12-08 22:26:22.917
+Test Case 'ShopPriceTests.testEachShopIsCheckedAgainstItsOwnPrice' passed (0.0 seconds)
+Test Case 'ShopPriceTests.testItemsBelongToTheirShops' started at 2026-12-08 22:26:22.917
+Test Case 'ShopPriceTests.testItemsBelongToTheirShops' passed (0.0 seconds)
+Test Case 'ShopPriceTests.testLoweringAPriceChangesTheShopsOwnPrice' started at 2026-12-08 22:26:22.917
+Test Case 'ShopPriceTests.testLoweringAPriceChangesTheShopsOwnPrice' passed (0.0 seconds)
+Test Case 'ShopPriceTests.testOldItemsAndBackupsAreUnchanged' started at 2026-12-08 22:26:22.917
+Test Case 'ShopPriceTests.testOldItemsAndBackupsAreUnchanged' passed (0.001 seconds)
+Test Case 'ShopPriceTests.testTheItemsTellTheShop' started at 2026-12-08 22:26:22.918
+Test Case 'ShopPriceTests.testTheItemsTellTheShop' passed (0.0 seconds)
+Test Case 'ShopPriceTests.testTheSupplierTellsTheShop' started at 2026-12-08 22:26:22.918
+Test Case 'ShopPriceTests.testTheSupplierTellsTheShop' passed (0.001 seconds)
+Test Suite 'ShopPriceTests' passed at 2026-12-08 22:26:22.919
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'StatementCheckTests' started at 2026-12-08 22:26:22.919
+Test Case 'StatementCheckTests.testComparesWithYourRecords' started at 2026-12-08 22:26:22.919
+Test Case 'StatementCheckTests.testComparesWithYourRecords' passed (0.002 seconds)
+Test Case 'StatementCheckTests.testReadsTheStatement' started at 2026-12-08 22:26:22.921
+Test Case 'StatementCheckTests.testReadsTheStatement' passed (0.001 seconds)
+Test Suite 'StatementCheckTests' passed at 2026-12-08 22:26:22.922
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+Test Suite 'SupplierAccountTests' started at 2026-12-08 22:26:22.922
+Test Case 'SupplierAccountTests.testBackupKeepsPayments' started at 2026-12-08 22:26:22.922
+Test Case 'SupplierAccountTests.testBackupKeepsPayments' passed (0.0 seconds)
+Test Case 'SupplierAccountTests.testBalanceWithPaymentsTowardsTheBalance' started at 2026-12-08 22:26:22.923
+Test Case 'SupplierAccountTests.testBalanceWithPaymentsTowardsTheBalance' passed (0.001 seconds)
+Test Case 'SupplierAccountTests.testSameSupplierWhateverTheSpelling' started at 2026-12-08 22:26:22.923
+Test Case 'SupplierAccountTests.testSameSupplierWhateverTheSpelling' passed (0.0 seconds)
+Test Case 'SupplierAccountTests.testStartingBalanceIsPaidFirst' started at 2026-12-08 22:26:22.923
+Test Case 'SupplierAccountTests.testStartingBalanceIsPaidFirst' passed (0.0 seconds)
+Test Case 'SupplierAccountTests.testTickedInvoicesAndOldPaidMarks' started at 2026-12-08 22:26:22.924
+Test Case 'SupplierAccountTests.testTickedInvoicesAndOldPaidMarks' passed (0.001 seconds)
+Test Case 'SupplierAccountTests.testTotalOnlyInvoice' started at 2026-12-08 22:26:22.924
+Test Case 'SupplierAccountTests.testTotalOnlyInvoice' passed (0.0 seconds)
+Test Case 'SupplierAccountTests.testTotalsBeforeVatForSeveralSuppliers' started at 2026-12-08 22:26:22.925
+Test Case 'SupplierAccountTests.testTotalsBeforeVatForSeveralSuppliers' passed (0.0 seconds)
+Test Case 'SupplierAccountTests.testTrustedSuppliers' started at 2026-12-08 22:26:22.925
+Test Case 'SupplierAccountTests.testTrustedSuppliers' passed (0.0 seconds)
+Test Case 'SupplierAccountTests.testWhatsOwedBeforeAndAfterVat' started at 2026-12-08 22:26:22.925
+Test Case 'SupplierAccountTests.testWhatsOwedBeforeAndAfterVat' passed (0.001 seconds)
+Test Case 'SupplierAccountTests.testWidget' started at 2026-12-08 22:26:22.926
+Test Case 'SupplierAccountTests.testWidget' passed (0.0 seconds)
+Test Suite 'SupplierAccountTests' passed at 2026-12-08 22:26:22.926
+	 Executed 10 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'SupplierCurrencyTests' started at 2026-12-08 22:26:22.926
+Test Case 'SupplierCurrencyTests.testDollarSupplierKeptApart' started at 2026-12-08 22:26:22.926
+Test Case 'SupplierCurrencyTests.testDollarSupplierKeptApart' passed (0.002 seconds)
+Test Suite 'SupplierCurrencyTests' passed at 2026-12-08 22:26:22.928
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'SupplierPriceTests' started at 2026-12-08 22:26:22.928
+Test Case 'SupplierPriceTests.testRowsForASupplier' started at 2026-12-08 22:26:22.928
+Test Case 'SupplierPriceTests.testRowsForASupplier' passed (0.071 seconds)
+Test Case 'SupplierPriceTests.testSettingAndRemoving' started at 2026-12-08 22:26:22.999
+Test Case 'SupplierPriceTests.testSettingAndRemoving' passed (0.0 seconds)
+Test Suite 'SupplierPriceTests' passed at 2026-12-08 22:26:23.000
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.072 (0.072) seconds
+Test Suite 'SupplierProfileTests' started at 2026-12-08 22:26:23.000
+Test Case 'SupplierProfileTests.testScoreAndFigures' started at 2026-12-08 22:26:23.000
+Test Case 'SupplierProfileTests.testScoreAndFigures' passed (0.002 seconds)
+Test Suite 'SupplierProfileTests' passed at 2026-12-08 22:26:23.002
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
+Test Suite 'SupportTests' started at 2026-12-08 22:26:23.002
+Test Case 'SupportTests.testPrivateDetailsAreTakenOut' started at 2026-12-08 22:26:23.002
+Test Case 'SupportTests.testPrivateDetailsAreTakenOut' passed (0.001 seconds)
+Test Case 'SupportTests.testTheReportHoldsNothingPrivate' started at 2026-12-08 22:26:23.002
+Test Case 'SupportTests.testTheReportHoldsNothingPrivate' passed (0.001 seconds)
+Test Suite 'SupportTests' passed at 2026-12-08 22:26:23.003
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'SyncOutboxTests' started at 2026-12-08 22:26:23.003
+Test Case 'SyncOutboxTests.testItSurvivesAnAppRestart' started at 2026-12-08 22:26:23.003
+Test Case 'SyncOutboxTests.testItSurvivesAnAppRestart' passed (0.0 seconds)
+Test Case 'SyncOutboxTests.testItWaitsLongerAfterEachFailureButNeverMoreThanAnHour' started at 2026-12-08 22:26:23.003
+Test Case 'SyncOutboxTests.testItWaitsLongerAfterEachFailureButNeverMoreThanAnHour' passed (0.0 seconds)
+Test Case 'SyncOutboxTests.testOfflineThenBackOnline' started at 2026-12-08 22:26:23.003
+Test Case 'SyncOutboxTests.testOfflineThenBackOnline' passed (0.0 seconds)
+Test Suite 'SyncOutboxTests' passed at 2026-12-08 22:26:23.003
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'TeamSyncTests' started at 2026-12-08 22:26:23.003
+Test Case 'TeamSyncTests.testOwnerSendsEverythingOnce' started at 2026-12-08 22:26:23.003
+Test Case 'TeamSyncTests.testOwnerSendsEverythingOnce' passed (0.0 seconds)
+Test Case 'TeamSyncTests.testRecordNames' started at 2026-12-08 22:26:23.004
+Test Case 'TeamSyncTests.testRecordNames' passed (0.0 seconds)
+Test Case 'TeamSyncTests.testRoundTripAndStableHash' started at 2026-12-08 22:26:23.004
+Test Case 'TeamSyncTests.testRoundTripAndStableHash' passed (0.0 seconds)
+Test Case 'TeamSyncTests.testStaffOnlySendReports' started at 2026-12-08 22:26:23.004
+Test Case 'TeamSyncTests.testStaffOnlySendReports' passed (0.0 seconds)
+Test Suite 'TeamSyncTests' passed at 2026-12-08 22:26:23.004
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'TillAuthorityTests' started at 2026-12-08 22:26:23.004
+Test Case 'TillAuthorityTests.testALockoutSurvivesSavingAndLoading' started at 2026-12-08 22:26:23.004
+Test Case 'TillAuthorityTests.testALockoutSurvivesSavingAndLoading' passed (0.0 seconds)
+Test Case 'TillAuthorityTests.testAYesFromTheFutureIsRefused' started at 2026-12-08 22:26:23.005
+Test Case 'TillAuthorityTests.testAYesFromTheFutureIsRefused' passed (0.0 seconds)
+Test Case 'TillAuthorityTests.testAYesIsForOneActionOnce' started at 2026-12-08 22:26:23.005
+Test Case 'TillAuthorityTests.testAYesIsForOneActionOnce' passed (0.0 seconds)
+Test Case 'TillAuthorityTests.testAYesRunsOut' started at 2026-12-08 22:26:23.005
+Test Case 'TillAuthorityTests.testAYesRunsOut' passed (0.0 seconds)
+Test Case 'TillAuthorityTests.testOnePinCanSayYesToSeveralThingsTogether' started at 2026-12-08 22:26:23.005
+Test Case 'TillAuthorityTests.testOnePinCanSayYesToSeveralThingsTogether' passed (0.003 seconds)
+Test Case 'TillAuthorityTests.testWhichCashNeedsAManager' started at 2026-12-08 22:26:23.008
+Test Case 'TillAuthorityTests.testWhichCashNeedsAManager' passed (0.001 seconds)
+Test Case 'TillAuthorityTests.testWrongPinsLockThePadForLongerEachTime' started at 2026-12-08 22:26:23.009
+Test Case 'TillAuthorityTests.testWrongPinsLockThePadForLongerEachTime' passed (0.0 seconds)
+Test Suite 'TillAuthorityTests' passed at 2026-12-08 22:26:23.009
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.005 (0.005) seconds
+Test Suite 'TillMoreTests' started at 2026-12-08 22:26:23.009
+Test Case 'TillMoreTests.testItemOptions' started at 2026-12-08 22:26:23.009
+Test Case 'TillMoreTests.testItemOptions' passed (0.0 seconds)
+Test Case 'TillMoreTests.testLayawayDepositsAndCollection' started at 2026-12-08 22:26:23.009
+Test Case 'TillMoreTests.testLayawayDepositsAndCollection' passed (0.0 seconds)
+Test Case 'TillMoreTests.testStoreCreditIsANegativeAccount' started at 2026-12-08 22:26:23.010
+Test Case 'TillMoreTests.testStoreCreditIsANegativeAccount' passed (0.0 seconds)
+Test Case 'TillMoreTests.testVariants' started at 2026-12-08 22:26:23.010
+Test Case 'TillMoreTests.testVariants' passed (0.0 seconds)
+Test Case 'TillMoreTests.testVouchers' started at 2026-12-08 22:26:23.010
+Test Case 'TillMoreTests.testVouchers' passed (0.0 seconds)
+Test Suite 'TillMoreTests' passed at 2026-12-08 22:26:23.010
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'TillPlusTests' started at 2026-12-08 22:26:23.010
+Test Case 'TillPlusTests.testAMixedRefundGoesBackWhereItCameFrom' started at 2026-12-08 22:26:23.010
+Test Case 'TillPlusTests.testAMixedRefundGoesBackWhereItCameFrom' passed (0.0 seconds)
+Test Case 'TillPlusTests.testCashiersNeedAManagerForRefundsOnceThereIsOne' started at 2026-12-08 22:26:23.010
+Test Case 'TillPlusTests.testCashiersNeedAManagerForRefundsOnceThereIsOne' passed (0.0 seconds)
+Test Case 'TillPlusTests.testEachTillHasItsOwnDrawerAtTheEndOfTheDay' started at 2026-12-08 22:26:23.010
+Test Case 'TillPlusTests.testEachTillHasItsOwnDrawerAtTheEndOfTheDay' passed (0.0 seconds)
+Test Case 'TillPlusTests.testEachTillHasItsOwnFileAndSalesMergeOnce' started at 2026-12-08 22:26:23.011
+Test Case 'TillPlusTests.testEachTillHasItsOwnFileAndSalesMergeOnce' passed (0.0 seconds)
+Test Case 'TillPlusTests.testExpiryDatesAsTheyArePrintedOnBoxes' started at 2026-12-08 22:26:23.011
+Test Case 'TillPlusTests.testExpiryDatesAsTheyArePrintedOnBoxes' passed (0.0 seconds)
+Test Case 'TillPlusTests.testGiftCardsAreNotTakingsUntilTheyAreSpent' started at 2026-12-08 22:26:23.011
+Test Case 'TillPlusTests.testGiftCardsAreNotTakingsUntilTheyAreSpent' passed (0.0 seconds)
+Test Case 'TillPlusTests.testHoursWorked' started at 2026-12-08 22:26:23.011
+Test Case 'TillPlusTests.testHoursWorked' passed (0.001 seconds)
+Test Case 'TillPlusTests.testMealDealTakesTheDearestItemsThatFit' started at 2026-12-08 22:26:23.012
+Test Case 'TillPlusTests.testMealDealTakesTheDearestItemsThatFit' passed (0.0 seconds)
+Test Case 'TillPlusTests.testPointsTabAndGiftCards' started at 2026-12-08 22:26:23.012
+Test Case 'TillPlusTests.testPointsTabAndGiftCards' passed (0.0 seconds)
+Test Case 'TillPlusTests.testReceiptPictureBytes' started at 2026-12-08 22:26:23.012
+Test Case 'TillPlusTests.testReceiptPictureBytes' passed (0.0 seconds)
+Test Case 'TillPlusTests.testShortestDatedBatchesAreSoldFirst' started at 2026-12-08 22:26:23.013
+Test Case 'TillPlusTests.testShortestDatedBatchesAreSoldFirst' passed (0.001 seconds)
+Test Case 'TillPlusTests.testTheLatestStockCountWinsAcrossTills' started at 2026-12-08 22:26:23.014
+Test Case 'TillPlusTests.testTheLatestStockCountWinsAcrossTills' passed (0.0 seconds)
+Test Case 'TillPlusTests.testWeighedItemsAndScaleLabels' started at 2026-12-08 22:26:23.014
+Test Case 'TillPlusTests.testWeighedItemsAndScaleLabels' passed (0.0 seconds)
+Test Suite 'TillPlusTests' passed at 2026-12-08 22:26:23.015
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'TillProTests' started at 2026-12-08 22:26:23.015
+Test Case 'TillProTests.testEndOfDayCash' started at 2026-12-08 22:26:23.015
+Test Case 'TillProTests.testEndOfDayCash' passed (0.0 seconds)
+Test Case 'TillProTests.testImportFromAnotherTill' started at 2026-12-08 22:26:23.015
+Test Case 'TillProTests.testImportFromAnotherTill' passed (0.001 seconds)
+Test Case 'TillProTests.testMultiBuyAndBasketDiscount' started at 2026-12-08 22:26:23.016
+Test Case 'TillProTests.testMultiBuyAndBasketDiscount' passed (0.0 seconds)
+Test Case 'TillProTests.testReceiptDetails' started at 2026-12-08 22:26:23.016
+Test Case 'TillProTests.testReceiptDetails' passed (0.0 seconds)
+Test Case 'TillProTests.testReports' started at 2026-12-08 22:26:23.016
+Test Case 'TillProTests.testReports' passed (0.001 seconds)
+Test Case 'TillProTests.testSellingAWholePackTakesTheWholePackOffStock' started at 2026-12-08 22:26:23.017
+Test Case 'TillProTests.testSellingAWholePackTakesTheWholePackOffStock' passed (0.101 seconds)
+Test Case 'TillProTests.testSplitPaymentAndPartRefund' started at 2026-12-08 22:26:23.118
+Test Case 'TillProTests.testSplitPaymentAndPartRefund' passed (0.0 seconds)
+Test Case 'TillProTests.testTillOnlyItemsAreNeverMatchedToInvoices' started at 2026-12-08 22:26:23.118
+Test Case 'TillProTests.testTillOnlyItemsAreNeverMatchedToInvoices' passed (0.0 seconds)
+Test Suite 'TillProTests' passed at 2026-12-08 22:26:23.118
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.103 (0.103) seconds
+Test Suite 'TillTests' started at 2026-12-08 22:26:23.118
+Test Case 'TillTests.testReceiptAndBarcodes' started at 2026-12-08 22:26:23.118
+Test Case 'TillTests.testReceiptAndBarcodes' passed (0.0 seconds)
+Test Case 'TillTests.testReordersPerSupplier' started at 2026-12-08 22:26:23.119
+Test Case 'TillTests.testReordersPerSupplier' passed (0.0 seconds)
+Test Case 'TillTests.testSalesSummaryWithVATCostAndRefund' started at 2026-12-08 22:26:23.119
+Test Case 'TillTests.testSalesSummaryWithVATCostAndRefund' passed (0.0 seconds)
+Test Case 'TillTests.testStockFromCountDeliveriesAndSales' started at 2026-12-08 22:26:23.119
+Test Case 'TillTests.testStockFromCountDeliveriesAndSales' passed (0.0 seconds)
+Test Case 'TillTests.testTillInfoIsSavedWithTheItem' started at 2026-12-08 22:26:23.119
+Test Case 'TillTests.testTillInfoIsSavedWithTheItem' passed (0.0 seconds)
+Test Case 'TillTests.testUnitCostAndProfit' started at 2026-12-08 22:26:23.120
+Test Case 'TillTests.testUnitCostAndProfit' passed (0.0 seconds)
+Test Suite 'TillTests' passed at 2026-12-08 22:26:23.120
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'TodaySummaryTests' started at 2026-12-08 22:26:23.120
+Test Case 'TodaySummaryTests.testANewDay' started at 2026-12-08 22:26:23.120
+Test Case 'TodaySummaryTests.testANewDay' passed (0.0 seconds)
+Test Case 'TodaySummaryTests.testLowStockShowsTheShortestFirstAndCountsTheRest' started at 2026-12-08 22:26:23.120
+Test Case 'TodaySummaryTests.testLowStockShowsTheShortestFirstAndCountsTheRest' passed (0.0 seconds)
+Test Suite 'TodaySummaryTests' passed at 2026-12-08 22:26:23.120
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'UnsureMatchTests' started at 2026-12-08 22:26:23.120
+Test Case 'UnsureMatchTests.testSureAndUnknownMatchesUnchanged' started at 2026-12-08 22:26:23.120
+Test Case 'UnsureMatchTests.testSureAndUnknownMatchesUnchanged' passed (0.0 seconds)
+Test Case 'UnsureMatchTests.testUnsureMatchIsNotCountedUntilConfirmed' started at 2026-12-08 22:26:23.120
+Test Case 'UnsureMatchTests.testUnsureMatchIsNotCountedUntilConfirmed' passed (0.001 seconds)
+Test Suite 'UnsureMatchTests' passed at 2026-12-08 22:26:23.121
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'VatFromPriceListTests' started at 2026-12-08 22:26:23.121
+Test Case 'VatFromPriceListTests.testInvoiceRatesAndMissingTotalsAreLeftAlone' started at 2026-12-08 22:26:23.121
 Test Case 'VatFromPriceListTests.testInvoiceRatesAndMissingTotalsAreLeftAlone' passed (0.0 seconds)
-Test Case 'VatFromPriceListTests.testRatesThatAddUpToTheInvoicesVatAreFilledIn' started at 2026-12-08 02:47:39.181
-Test Case 'VatFromPriceListTests.testRatesThatAddUpToTheInvoicesVatAreFilledIn' passed (0.002 seconds)
-Test Case 'VatFromPriceListTests.testRatesThatDontAddUpAreNeverUsed' started at 2026-12-08 02:47:39.183
-Test Case 'VatFromPriceListTests.testRatesThatDontAddUpAreNeverUsed' passed (0.0 seconds)
-Test Case 'VatFromPriceListTests.testThenTheOverchargeLosesVatOnlyOnTheColas' started at 2026-12-08 02:47:39.183
-Test Case 'VatFromPriceListTests.testThenTheOverchargeLosesVatOnlyOnTheColas' passed (0.0 seconds)
-Test Suite 'VatFromPriceListTests' passed at 2026-12-08 02:47:39.183
-	 Executed 4 tests, with 0 failures (0 unexpected) in 0.002 (0.002) seconds
-Test Suite 'WrittenOffCreditTests' started at 2026-12-08 02:47:39.183
-Test Case 'WrittenOffCreditTests.testWrittenOffIsNeitherOwedNorWonBack' started at 2026-12-08 02:47:39.183
-Test Case 'WrittenOffCreditTests.testWrittenOffIsNeitherOwedNorWonBack' passed (0.101 seconds)
-Test Suite 'WrittenOffCreditTests' passed at 2026-12-08 02:47:39.284
-	 Executed 1 test, with 0 failures (0 unexpected) in 0.101 (0.101) seconds
-Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-12-08 02:47:39.284
-	 Executed 329 tests, with 0 failures (0 unexpected) in 7.294 (7.294) seconds
-Test Suite 'All tests' passed at 2026-12-08 02:47:39.284
-	 Executed 329 tests, with 0 failures (0 unexpected) in 7.294 (7.294) seconds
+Test Case 'VatFromPriceListTests.testRatesThatAddUpToTheInvoicesVatAreFilledIn' started at 2026-12-08 22:26:23.122
+Test Case 'VatFromPriceListTests.testRatesThatAddUpToTheInvoicesVatAreFilledIn' passed (0.0 seconds)
+Test Case 'VatFromPriceListTests.testRatesThatDontAddUpAreNeverUsed' started at 2026-12-08 22:26:23.122
+Test Case 'VatFromPriceListTests.testRatesThatDontAddUpAreNeverUsed' passed (0.1 seconds)
+Test Case 'VatFromPriceListTests.testThenTheOverchargeLosesVatOnlyOnTheColas' started at 2026-12-08 22:26:23.222
+Test Case 'VatFromPriceListTests.testThenTheOverchargeLosesVatOnlyOnTheColas' passed (0.001 seconds)
+Test Suite 'VatFromPriceListTests' passed at 2026-12-08 22:26:23.223
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.102 (0.102) seconds
+Test Suite 'WrittenOffCreditTests' started at 2026-12-08 22:26:23.223
+Test Case 'WrittenOffCreditTests.testWrittenOffIsNeitherOwedNorWonBack' started at 2026-12-08 22:26:23.223
+Test Case 'WrittenOffCreditTests.testWrittenOffIsNeitherOwedNorWonBack' passed (0.0 seconds)
+Test Suite 'WrittenOffCreditTests' passed at 2026-12-08 22:26:23.224
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.0 (0.0) seconds
+Test Suite 'Debug-linux-x86_64.xctest' passed at 2026-12-08 22:26:23.224
+	 Executed 329 tests, with 0 failures (0 unexpected) in 8.066 (8.066) seconds
+Test Suite 'All tests' passed at 2026-12-08 22:26:23.224
+	 Executed 329 tests, with 0 failures (0 unexpected) in 8.066 (8.066) seconds
 ◇ Test run started.
 ↳ Testing Library Version: 6.4.3 (ba0861fb203553c)
 ↳ Target Platform: x86_64-unknown-linux-gnu
