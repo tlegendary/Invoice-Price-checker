@@ -132,10 +132,14 @@ struct InvoiceHistoryView: View {
         .confirmationDialog(selected.count == 1 ? String(localized: "Delete 1 invoice?") : String(localized: "Delete \(selected.count) invoices?"),
                             isPresented: $confirmDeleteSelected, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
-                AppData.deleteReports(selected, context: context)
-                Accounts.shared.changed(context)
+                let ids = selected
                 selected = []
                 editMode = .inactive
+                // after the list has left select mode, so no ticked row points at a deleted invoice
+                DispatchQueue.main.async {
+                    AppData.deleteReports(ids, context: context)
+                    Accounts.shared.changed(context)
+                }
             }
             Button("Cancel", role: .cancel) {}
         } message: {
@@ -197,8 +201,12 @@ struct InvoiceSwipes: ViewModifier {
             }
             .confirmationDialog("Delete this invoice?", isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button("Delete", role: .destructive) {
-                    AppData.deleteReport(entry.id, context: context)
-                    Accounts.shared.changed(context)
+                    let id = entry.id
+                    // after the swipe and this dialog have closed: the row goes away with them
+                    DispatchQueue.main.async {
+                        AppData.deleteReport(id, context: context)
+                        Accounts.shared.changed(context)
+                    }
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {

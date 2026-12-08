@@ -111,8 +111,16 @@ final class StoredReport {
         payload = (try? JSONEncoder().encode(entry)) ?? payload
     }
 
+    /// Still saved. A deleted invoice can stay for a moment in a list that hasn't refreshed yet (another tab, or the
+    /// screen that deleted it while it closes); reading anything from it then crashes the app (fixed 9 Dec 2026).
+    var isLive: Bool { !isDeleted && modelContext != nil }
+
+    /// Its id, or nil once deleted.
+    var liveID: String? { isLive ? uid : nil }
+
     var entry: HistoryEntry? {
-        try? JSONDecoder().decode(HistoryEntry.self, from: payload)
+        guard isLive else { return nil }
+        return try? JSONDecoder().decode(HistoryEntry.self, from: payload)
     }
 
     static func parseDate(_ text: String) -> Date? {

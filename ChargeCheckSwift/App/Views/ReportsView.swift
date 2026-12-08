@@ -427,7 +427,7 @@ struct ReportDetailView: View {
     @State private var confirmDelete = false
     @State private var copied = false
 
-    private var entry: HistoryEntry? { reports.first { $0.uid == reportID }?.entry }
+    private var entry: HistoryEntry? { reports.first { $0.liveID == reportID }?.entry }
 
     static func lineDetail(_ line: HistoryLine, supplier: String = "") -> String {
         var parts = ["\(PDFMaker.quantity(line.qty)) × \(Money.format(line.unit, supplier: supplier))"]
@@ -450,7 +450,7 @@ struct ReportDetailView: View {
                             Label("The supplier billed this invoice twice", systemImage: "doc.on.doc.fill")
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(.red)
-                            if reports.contains(where: { $0.uid == first }) {
+                            if reports.contains(where: { $0.liveID == first }) {
                                 NavigationLink(value: ReportLink(id: first)) {
                                     Text("Open the first bill")
                                 }
@@ -581,8 +581,13 @@ struct ReportDetailView: View {
         .quickLookPreview($preview)
         .confirmationDialog("Delete this invoice?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
-                AppData.deleteReport(reportID, context: context)
+                // close first, then delete, so this screen never draws the deleted invoice
                 dismiss()
+                let id = reportID
+                DispatchQueue.main.async {
+                    AppData.deleteReport(id, context: context)
+                    Accounts.shared.changed(context)
+                }
             }
             Button("Cancel", role: .cancel) {}
         }

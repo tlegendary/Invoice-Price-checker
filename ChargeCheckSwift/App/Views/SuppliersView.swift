@@ -751,10 +751,13 @@ struct SupplierDetailView: View {
                 .confirmationDialog(selected.count == 1 ? String(localized: "Delete 1 invoice?") : String(localized: "Delete \(selected.count) invoices?"),
                                     isPresented: $confirmDeleteSelected, titleVisibility: .visible) {
                     Button("Delete", role: .destructive) {
-                        AppData.deleteReports(selected, context: context)
-                        accounts.changed(context)
+                        let ids = selected
                         selected = []
                         editMode = .inactive
+                        DispatchQueue.main.async {
+                            AppData.deleteReports(ids, context: context)
+                            accounts.changed(context)
+                        }
                     }
                     Button("Cancel", role: .cancel) {}
                 } message: {
