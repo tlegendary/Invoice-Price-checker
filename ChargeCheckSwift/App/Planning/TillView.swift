@@ -117,6 +117,10 @@ struct TillView: View {
     @State private var showGuide = !UserDefaults.standard.bool(forKey: CashierGuide.seenKey)
         && !ProcessInfo.processInfo.arguments.contains("-startTab") && !Store.hostingTests
     @State private var wantsLayaway = false
+    /// Items brought back whose value goes towards this sale.
+    @State private var exchange: ExchangeStart?
+    @State private var showReturns = false
+    @State private var exchangeProblem = false
     /// Every half minute: the other tills' sales and stock.
     private let ticker = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
 
@@ -291,6 +295,7 @@ struct TillView: View {
     private func attach<Content: View>(_ content: Content) -> some View {
         moreAlerts(alerts(sheets(content)))
             .managerApproval($approval)
+            .task { openDemo() }
     }
 
     private func sheets<Content: View>(_ content: Content) -> some View {
@@ -303,7 +308,8 @@ struct TillView: View {
                 .ignoresSafeArea()
             }
             .sheet(isPresented: $paying) {
-                PaySheet(total: total, customer: customer, tip: tip) { payment, tendered, split in
+                PaySheet(total: total, customer: customer, tip: tip, credit: exchange?.credit ?? 0,
+                         giveBackWay: exchange.map { $0.toCredit ? String(localized: "on their account") : String(localized: "by \(SalesText.refundWay($0.sale).lowercased())") } ?? "") { payment, tendered, split in
                     paying = false
                     finish(payment: payment, tendered: tendered, split: split)
                 }
@@ -325,6 +331,17 @@ struct TillView: View {
             }
             .sheet(isPresented: $showGuide) {
                 CashierGuide { till.training = true }
+            }
+            .sheet(isPresented: $showReturns) {
+                ReturnsPicker(shop: shop ?? "") { start in
+                    exchange = start
+                    if customer == nil { customer = till.customer(start.sale.customer) }
+                }
+            }
+            .alert("The exchange couldn't be saved", isPresented: $exchangeProblem) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Some of those items have been refunded since, or the refund wasn't allowed. Nothing was saved: start the exchange again.")
             }
             .sheet(isPresented: $showTables) {
                 TablesView(shop: shop ?? "") { picked in load(picked) }
@@ -517,6 +534,9 @@ struct TillView: View {
                     }
                     if till.parked.contains(where: { $0.shop == (shop ?? "") }) {
                         Button { recalling = true } label: { Label("Parked sales", systemImage: "pause.circle") }
+                    }
+                    if !till.training {
+                        Button { showReturns = true } label: { Label("Return or exchange", systemImage: "arrow.left.arrow.right") }
                     }
                     Button { showTables = true } label: { Label("Tables", systemImage: "fork.knife") }
                     Section {
@@ -720,11 +740,21 @@ struct TillView: View {
             if let tab {
                 tableBar(tab)
             }
+            if let exchange {
+                exchangeBar(exchange)
+            }
             if !basket.isEmpty {
                 basketLines
             }
             Button {
-                if tab != nil { billing = true } else { paying = true }
+                if let exchange {
+                    // the refund half of the exchange needs the same say-so as any refund
+                    Gate.check(.refund, String(localized: "Exchange on sale \(till.number(exchange.sale))"), request: $approval) { _ in paying = true }
+                } else if tab != nil {
+                    billing = true
+                } else {
+                    paying = true
+                }
             } label: {
                 HStack {
                     Text(basket.isEmpty ? String(localized: "Pay") : String(localized: "Pay \(Money.format(total))"))
@@ -950,6 +980,7 @@ struct TillView: View {
     }
 
     private func clear() {
+        exchange = nil
         basket = []
         basketOff = 0
         voucher = nil
@@ -1160,6 +1191,51 @@ struct TillView: View {
         tab = open
     }
 
+    /// The cloud check's screenshots (simulator only): "-demoTill tables / guide / returns".
+    private func openDemo() {
+        #if targetEnvironment(simulator)
+        switch UserDefaults.standard.string(forKey: "demoTill") {
+        case "tables":
+            if till.tables.isEmpty {
+                for n in 1...6 { till.saveTable(DiningTable(name: String(localized: "Table \(n)"), seats: n % 3 == 0 ? 6 : 4, shop: shop ?? "")) }
+            }
+            showTables = true
+        case "guide": showGuide = true
+        case "returns": showReturns = true
+        default: break
+        }
+        #endif
+    }
+
+    /// An exchange in progress: what came back, what it's worth, and how the difference works out.
+    private func exchangeBar(_ start: ExchangeStart) -> some View {
+        let settled = Exchanges.settle(credit: start.credit, newTotal: basket.isEmpty ? 0 : total)
+        return HStack(spacing: 10) {
+            Image(systemName: "arrow.left.arrow.right")
+                .foregroundStyle(.tint)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Exchange: \(Money.format(start.credit)) back from receipt \(till.number(start.sale))")
+                    .font(.subheadline.weight(.semibold))
+                Text(basket.isEmpty ? String(localized: "Add what they're taking instead.")
+                     : settled.toPay > 0.004 ? String(localized: "They pay \(Money.format(settled.toPay)) more.")
+                     : settled.giveBack > 0.004 ? String(localized: "They get \(Money.format(settled.giveBack)) back.")
+                     : String(localized: "Even swap: nothing to pay."))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+            Button(role: .destructive) {
+                exchange = nil
+            } label: {
+                Image(systemName: "xmark.circle.fill")
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel(Text("Cancel the exchange"))
+        }
+        .padding(10)
+        .background(Color.accentColor.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+    }
+
     private func tableBar(_ open: OpenTab) -> some View {
         let name = till.tables.first { $0.id == open.table }?.name ?? ""
         let waiting = Hospitality.unsent(basket.map { ($0.name, $0.qty) }, sent: open.sent).reduce(0) { $0 + $1.qty }
@@ -1191,9 +1267,23 @@ struct TillView: View {
     private func finish(payment: PaymentKind, tendered: Double?, split: [SalePayment]?) {
         var lines = priced.map(\.sale)
         if wholeOff > 0 { lines = SaleMaths.shareDiscount(wholeOff, over: lines) }
-        let sale = till.record(lines: lines, shop: shop ?? "", payment: payment, tendered: tendered, split: split,
+        let sale: Sale
+        var exchanged: Sale?
+        if let exchange, let split, split.contains(where: { $0.kind == .exchange }) {
+            guard let both = till.exchange(exchange, lines: lines, shop: shop ?? "", payment: payment, tendered: tendered, split: split,
+                                           customer: customer?.id, approvedBy: approvedBy.isEmpty ? nil : approvedBy.joined(separator: ", "),
+                                           voucher: voucherOff > 0 ? voucher : nil, context: context) else {
+                // nothing saved: the basket stays as it was
+                exchangeProblem = true
+                return
+            }
+            sale = both.sale
+            exchanged = both.refund
+        } else {
+            sale = till.record(lines: lines, shop: shop ?? "", payment: payment, tendered: tendered, split: split,
                                customer: customer?.id, approvedBy: approvedBy.isEmpty ? nil : approvedBy.joined(separator: ", "),
                                voucher: voucherOff > 0 ? voucher : nil, tip: tip, context: context)
+        }
         if let open = tab {
             // a table: anything not yet sent goes to the kitchen now, then the table is free again
             sendToKitchen(course: "")
@@ -1205,19 +1295,23 @@ struct TillView: View {
                                      lines: basket.map { ($0.name, $0.qty, $0.category.isEmpty ? nil : $0.category, []) })
         }
         tip = 0
-        let hadCash = sale.payments.contains { $0.kind == .cash }
+        let hadCash = (sale.payments + (exchanged?.payments ?? [])).contains { $0.kind == .cash }
         if printer.settings.isSet {
             if printer.settings.autoPrint {
+                if let exchanged { printer.print(TillReceipt.text(exchanged), openDrawer: false, source: exchanged.id) }
                 printer.print(TillReceipt.text(sale), openDrawer: hadCash, source: sale.id)
             } else if hadCash && printer.settings.drawer {
                 printer.openDrawer()
             }
         }
         let change = tendered.map { SaleMaths.change(tendered: $0, total: sale.payments.filter { $0.kind == .cash }.reduce(0) { $0 + $1.amount }) } ?? 0
-        screen.show(ScreenState(shop: Shops.reportName(shop ?? ""), lines: [], total: "",
-                                message: change > 0.004 ? String(localized: "Change \(Money.format(change))") : String(localized: "Thank you")))
+        // an exchange for something cheaper: what goes back to the customer
+        let giveBack = -(exchanged?.payments.filter { $0.kind != .exchange }.pennySum(\.amount) ?? 0)
+        let message = giveBack > 0.004 ? String(localized: "\(Money.format(giveBack)) back to you")
+            : change > 0.004 ? String(localized: "Change \(Money.format(change))") : String(localized: "Thank you")
+        screen.show(ScreenState(shop: Shops.reportName(shop ?? ""), lines: [], total: "", message: message))
         clear()
-        if till.receipt.askForReceipt || change > 0.004 { done = sale }
+        if till.receipt.askForReceipt || change > 0.004 || exchanged != nil { done = sale }
     }
 
     /// What the customer screen shows.
@@ -1321,6 +1415,10 @@ struct PaySheet: View {
     var customer: Customer?
     /// A table's tip: put through the card machine on top of the bill (not part of the payments).
     var tip: Double = 0
+    /// An exchange: what the items brought back are worth (paid towards this sale first).
+    var credit: Double = 0
+    /// How any difference goes back to them ("by card", "on their account").
+    var giveBackWay = ""
     let onPaid: (PaymentKind, Double?, [SalePayment]?) -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
@@ -1372,16 +1470,24 @@ struct PaySheet: View {
                                 Text(SaleMaths.payName(part.kind) + (part.kind == .gift ? " " + (part.ref ?? "") : ""))
                                 Spacer()
                                 Text("−" + Money.format(part.amount)).foregroundStyle(.green)
-                                Button {
-                                    extras.remove(at: index)
-                                } label: {
-                                    Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                                if part.kind != .exchange {
+                                    Button {
+                                        extras.remove(at: index)
+                                    } label: {
+                                        Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+                                    }
+                                    .buttonStyle(.borderless)
+                                    .accessibilityLabel(Text("Remove"))
                                 }
-                                .buttonStyle(.borderless)
-                                .accessibilityLabel(Text("Remove"))
                             }
                             .font(.subheadline)
                         }
+                    }
+                    let back = Exchanges.settle(credit: credit, newTotal: total).giveBack
+                    if back > 0.004 {
+                        Label("Give \(Money.format(back)) back \(giveBackWay).", systemImage: "arrow.uturn.backward.circle")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.orange)
                     }
                     if due > 0.004 {
                         Picker("Paid by", selection: $kind) {
@@ -1409,6 +1515,12 @@ struct PaySheet: View {
             }
             .navigationTitle("Payment")
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                // the exchange comes off first and stays: it isn't the customer's to take off
+                if credit > 0.004, !extras.contains(where: { $0.kind == .exchange }) {
+                    extras.insert(SalePayment(kind: .exchange, amount: Exchanges.settle(credit: credit, newTotal: total).used), at: 0)
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Back") { dismiss() }

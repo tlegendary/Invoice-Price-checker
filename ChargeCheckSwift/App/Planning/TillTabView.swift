@@ -116,6 +116,10 @@ struct TillTabView: View {
             .themedScreen()
             .shopSwitcher()
             .fullScreenCover(isPresented: $showTill) { TillView() }
+            .task {
+                // the cloud check opens the till straight away to photograph its screens
+                if UserDefaults.standard.string(forKey: "demoTill") != nil, store.allows(.till) { showTill = true }
+            }
             .fullScreenCover(isPresented: $beScreen) { CustomerScreenView(joins: true) }
             .sheet(isPresented: $showDay) { DayView(shop: shop ?? "") }
         }

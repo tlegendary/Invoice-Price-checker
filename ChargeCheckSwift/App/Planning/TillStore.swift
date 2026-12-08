@@ -394,10 +394,7 @@ final class TillStore: ObservableObject {
         // the store decides, not the screen: the person signed in may, or a manager has just said yes
         guard let allowed = authorize(.refund) else { return nil }
         let approvedBy = allowed.by
-        let left = SaleMaths.refundable(sale, refunds: sales.filter { $0.refundOf == sale.id })
-        let wanted = (quantities ?? left).compactMapValues { qty -> Double? in qty > 0 ? qty : nil }
-            .reduce(into: [String: Double]()) { out, pair in out[pair.key] = min(pair.value, left[pair.key] ?? 0) }
-            .filter { $0.value > 0 }
+        let wanted = refundWanted(sale, quantities)
         guard !wanted.isEmpty else { return nil }
         ensureCode()
         let number = nextNumber
@@ -412,6 +409,11 @@ final class TillStore: ObservableObject {
                 return part
             }
         }
+        // a sale paid (partly) by an exchange: that share goes back the way the items brought back were paid
+        if let parts = refund.split, parts.contains(where: { $0.kind == .exchange }) {
+            refund.split = Exchanges.resolve(parts, sales: sales)
+            refund.payment = refund.split?.max { abs($0.amount) < abs($1.amount) }?.kind ?? .cash
+        }
         refund.till = code
         refund.approvedBy = approvedBy
         if toCredit, let customer = sale.customer {
@@ -423,6 +425,64 @@ final class TillStore: ObservableObject {
         Records.shared.log(.tillRefund, String(localized: "Refund #\(refund.receiptNumber) of sale #\(sale.receiptNumber)")
                            + (approvedBy.map { " · " + $0 } ?? ""), amount: refund.total)
         return refund
+    }
+
+    /// What to take back: line id → how many (everything still refundable when nil), never more than is left.
+    private func refundWanted(_ sale: Sale, _ quantities: [String: Double]?) -> [String: Double] {
+        let left = SaleMaths.refundable(sale, refunds: sales.filter { $0.refundOf == sale.id })
+        return (quantities ?? left).compactMapValues { qty -> Double? in qty > 0 ? qty : nil }
+            .reduce(into: [String: Double]()) { out, pair in out[pair.key] = min(pair.value, left[pair.key] ?? 0) }
+            .filter { $0.value > 0 }
+    }
+
+    /// What the items brought back for an exchange are worth (what a refund of them would give back).
+    func exchangeCredit(_ sale: Sale, quantities: [String: Double]?) -> Double {
+        Exchanges.credit(sale, quantities: refundWanted(sale, quantities), earlier: sales.filter { $0.refundOf == sale.id })
+    }
+
+    /// An exchange in one go: the items brought back are refunded and their value pays for the new sale (the `.exchange`
+    /// part of `split`). The customer pays any difference in `split`, or gets it back the way they first paid (or on
+    /// their account with `toCredit`). Both are recorded together or not at all. nil: not allowed, or the receipt has
+    /// changed since (another till refunded some of it), so the cashier starts again.
+    func exchange(_ start: ExchangeStart, lines: [SaleLine], shop: String, payment: PaymentKind, tendered: Double?,
+                  split: [SalePayment], customer: String?, approvedBy: String?, voucher: String?,
+                  context: ModelContext) -> (refund: Sale, sale: Sale)? {
+        guard start.sale.refundOf == nil, !training else { return nil }
+        guard let allowed = authorize(.refund) else { return nil }
+        let wanted = refundWanted(start.sale, start.quantities)
+        guard !wanted.isEmpty else { return nil }
+        let earlier = sales.filter { $0.refundOf == start.sale.id }
+        let credit = Exchanges.credit(start.sale, quantities: wanted, earlier: earlier)
+        let used = split.filter { $0.kind == .exchange }.pennySum(\.amount)
+        guard used.isFinite, used <= credit + 0.004, abs(credit - start.credit) < 0.005 else { return nil }
+        ensureCode()
+        let number = nextNumber
+        UserDefaults.standard.set(number, forKey: Self.numberKey)
+        let refundID = UUID().uuidString
+        let parts = split.map { part -> SalePayment in
+            var part = part
+            if part.kind == .exchange { part.ref = refundID }
+            return part
+        }
+        let sale = record(lines: lines, shop: shop, payment: payment, tendered: tendered, split: parts, customer: customer,
+                          approvedBy: approvedBy, voucher: voucher, context: context)
+        var refund = Exchanges.refund(of: start.sale, quantities: wanted, number: number, at: Self.now(), cashier: cashier?.name,
+                                      earlier: earlier, newSale: sale.id, used: used,
+                                      toAccount: start.toCredit ? start.sale.customer : nil, id: refundID)
+        if let parts = refund.split {
+            refund.split = parts.map { part in
+                var part = part
+                if part.kind == .card { part.confirmedBy = cashier?.name ?? String(localized: "Owner") }
+                return part
+            }
+        }
+        refund.till = code
+        refund.approvedBy = allowed.by
+        sales.insert(refund, at: 0)
+        store(month: refund.at)
+        Records.shared.log(.tillRefund, String(localized: "Exchange: refund #\(refund.receiptNumber) of sale #\(start.sale.receiptNumber) for sale #\(sale.receiptNumber)")
+                           + (allowed.by.map { " · " + $0 } ?? ""), amount: refund.total)
+        return (refund, sale)
     }
 
     /// Everything on it has been refunded.
@@ -1027,4 +1087,15 @@ struct TillSettingsFile: Codable {
     var receipt: ReceiptSettings
     var options: TillOptions?
     var updated: String?
+}
+
+/// An exchange started at the till: items from `sale` brought back, worth `credit`, put towards the new items.
+struct ExchangeStart: Identifiable, Equatable {
+    let id = UUID()
+    let sale: Sale
+    /// Line id → how many came back.
+    let quantities: [String: Double]
+    let credit: Double
+    /// Any difference owed to the customer goes on their account instead of back the way they paid.
+    var toCredit = false
 }

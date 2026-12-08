@@ -119,6 +119,12 @@ jobs:
             shot 61-shops-home-one 6 -startTab home -test.tier pro -demoShops YES -demoView demo-1
             shot 62-shops-suppliers-one 6 -startTab suppliers -test.tier pro -demoShops YES -demoView demo-1
             shot 63-shops-reports-one 6 -startTab reports -test.tier pro -demoShops YES -demoView demo-2
+            # the till's newer screens: restaurant tables, the cashier guide, returns and exchanges, shelf labels
+            shot 70-till-tables 8 -startTab till -tabs.till YES -test.tier pro -demoTill tables
+            shot 71-till-guide 8 -startTab till -tabs.till YES -test.tier pro -demoTill guide
+            shot 72-till-returns 8 -startTab till -tabs.till YES -test.tier pro -demoTill returns
+            shot 73-ar-till-tables 8 -startTab till -tabs.till YES -test.tier pro -demoTill tables -AppleLanguages "(ar)" -AppleLocale ar_IQ
+            shot 74-shelf-labels 8 -startTab prices -test.tier pro -demoLabels YES
             # [langs]: every main screen in all five languages (Arabic and Kurdish right to left), plus English with
             # every text doubled in length to show where words would be cut off. Fails if the app stops on any of them.
             if [ "$RUN_LANG_SWEEP" = "true" ]; then

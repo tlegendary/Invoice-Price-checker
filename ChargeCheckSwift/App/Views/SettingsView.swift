@@ -271,10 +271,6 @@ struct SettingsView: View {
                         }
                     }
                     if AppConfig.testBuild {
-                        // TEST BUILDS ONLY – remove before the App Store release
-                        Button("Test: add 5 free scans") {
-                            store.addTestScans(5)
-                        }
                         LabeledContent("Subscription", value: store.subscribedProductID ?? String(localized: "None"))
                         LabeledContent("Ads", value: ads.status)
                         LabeledContent("App Store", value: store.loadStatus)

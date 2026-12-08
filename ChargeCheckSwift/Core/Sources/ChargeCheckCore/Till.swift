@@ -101,9 +101,18 @@ public enum PaymentKind: String, Codable, CaseIterable, Sendable {
     case points
     /// Paid earlier, as deposits on a layaway (`ref`: the layaway).
     case layaway
+    /// An exchange: the value of items brought back, put towards new ones. On the new sale `ref` is the refund of
+    /// the items brought back; on that refund `ref` is the new sale. The two always cancel out. (Since 8 Dec 2026.)
+    case exchange
 
     /// Money in the drawer or the bank on the day (a tab, a gift card or points are not).
     public var isMoney: Bool { self == .cash || self == .card || self == .other }
+
+    /// A way of paying this version doesn't know (from a newer phone) reads as "other" rather than losing the sale.
+    public init(from decoder: Decoder) throws {
+        let raw = try decoder.singleValueContainer().decode(String.self)
+        self = PaymentKind(rawValue: raw) ?? .other
+    }
 }
 
 public struct SaleLine: Codable, Equatable, Identifiable, Sendable {
@@ -458,6 +467,7 @@ public enum SaleMaths {
         case .gift: return CoreText.t("Gift card")
         case .points: return CoreText.t("Points")
         case .layaway: return CoreText.t("Deposits paid")
+        case .exchange: return CoreText.t("Exchange")
         }
     }
 
