@@ -175,15 +175,19 @@ public struct SalePayment: Codable, Equatable, Sendable {
     /// true only when a connected card company confirmed it itself; a cashier's word is false. nil: before this
     /// was recorded, or not a card.
     public var verified: Bool?
+    /// On a refund: money given back for items first bought on another sale and exchanged (the exchange's refund id),
+    /// so that sale's card or cash is never given back more than it paid. (Since 8 Dec 2026.)
+    public var via: String?
 
     public init(kind: PaymentKind, amount: Double, ref: String? = nil, confirmedBy: String? = nil,
-                terminal: String? = nil, verified: Bool? = nil) {
+                terminal: String? = nil, verified: Bool? = nil, via: String? = nil) {
         self.kind = kind
         self.amount = amount
         self.ref = ref
         self.confirmedBy = confirmedBy
         self.terminal = terminal
         self.verified = verified
+        self.via = via
     }
 
     /// A card payment the till only knows about from the cashier (a separate card machine).

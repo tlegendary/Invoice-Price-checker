@@ -79,7 +79,8 @@ final class ExchangeTests: XCTestCase {
         // after that refund, nothing more can go back to the shirt's card
         let first = Sale(id: "F", number: 4, shop: "", at: "", lines: [], payment: .card, refundOf: "N", split: resolved)
         let again = Exchanges.resolve([SalePayment(kind: .exchange, amount: -2, ref: "R")], sales: [shirt, back, jacket, first])
-        XCTAssertEqual(again, [SalePayment(kind: .cash, amount: -2)], "the card has had its £10 back: the rest comes from the drawer")
+        XCTAssertEqual(again, [SalePayment(kind: .cash, amount: -2, via: "R")], "the card has had its £10 back: the rest comes from the drawer")
+        XCTAssertTrue(resolved.filter { $0.kind == .card }.allSatisfy { $0.via == "R" }, "marked as going back through the exchange")
     }
 
     func testAnExchangeThatCantBeTracedComesFromTheDrawer() {

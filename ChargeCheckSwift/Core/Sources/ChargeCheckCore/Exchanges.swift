@@ -68,13 +68,19 @@ public enum Exchanges {
                 out.append(SalePayment(kind: .cash, amount: part.amount))
                 continue
             }
-            // what's already gone back for the original: its own refunds, and refunds of sales its exchange paid for
-            let paidFor = Set(sales.filter { s in s.refundOf == nil && s.payments.contains { $0.kind == .exchange && $0.ref == back.id } }.map(\.id))
-            let earlier = sales.filter { s in
-                guard let of = s.refundOf else { return false }
-                return of == original.id || paidFor.contains(of)
+            // what's already gone back for the original: its own refunds, and money given back through this exchange
+            var earlier = sales.filter { $0.refundOf == original.id }
+            let through = sales.filter { $0.refundOf != nil }.flatMap { $0.payments.filter { $0.via == back.id } }
+            if !through.isEmpty {
+                earlier.append(Sale(id: "via-" + back.id, number: 0, shop: original.shop, at: "", lines: [], payment: .cash,
+                                    refundOf: original.id, split: through))
             }
-            out += resolve(SaleMaths.refundTenders(original, amount: part.amount, earlier: earlier), sales: sales, depth: depth + 1)
+            let tenders = SaleMaths.refundTenders(original, amount: part.amount, earlier: earlier).map { tender -> SalePayment in
+                var tender = tender
+                if tender.kind != .exchange { tender.via = back.id }
+                return tender
+            }
+            out += resolve(tenders, sales: sales, depth: depth + 1)
         }
         return out
     }
