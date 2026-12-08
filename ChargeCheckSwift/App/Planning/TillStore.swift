@@ -196,6 +196,7 @@ final class TillStore: ObservableObject {
         if let data = UserDefaults.standard.data(forKey: "till.parked"), let list = try? JSONDecoder().decode([ParkedSale].self, from: data) {
             parked = list
         }
+        mergeTablesFromTills()
     }
 
     /// The same customer edited on two tills: the latest edit wins.
@@ -733,13 +734,17 @@ final class TillStore: ObservableObject {
 
     // MARK: tables and open tabs (café / restaurant)
 
-    /// The tables, and what each open table has ordered. Kept on this device (like parked sales).
-    @Published private(set) var tables: [DiningTable] = TillStore.load("till.tables") ?? [] {
-        didSet { Self.store(tables, "till.tables") }
-    }
-    @Published private(set) var tabs: [OpenTab] = TillStore.load("till.tabs") ?? [] {
-        didSet { Self.store(tabs, "till.tabs") }
-    }
+    /// The tables, and every order on them (open, paid in the last 30 days, joined), shared between the phones through
+    /// iCloud like sales: each phone writes "Tables ~X" and "Tabs ~X"; every phone merges them all the same way
+    /// (`Hospitality.mergeTables` / `mergeTabs`). This phone's own copy is also kept on the device.
+    @Published private(set) var allTables: [DiningTable] = TillStore.load("till.tables") ?? []
+    @Published private(set) var allTabs: [OpenTab] = TillStore.load("till.tabs") ?? []
+
+    var tables: [DiningTable] { allTables.filter { $0.removed != true } }
+    /// The orders still to pay for.
+    var tabs: [OpenTab] { allTabs.filter(\.isOpen) }
+    /// Items ordered on another phone after their table had paid: to take payment for or clear.
+    var lateTabs: [OpenTab] { tabs.filter(\.isLate) }
 
     private static func load<T: Decodable>(_ key: String) -> T? {
         UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(T.self, from: $0) }
@@ -748,31 +753,117 @@ final class TillStore: ObservableObject {
         if let data = try? JSONEncoder().encode(value) { UserDefaults.standard.set(data, forKey: key) }
     }
 
+    /// Keeps this phone's tables and orders, here and (for the other phones) in iCloud.
+    private func persistTables() {
+        Self.store(allTables, "till.tables")
+        if !code.isEmpty { save(allTables, name: own("Tables")) }
+    }
+    private func persistTabs() {
+        allTabs = Hospitality.mergeTabs([allTabs])
+        Self.store(allTabs, "till.tabs")
+        if !code.isEmpty { save(allTabs, name: own("Tabs")) }
+    }
+
+    /// The other phones' tables and orders, merged with this phone's (from `loadExtras`).
+    private func mergeTablesFromTills() {
+        let tables = Hospitality.mergeTables([allTables] + group("Tables", as: [DiningTable].self).map(\.value))
+        if tables != allTables {
+            allTables = tables
+            persistTables()
+        }
+        let tabs = Hospitality.mergeTabs([allTabs] + group("Tabs", as: [OpenTab].self).map(\.value))
+        if tabs != allTabs {
+            allTabs = tabs
+            persistTabs()
+        }
+    }
+
     func saveTable(_ table: DiningTable) {
-        if let i = tables.firstIndex(where: { $0.id == table.id }) { tables[i] = table } else { tables.append(table) }
+        ensureCode()
+        var table = table
+        table.updated = Self.now()
+        if let i = allTables.firstIndex(where: { $0.id == table.id }) { allTables[i] = table } else { allTables.append(table) }
+        persistTables()
     }
 
     /// Only a table with nothing open on it can be removed.
     func removeTable(_ id: String) {
-        guard !tabs.contains(where: { $0.table == id }) else { return }
-        tables.removeAll { $0.id == id }
+        guard !tabs.contains(where: { $0.table == id }), let i = allTables.firstIndex(where: { $0.id == id }) else { return }
+        allTables[i].removed = true
+        allTables[i].updated = Self.now()
+        persistTables()
     }
 
-    func tab(on table: String) -> OpenTab? { tabs.first { $0.table == table } }
+    /// The order open on a table (not counting items ordered after its last bill was paid).
+    func tab(on table: String) -> OpenTab? { tabs.first { $0.table == table && !$0.isLate } }
+
+    /// The stored order with that id (following "joined into" when two phones opened the table at once).
+    func tab(id: String) -> OpenTab? {
+        let id = Hospitality.follow(id, in: allTabs)
+        return allTabs.first { $0.id == id }
+    }
 
     func openTab(table: String, shop: String, covers: Int) -> OpenTab {
         if let open = tab(on: table) { return open }
-        let new = OpenTab(shop: shop, table: table, covers: max(1, covers), openedAt: Self.now(), openedBy: cashier?.name)
-        tabs.append(new)
+        ensureCode()
+        let now = Self.now()
+        let new = OpenTab(shop: shop, table: table, covers: max(1, covers), openedAt: now, openedBy: cashier?.name, updated: now)
+        allTabs.append(new)
+        persistTabs()
         return new
     }
 
-    func saveTab(_ tab: OpenTab) {
-        if let i = tabs.firstIndex(where: { $0.id == tab.id }) { tabs[i] = tab } else { tabs.append(tab) }
+    /// Saves this till's version of an order. Items it didn't have (another phone added them since) stay; `removing`
+    /// (taken off here) stay off. An order paid on another phone meanwhile stays paid: what this till added goes on an
+    /// order of its own for the table ("ordered after the bill was paid"). Returns the order as stored.
+    @discardableResult
+    func saveTab(_ edited: OpenTab, removing: Set<String> = []) -> OpenTab {
+        ensureCode()
+        let now = Self.now()
+        let id = Hospitality.follow(edited.id, in: allTabs)
+        guard let i = allTabs.firstIndex(where: { $0.id == id }) else {
+            var new = edited
+            new.updated = now
+            allTabs.append(new)
+            persistTabs()
+            return new
+        }
+        let stored = allTabs[i]
+        if stored.closedAt != nil {
+            let billed = Set(stored.lines.map(\.id))
+            let extra = edited.lines.filter { !billed.contains($0.id) && !removing.contains($0.id) }
+            guard !extra.isEmpty else { return stored }
+            let late = Hospitality.late(after: stored, lines: extra, at: now)
+            if let j = allTabs.firstIndex(where: { $0.id == late.id }) {
+                allTabs[j] = Hospitality.apply(late, removing: removing, to: allTabs[j], at: now)
+            } else {
+                allTabs.append(late)
+            }
+            persistTabs()
+            return tab(id: late.id) ?? late
+        }
+        allTabs[i] = Hospitality.apply(edited, removing: removing, to: stored, at: now)
+        // items ordered after the bill, all taken off: nothing left to pay
+        if allTabs[i].isLate && allTabs[i].lines.isEmpty { allTabs[i].closedAt = now }
+        persistTabs()
+        return tab(id: id) ?? allTabs[i]
     }
 
-    /// The table has paid (or was cleared with nothing on it).
-    func closeTab(_ id: String) { tabs.removeAll { $0.id == id } }
+    /// The table has paid for `billed` (or was cleared with nothing on it). Items another phone added that weren't on
+    /// the bill become their own order on the table, so they're never lost.
+    func closeTab(_ id: String, billed: [SaleLine], removing: Set<String> = []) {
+        let id = Hospitality.follow(id, in: allTabs)
+        guard let stored = allTabs.first(where: { $0.id == id }), stored.closedAt == nil else { return }
+        ensureCode()
+        let now = Self.now()
+        var paid = stored
+        paid.lines = billed
+        paid.removedLines = Array(Set(stored.removedLines ?? []).union(removing)).sorted()
+        paid.closedAt = now
+        paid.updated = now
+        allTabs = Hospitality.mergeTabs([allTabs, [paid]])
+        persistTabs()
+    }
 
     // MARK: customers and gift cards
 

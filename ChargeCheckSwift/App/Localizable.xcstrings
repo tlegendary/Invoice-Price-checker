@@ -1167,6 +1167,64 @@
         }
       }
     },
+    "%@ was also opened on another phone. The two orders are now one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فُتحت %@ أيضًا على هاتف آخر. أصبح الطلبان طلبًا واحدًا."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ لە مۆبایلێکی تریش کرایەوە. دوو داواکارییەکە ئێستا یەکێکن."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wurde auch auf einem anderen Telefon geöffnet. Die zwei Bestellungen sind jetzt eine."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ a aussi été ouverte sur un autre téléphone. Les deux commandes n’en font plus qu’une."
+          }
+        }
+      }
+    },
+    "%@ was paid on another phone. Only what was added here since is left.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم دفع %@ على هاتف آخر. بقي فقط ما أُضيف هنا منذ ذلك الحين."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پارەی %@ لە مۆبایلێکی تر درا. تەنها ئەوەی لێرە لەو کاتەوە زیادکرا ماوە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wurde auf einem anderen Telefon bezahlt. Übrig ist nur, was hier seitdem hinzukam."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ a été payée sur un autre téléphone. Il ne reste que ce qui a été ajouté ici depuis."
+          }
+        }
+      }
+    },
     "%@ were sent. How many came?": {
       "extractionState": "manual",
       "localizations": {
@@ -8254,6 +8312,35 @@
         }
       }
     },
+    "Another phone added these after the table paid. Take payment, or take the items off.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضاف هاتف آخر هذه بعد أن دفعت الطاولة. خذ ثمنها أو احذف الأصناف."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مۆبایلێکی تر ئەمانەی زیادکرد دوای ئەوەی مێزەکە پارەی دا. پارەکەی وەربگرە، یان کاڵاکان لابە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein anderes Telefon hat diese hinzugefügt, nachdem der Tisch bezahlt hatte. Kassieren Sie oder nehmen Sie die Artikel heraus."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un autre téléphone les a ajoutés après le paiement de la table. Encaissez-les ou retirez les articles."
+          }
+        }
+      }
+    },
     "Another supplier": {
       "extractionState": "manual",
       "localizations": {
@@ -13602,6 +13689,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vider la vente"
+          }
+        }
+      }
+    },
+    "Clear this table": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إفراغ هذه الطاولة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ئەم مێزە بەتاڵ بکەرەوە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Tisch freigeben"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libérer cette table"
           }
         }
       }
@@ -32854,6 +32970,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ commandé(s), seulement %@ arrivé(s)"
+          }
+        }
+      }
+    },
+    "Ordered after the bill was paid": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "طُلب بعد دفع الفاتورة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دوای دانی پارەی حسابەکە داواکراوە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach dem Bezahlen bestellt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commandé après le paiement de l’addition"
           }
         }
       }
