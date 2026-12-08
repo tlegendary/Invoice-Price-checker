@@ -231,7 +231,7 @@ struct OrderEditView: View {
                 }
             }
             .sheet(isPresented: $picking) {
-                ItemPicker(items: prices.map { $0.item }) { item in
+                ItemPicker(items: prices.live.map { $0.item }) { item in
                     if let index = order.lines.firstIndex(where: { $0.itemID == item.id }) {
                         order.lines[index].qty += 1
                     } else {

@@ -580,7 +580,7 @@ struct DealEditor: View {
         _priceText = State(initialValue: deal.price > 0 ? String(format: "%.2f", deal.price) : "")
     }
 
-    private var items: [PriceItem] { prices.map { $0.item }.filter { ($0.till?.sell ?? 0) > 0 } }
+    private var items: [PriceItem] { prices.live.map { $0.item }.filter { ($0.till?.sell ?? 0) > 0 } }
     private var categories: [String] { Array(Set(items.map { $0.cat.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty })).sorted() }
 
     var body: some View {
@@ -679,7 +679,7 @@ struct ExpiryView: View {
     private var shop: String { TillShop.resolve(view: LiveSettings.shared.shop, shops: Shops.decode(shopData)) ?? "" }
 
     var body: some View {
-        let items = prices.map { $0.item }.filter { $0.till?.batches == true && $0.isIn(shop: shop) }
+        let items = prices.live.map { $0.item }.filter { $0.till?.batches == true && $0.isIn(shop: shop) }
         let levels = Dictionary(till.levels(items: items, shop: shop, invoices: reports.compactMap { $0.entry }).map { ($0.itemID, $0.onHand) },
                                 uniquingKeysWith: { a, _ in a })
         let shelves = items.map { (name: $0.name, shelf: till.shelf(of: $0, shop: shop, onHand: levels[$0.id] ?? 0)) }

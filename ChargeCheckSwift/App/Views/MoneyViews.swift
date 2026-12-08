@@ -79,7 +79,7 @@ struct CategorySpendView: View {
     @Query private var prices: [StoredPrice]
 
     var body: some View {
-        let rows = Spending.byCategory(Accounts.shared.inShop(reports.compactMap { $0.entry }), items: prices.map { $0.item },
+        let rows = Spending.byCategory(Accounts.shared.inShop(reports.compactMap { $0.entry }), items: prices.live.map { $0.item },
                                        other: String(localized: "Other"))
         let top = rows.map(\.thisMonth).max() ?? 0
         List {
@@ -141,7 +141,7 @@ struct BudgetsView: View {
     @State private var editing: Budget?
 
     var body: some View {
-        let items = prices.map { $0.item }
+        let items = prices.live.map { $0.item }
         let status = BudgetMaths.status(store.budgets, entries: Accounts.shared.inShop(reports.compactMap { $0.entry }), items: items,
                                         other: String(localized: "Other"))
         List {

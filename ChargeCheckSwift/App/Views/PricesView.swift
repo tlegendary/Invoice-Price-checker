@@ -34,7 +34,7 @@ struct PricesView: View {
 
     /// Changes the shops of the ticked items (moving to one shop drops other shops' own prices).
     private func changeShops(_ change: (inout PriceItem) -> Void) {
-        let chosen = prices.filter { selected.contains($0.uid) }
+        let chosen = prices.live.filter { selected.contains($0.uid) }
         for stored in chosen {
             var item = stored.item
             change(&item)
@@ -50,8 +50,8 @@ struct PricesView: View {
     /// The items of the shop being viewed (every item under "All shops").
     private var inShop: [StoredPrice] {
         let shop = LiveSettings.shared.shop
-        if shop.isEmpty { return Array(prices) }
-        return prices.filter { $0.item.isIn(shop: shop) }
+        if shop.isEmpty { return prices.live }
+        return prices.live.filter { $0.item.isIn(shop: shop) }
     }
 
     private var shown: [StoredPrice] {
@@ -70,14 +70,16 @@ struct PricesView: View {
 
     private var categories: [String] {
         var seen = Set<String>()
-        return (prices.map { $0.cat } + Categoriser.standardNames).filter { seen.insert($0).inserted }.sorted()
+        return (prices.live.map { $0.cat } + Categoriser.standardNames).filter { seen.insert($0).inserted }.sorted()
     }
 
     private func deleteAction(for current: PriceDraft) -> (() -> Void)? {
         if current.isNew { return nil }
         let id = current.item.id
         return {
-            if let stored = prices.first(where: { $0.uid == id }) { AppData.deletePrices([stored], context: context) }
+            if let stored = prices.live.first(where: { $0.uid == id }) {
+                DispatchQueue.main.async { AppData.deletePrices([stored], context: context) }
+            }
         }
     }
 
@@ -115,7 +117,8 @@ struct PricesView: View {
                             .tag(price.uid)
                             .swipeActions(edge: .trailing) {
                                 Button(role: .destructive) {
-                                    AppData.deletePrices([price], context: context)
+                                    // after the swipe has closed, so the row never draws a deleted price
+                                    DispatchQueue.main.async { AppData.deletePrices([price], context: context) }
                                 } label: {
                                     Label("Delete", systemImage: "trash")
                                 }
@@ -135,7 +138,7 @@ struct PricesView: View {
             .themedScreen()
             .environment(\.editMode, $editMode)
             .sheet(isPresented: $printingLabels) {
-                LabelPrintSheet(items: prices.filter { selected.contains($0.uid) }.map(\.item))
+                LabelPrintSheet(items: prices.live.filter { selected.contains($0.uid) }.map(\.item))
             }
             .safeAreaInset(edge: .bottom) {
                 if selecting {
@@ -164,10 +167,13 @@ struct PricesView: View {
             .confirmationDialog(selected.count == 1 ? String(localized: "Delete 1 item?") : String(localized: "Delete \(selected.count) items?"),
                                 isPresented: $confirmDeleteSelected, titleVisibility: .visible) {
                 Button("Delete", role: .destructive) {
-                    AppData.deletePrices(prices.filter { selected.contains($0.uid) }, context: context)
-                    context.saveOrReport()
+                    let chosen = prices.live.filter { selected.contains($0.uid) }
                     selected = []
                     editMode = .inactive
+                    DispatchQueue.main.async {
+                        AppData.deletePrices(chosen, context: context)
+                        context.saveOrReport()
+                    }
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
@@ -175,7 +181,7 @@ struct PricesView: View {
             }
             .task {
                 // the cloud check opens one item to look at its price history
-                if let id = UserDefaults.standard.string(forKey: "demoPrice"), let stored = prices.first(where: { $0.uid == id }) {
+                if let id = UserDefaults.standard.string(forKey: "demoPrice"), let stored = prices.live.first(where: { $0.uid == id }) {
                     draft = PriceDraft(item: stored.item, isNew: false)
                 }
                 // ... and the shelf labels for a few items
@@ -263,10 +269,10 @@ struct PricesView: View {
                 )
             }
             .sheet(isPresented: $showPaste) {
-                PasteListView(existing: prices.map { $0.item }) { items in
+                PasteListView(existing: prices.live.map { $0.item }) { items in
                     // new items belong to the shop being viewed; items already in the list keep their shops
                     let shop = LiveSettings.shared.shop
-                    let known = Set(prices.map { $0.uid })
+                    let known = Set(prices.live.map { $0.uid })
                     for var item in items {
                         if !shop.isEmpty, !known.contains(item.id), item.shops == nil { item.shops = [shop] }
                         AppData.save(item, in: context)
@@ -274,13 +280,13 @@ struct PricesView: View {
                 }
             }
             .sheet(isPresented: $showNames) {
-                NameSuggestionsView(items: prices.map { $0.item }) { changed in
+                NameSuggestionsView(items: prices.live.map { $0.item }) { changed in
                     for item in changed { AppData.save(item, in: context) }
                     context.saveOrReport()
                 }
             }
             .sheet(isPresented: $showSort) {
-                SortCategoriesView(items: prices.map { $0.item }) { moves in
+                SortCategoriesView(items: prices.live.map { $0.item }) { moves in
                     for price in prices {
                         if let category = moves[price.uid] { price.cat = category }
                     }
@@ -288,7 +294,8 @@ struct PricesView: View {
             }
             .confirmationDialog("Delete all \(prices.count) prices?", isPresented: $confirmDeleteAll, titleVisibility: .visible) {
                 Button("Delete all prices", role: .destructive) {
-                    AppData.deletePrices(Array(prices), context: context)
+                    let all = prices.live
+                    DispatchQueue.main.async { AppData.deletePrices(all, context: context) }
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
@@ -332,6 +339,11 @@ struct PriceRow: View {
     }
 
     var body: some View {
+        // a deleted price can be drawn once more while its row goes away: draw nothing then
+        if price.isLive { row }
+    }
+
+    private var row: some View {
         HStack(alignment: .firstTextBaseline) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(price.name)

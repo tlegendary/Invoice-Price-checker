@@ -85,11 +85,11 @@ struct HomeView: View {
                 if !search.trimmingCharacters(in: .whitespaces).isEmpty {
                     SearchResultsSections(results: Search.find(search, entries: Plans.visible(entries, tier: store.tier),
                                                                payments: team.isStaff ? [] : payments,
-                                                               items: team.isStaff ? [] : prices.map { $0.item }))
+                                                               items: team.isStaff ? [] : prices.live.map { $0.item }))
                 } else {
                     // the shop's day first, once the till is in use (staff don't see takings)
                     if !team.isStaff && store.allows(.till) && !till.sales.isEmpty {
-                        TodaySection(items: prices.map { $0.item }, entries: reports.compactMap { $0.entry })
+                        TodaySection(items: prices.live.map { $0.item }, entries: reports.compactMap { $0.entry })
                     }
                     if !team.isStaff { owedSection(overview) }
                     if !(tillTab && store.allows(.till)) { tillSection }
@@ -209,7 +209,7 @@ struct HomeView: View {
 
     @ViewBuilder
     private func attentionSection(_ o: Overview) -> some View {
-        let extra = BudgetStore.shared.attention(entries: accounts.inShop(reports.compactMap { $0.entry }), items: prices.map { $0.item })
+        let extra = BudgetStore.shared.attention(entries: accounts.inShop(reports.compactMap { $0.entry }), items: prices.live.map { $0.item })
         let items = (o.attention + extra).filter { !team.isStaff || $0.kind == .notChecked }
         Section {
             if items.isEmpty {

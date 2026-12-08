@@ -122,7 +122,7 @@ private struct KitchenSettings: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        let categories = Array(Set(prices.map { $0.item.cat }.filter { !$0.isEmpty })).sorted()
+        let categories = Array(Set(prices.live.map { $0.item.cat }.filter { !$0.isEmpty })).sorted()
         NavigationStack {
             Form {
                 Section {

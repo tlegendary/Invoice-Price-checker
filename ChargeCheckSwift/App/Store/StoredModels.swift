@@ -64,6 +64,10 @@ final class StoredPrice {
         aliasText.split(separator: "\n").map(String.init).filter { !$0.isEmpty }
     }
 
+    /// Still saved. A deleted price can stay for a moment in a list that hasn't refreshed yet; reading anything from
+    /// it then crashes the app (fixed 9 Dec 2026), so lists read `prices.live`.
+    var isLive: Bool { !isDeleted && modelContext != nil }
+
     var item: PriceItem {
         let extras = StoredPrice.decode(supplierPrices)
         let shops = extras.shops?.filter { !$0.isEmpty }
@@ -129,4 +133,9 @@ final class StoredReport {
         if let date = withFraction.date(from: text) { return date }
         return ISO8601DateFormatter().date(from: text)
     }
+}
+
+extension Array where Element == StoredPrice {
+    /// Only the prices still saved (see `StoredPrice.isLive`).
+    var live: [StoredPrice] { filter(\.isLive) }
 }

@@ -65,7 +65,7 @@ struct SearchResultsSections: View {
             .sheet(item: $draft) { current in
                 PriceEditView(
                     draft: current,
-                    categories: Array(Set(prices.map { $0.cat } + Categoriser.standardNames)).sorted(),
+                    categories: Array(Set(prices.live.map { $0.cat } + Categoriser.standardNames)).sorted(),
                     onSave: { AppData.save($0, in: context) },
                     onDelete: nil
                 )
