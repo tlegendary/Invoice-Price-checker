@@ -72,11 +72,11 @@ struct TillFields: View {
             Button {
                 pickingParent = true
             } label: {
-                LabeledContent("Variant of", value: prices.first { $0.item.id == till.variantOf }?.item.name ?? String(localized: "None"))
+                LabeledContent("Variant of", value: prices.live.first { $0.item.id == till.variantOf }?.item.name ?? String(localized: "None"))
             }
             .foregroundStyle(.primary)
             .sheet(isPresented: $pickingParent) {
-                ItemPicker(items: prices.map { $0.item }.filter { $0.name != name && $0.till?.variantOf == nil },
+                ItemPicker(items: prices.live.map { $0.item }.filter { $0.name != name && $0.till?.variantOf == nil },
                            onPick: { till.variantOf = $0.id }, title: String(localized: "Variant of which item?"))
             }
             if till.variantOf != nil {

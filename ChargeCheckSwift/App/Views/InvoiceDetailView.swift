@@ -25,7 +25,7 @@ struct InvoiceDetailView: View {
     private var job: InvoiceJob? { session.job(jobID) }
 
     private func items(_ job: InvoiceJob) -> [PriceItem] {
-        job.isSample ? SampleInvoice.prices : prices.map { $0.item }
+        job.isSample ? SampleInvoice.prices : prices.live.map { $0.item }
     }
 
     var body: some View {
@@ -81,7 +81,7 @@ struct InvoiceDetailView: View {
         }
         // remember how this supplier writes the item, so it is recognised next time
         if let id = line.matchId, id != original.line.matchId, job?.isSample == false,
-           let stored = prices.first(where: { $0.uid == id }) {
+           let stored = prices.live.first(where: { $0.uid == id }) {
             var item = stored.item
             let spelling = TextTools.norm(line.desc)
             if !spelling.isEmpty && !item.aliases.contains(spelling) {

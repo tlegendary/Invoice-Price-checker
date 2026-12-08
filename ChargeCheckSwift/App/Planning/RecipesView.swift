@@ -11,7 +11,7 @@ struct RecipesView: View {
     @State private var choosing = false
     @State private var notice: String?
 
-    private var items: [PriceItem] { prices.map { $0.item } }
+    private var items: [PriceItem] { prices.live.map { $0.item } }
 
     var body: some View {
         let byID = Dictionary(items.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })

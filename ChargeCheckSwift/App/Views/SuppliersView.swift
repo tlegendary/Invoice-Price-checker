@@ -620,7 +620,7 @@ struct SupplierDetailView: View {
                                 SupplierPricesView(supplier: account.name)
                             } label: {
                                 LabeledContent("Special prices") {
-                                    Text("\(SupplierPrices.count(for: account.name, items: prices.map { $0.item }))")
+                                    Text("\(SupplierPrices.count(for: account.name, items: prices.live.map { $0.item }))")
                                 }
                             }
                         } footer: {
@@ -1310,7 +1310,7 @@ struct SupplierPricesView: View {
     @State private var editing: PriceItem?
     @State private var adding = false
 
-    private var items: [PriceItem] { prices.map { $0.item } }
+    private var items: [PriceItem] { prices.live.map { $0.item } }
 
     var body: some View {
         let rows = SupplierPrices.rows(for: supplier, items: items)

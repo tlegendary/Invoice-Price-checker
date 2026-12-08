@@ -130,7 +130,7 @@ struct TillView: View {
     private let ticker = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
 
     private var shops: [ShopInfo] { Shops.decode(shopData) }
-    private var items: [PriceItem] { prices.map { $0.item }.filter { $0.isIn(shop: shop ?? "") } }
+    private var items: [PriceItem] { prices.live.map { $0.item }.filter { $0.isIn(shop: shop ?? "") } }
 
     /// The basket with meal deals worked out.
     private var priced: [BasketLine] {
@@ -1061,7 +1061,7 @@ struct TillView: View {
     private func costOf(_ item: PriceItem) -> Double? {
         let now = ISO8601DateFormatter().string(from: Date())
         if let recipe = Recipes.version(of: item.id, at: now, in: till.recipes) {
-            let byID = Dictionary(prices.map { ($0.item.id, $0.item) }, uniquingKeysWith: { a, _ in a })
+            let byID = Dictionary(prices.live.map { ($0.item.id, $0.item) }, uniquingKeysWith: { a, _ in a })
             let cost = Recipes.cost(recipe, packPrice: { byID[$0].map { $0.price(inShop: shop ?? "") } })
             if cost.unpriced.isEmpty { return cost.perPortion }
         }

@@ -245,3 +245,6 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏸ needs Ramyar's de
   was paid" (never lost, never charged twice), two phones opening one table become one order. Item ids now stay the
   same through the basket. A table open in the basket picks up items from other phones. Limit: phones catch up every
   ~30 seconds while the till is open (iCloud), not instantly. Tests: HospitalitySyncTests (unit).
+- 9 Dec — Review run: the same delete crash guarded for prices (`StoredPrice.isLive`, lists read `prices.live`,
+  deletes run after the swipe or dialog has closed). Phone numbers, secrets and web views: none (a made-up number in
+  an invoice test checks the reader ignores phone numbers).

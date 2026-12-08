@@ -10,7 +10,7 @@ enum AppData {
 
     static func items(_ context: ModelContext) -> [PriceItem] {
         let stored = (try? context.fetch(FetchDescriptor<StoredPrice>())) ?? []
-        return stored.map { $0.item }
+        return stored.live.map { $0.item }
     }
 
     static func entries(_ context: ModelContext) -> [HistoryEntry] {
@@ -210,7 +210,7 @@ enum AppData {
 
     /// Deletes prices. They stay in More › Recently deleted for 30 days.
     static func deletePrices(_ prices: [StoredPrice], context: ModelContext) {
-        for price in prices {
+        for price in prices where price.isLive {
             Records.shared.binPrice(price.item)
             context.delete(price)
         }

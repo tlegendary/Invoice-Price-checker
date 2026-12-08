@@ -20,7 +20,7 @@ struct SalesView: View {
     /// Items selling for too little over what they cost now (a supplier's price went up, or the till price is low).
     @ViewBuilder
     private var marginSection: some View {
-        let alerts = MarginAlerts.find(prices.map { $0.item }, shop: LiveSettings.shared.shop)
+        let alerts = MarginAlerts.find(prices.live.map { $0.item }, shop: LiveSettings.shared.shop)
         if !alerts.isEmpty {
             Section {
                 ForEach(alerts.prefix(8), id: \.itemID) { alert in
@@ -48,7 +48,7 @@ struct SalesView: View {
             .pickerStyle(.segmented)
             let rows: [SalesRow] = {
                 switch breakdown {
-                case 1: return SalesReports.byCategory(shown, items: prices.map { $0.item }, other: String(localized: "Other"))
+                case 1: return SalesReports.byCategory(shown, items: prices.live.map { $0.item }, other: String(localized: "Other"))
                 case 2: return SalesReports.byHour(shown)
                 case 3: return SalesReports.byCashier(shown, nobody: String(localized: "No cashier"))
                 default: return SalesReports.byItem(shown)
@@ -72,7 +72,7 @@ struct SalesView: View {
                 }
             } else {
                 Button {
-                    let data = TillPDF.sales(shown, period: SupplierAccounts.dayText(Date()), items: prices.map { $0.item }, theme: Themes.inUse(colourID))
+                    let data = TillPDF.sales(shown, period: SupplierAccounts.dayText(Date()), items: prices.live.map { $0.item }, theme: Themes.inUse(colourID))
                     exportedPDF = AppFiles.write(data, folder: "Exports", name: "Sales \(SupplierAccounts.dayText(Date())).pdf")
                 } label: {
                     Label("Sales report (PDF)", systemImage: "doc.richtext")
@@ -488,7 +488,7 @@ struct StockView: View {
                     }
                 }
             } else if let shop {
-                let items = prices.map { $0.item }
+                let items = prices.live.map { $0.item }
                 let levels = till.levels(items: items, shop: shop, invoices: reports.compactMap { $0.entry })
                 let low = levels.filter(\.isLow)
                 let weighed = Set(items.filter(\.isByWeight).map(\.id))
@@ -599,7 +599,7 @@ struct StockView: View {
         .navigationTitle("Stock")
         .themedScreen()
         .sheet(item: Binding(get: { moving.map { MovingFrom(shop: $0) } }, set: { if $0 == nil { moving = nil } })) { from in
-            MoveStockSheet(items: prices.map { $0.item }.filter { $0.till?.sell != nil || $0.till?.low != nil }, from: from.shop)
+            MoveStockSheet(items: prices.live.map { $0.item }.filter { $0.till?.sell != nil || $0.till?.low != nil }, from: from.shop)
         }
         .alert("Stock came in", isPresented: Binding(get: { adding != nil }, set: { if !$0 { adding = nil } }), presenting: adding) { level in
             TextField("0", text: $addText).keyboardType(.decimalPad)
