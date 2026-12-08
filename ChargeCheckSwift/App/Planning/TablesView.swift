@@ -88,7 +88,7 @@ struct TablesView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 } else {
-                    Text("Free").font(.title3.weight(.semibold)).foregroundStyle(.secondary)
+                    Text("Available").font(.title3.weight(.semibold)).foregroundStyle(.secondary)
                     Text("\(table.seats) seats").font(.footnote).foregroundStyle(.secondary)
                 }
             }

@@ -253,6 +253,7 @@ enum SalesText {
         case .gift: return String(localized: "Gift card")
         case .points: return String(localized: "Points")
         case .layaway: return String(localized: "Deposits paid")
+        case .exchange: return String(localized: "Exchange")
         }
     }
 
@@ -289,6 +290,9 @@ struct SaleDetailView: View {
     @State private var refundBy: String?
     /// The money goes on the customer's account as store credit.
     @State private var toCredit = false
+    /// Opened from the till: the items picked can be exchanged for others there.
+    var onExchange: ((ExchangeStart) -> Void)? = nil
+    @State private var exchanging = false
 
     private var text: String { TillReceipt.text(sale) }
 
@@ -333,8 +337,19 @@ struct SaleDetailView: View {
                                     Gate.check(.refund, String(localized: "Refund sale \(till.number(sale))"), request: $approval) { by in
                                         refundBy = by
                                         picked = [:]
+                                        exchanging = false
                                         choosing = true
                                     }
+                                }
+                            }
+                            if onExchange != nil {
+                                // the say-so is asked for when they pay, with the new items in the basket
+                                Button {
+                                    picked = till.refundable(sale).count == 1 ? till.refundable(sale) : [:]
+                                    exchanging = true
+                                    choosing = true
+                                } label: {
+                                    Label("Exchange for something else", systemImage: "arrow.left.arrow.right")
                                 }
                             }
                         }
@@ -352,13 +367,26 @@ struct SaleDetailView: View {
                         if let name = till.customer(sale.customer)?.name {
                             Toggle(String(localized: "As store credit for \(name)"), isOn: $toCredit)
                         }
-                        Button("Refund these", role: .destructive) {
-                            refunded = till.refund(sale, quantities: picked, approvedBy: refundBy, toCredit: toCredit, context: context)
-                            choosing = false
+                        if exchanging, let onExchange {
+                            let credit = till.exchangeCredit(sale, quantities: picked)
+                            Button(String(localized: "Exchange these: \(Money.format(credit)) towards new items")) {
+                                onExchange(ExchangeStart(sale: sale, quantities: picked.filter { $0.value > 0 }, credit: credit, toCredit: toCredit))
+                                dismiss()
+                            }
+                            .disabled(!picked.values.contains { $0 > 0 })
+                        } else {
+                            Button("Refund these", role: .destructive) {
+                                refunded = till.refund(sale, quantities: picked, approvedBy: refundBy, toCredit: toCredit, context: context)
+                                choosing = false
+                            }
+                            .disabled(!picked.values.contains { $0 > 0 })
                         }
-                        .disabled(!picked.values.contains { $0 > 0 })
                     } header: {
                         Text("What's coming back?")
+                    } footer: {
+                        if exchanging {
+                            Text("Then ring up what they're taking instead. They pay the difference, or get it back the way they paid.")
+                        }
                     }
                 }
             }

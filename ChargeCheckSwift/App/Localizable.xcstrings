@@ -270,6 +270,35 @@
         }
       }
     },
+    "%@ back to you": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُعاد إليك %@"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ بۆت دەگەڕێتەوە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ zurück an Sie"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ vous est rendu"
+          }
+        }
+      }
+    },
     "%@ before VAT": {
       "extractionState": "manual",
       "localizations": {
@@ -6731,6 +6760,35 @@
         }
       }
     },
+    "Add what they're taking instead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف ما سيأخذه بدلاً منه."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ئەوەی لە جیاتی دەیبات زیاد بکە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügen Sie hinzu, was stattdessen mitgenommen wird."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez ce qu’il prend à la place."
+          }
+        }
+      }
+    },
     "Add what you need. Next time, ChargeCheck starts the order with what you usually buy from them.": {
       "extractionState": "manual",
       "localizations": {
@@ -9114,6 +9172,35 @@
         }
       }
     },
+    "Available": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متاحة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بەردەستە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frei"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Libre"
+          }
+        }
+      }
+    },
     "Average invoice": {
       "localizations": {
         "ar": {
@@ -10808,6 +10895,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "L'annuler"
+          }
+        }
+      }
+    },
+    "Cancel the exchange": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء الاستبدال"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گۆڕینەوەکە هەڵبوەشێنەوە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umtausch abbrechen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler l’échange"
           }
         }
       }
@@ -17995,6 +18111,35 @@
         }
       }
     },
+    "Even swap: nothing to pay.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استبدال متساوٍ: لا شيء للدفع."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گۆڕینەوەی یەکسان: هیچ پارەیەک نییە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gleichwertiger Tausch: nichts zu zahlen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échange à égalité : rien à payer."
+          }
+        }
+      }
+    },
     "Every backup and invoice copy is also saved in iCloud, with photos made smaller first. Safe even if you lose or change your phone: on a new iPhone, ChargeCheck offers to bring everything back. The last 30 days of backups are kept.": {
       "extractionState": "manual",
       "localizations": {
@@ -18508,6 +18653,180 @@
           "stringUnit": {
             "state": "translated",
             "value": "Montant exact"
+          }
+        }
+      }
+    },
+    "Exchange": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استبدال"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گۆڕینەوە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umtausch"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échange"
+          }
+        }
+      }
+    },
+    "Exchange for something else": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استبدال بشيء آخر"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گۆڕینەوە بە شتێکی تر"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegen etwas anderes umtauschen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échanger contre autre chose"
+          }
+        }
+      }
+    },
+    "Exchange on sale %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استبدال من البيع %@"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گۆڕینەوە لە فرۆشی %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umtausch zu Verkauf %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échange sur la vente %@"
+          }
+        }
+      }
+    },
+    "Exchange these: %@ towards new items": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استبدال هذه: %@ لصالح أصناف جديدة"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ئەمانە بگۆڕەوە: %@ بۆ کاڵای نوێ"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese umtauschen: %@ für neue Artikel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échanger ceux-ci : %@ pour de nouveaux articles"
+          }
+        }
+      }
+    },
+    "Exchange: %@ back from receipt %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استبدال: %1$@ مُعاد من الإيصال %2$@"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گۆڕینەوە: %1$@ گەڕاوەتەوە لە وەسڵی %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umtausch: %1$@ zurück von Beleg %2$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échange : %1$@ repris du ticket %2$@"
+          }
+        }
+      }
+    },
+    "Exchange: refund #%@ of sale #%@ for sale #%@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استبدال: استرداد #%1$@ من البيع #%2$@ مقابل البيع #%3$@"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گۆڕینەوە: گەڕاندنەوەی #%1$@ لە فرۆشی #%2$@ بۆ فرۆشی #%3$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umtausch: Erstattung #%1$@ von Verkauf #%2$@ für Verkauf #%3$@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échange : remboursement n°%1$@ de la vente n°%2$@ pour la vente n°%3$@"
           }
         }
       }
@@ -19974,6 +20293,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cartes cadeaux vendues"
+          }
+        }
+      }
+    },
+    "Give %@ back %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أعِد %1$@ %2$@."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ بگەڕێنەرەوە %2$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ zurückgeben, %2$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rendre %1$@ %2$@."
           }
         }
       }
@@ -28632,6 +28980,35 @@
         }
       }
     },
+    "No receipt matches that.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد إيصال مطابق."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هیچ وەسڵێک لەگەڵیدا ناگونجێت."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Beleg passt dazu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun ticket ne correspond."
+          }
+        }
+      }
+    },
     "No recipes yet": {
       "extractionState": "manual",
       "localizations": {
@@ -28714,6 +29091,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sans vente"
+          }
+        }
+      }
+    },
+    "No sales in the last 90 days.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا مبيعات في آخر 90 يومًا."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هیچ فرۆشێک لە ٩٠ ڕۆژی ڕابردوودا نییە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Verkäufe in den letzten 90 Tagen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune vente ces 90 derniers jours."
           }
         }
       }
@@ -38023,6 +38429,35 @@
         }
       }
     },
+    "Receipt number, item or customer": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رقم الإيصال أو الصنف أو العميل"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ژمارەی وەسڵ، کاڵا یان کڕیار"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belegnummer, Artikel oder Kunde"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numéro de ticket, article ou client"
+          }
+        }
+      }
+    },
     "Receipt printer": {
       "extractionState": "manual",
       "localizations": {
@@ -39657,6 +40092,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restauré."
+          }
+        }
+      }
+    },
+    "Return or exchange": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرجاع أو استبدال"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گەڕاندنەوە یان گۆڕینەوە"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rückgabe oder Umtausch"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour ou échange"
           }
         }
       }
@@ -43660,6 +44124,35 @@
         }
       }
     },
+    "Some of those items have been refunded since, or the refund wasn't allowed. Nothing was saved: start the exchange again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم استرداد بعض هذه الأصناف منذ ذلك الحين، أو لم يُسمح بالاسترداد. لم يُحفظ شيء: ابدأ الاستبدال من جديد."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هەندێک لەو کاڵایانە لەو کاتەوە پارەیان گەڕێنراوەتەوە، یان گەڕاندنەوەی پارە ڕێگەپێدراو نەبوو. هیچ پاشەکەوت نەکرا: گۆڕینەوەکە دووبارە دەست پێبکەرەوە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige dieser Artikel wurden inzwischen erstattet, oder die Erstattung war nicht erlaubt. Nichts wurde gespeichert: Starten Sie den Umtausch neu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certains de ces articles ont été remboursés entre-temps, ou le remboursement n’était pas autorisé. Rien n’a été enregistré : recommencez l’échange."
+          }
+        }
+      }
+    },
     "Some things don't match": {
       "extractionState": "manual",
       "localizations": {
@@ -47054,35 +47547,6 @@
         }
       }
     },
-    "Test: add 5 free scans": {
-      "extractionState": "manual",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختبار: أضف ٥ عمليات مسح مجانية"
-          }
-        },
-        "ckb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تاقیکردنەوە: ٥ سکانی بەخۆڕایی زیاد بکە"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Test: 5 Gratis-Scans hinzufügen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Test : ajouter 5 scans gratuits"
-          }
-        }
-      }
-    },
     "Test: try the app as": {
       "localizations": {
         "ar": {
@@ -47912,6 +48376,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "La copie de la facture d’origine dans l’app Fichiers est conservée."
+          }
+        }
+      }
+    },
+    "The exchange couldn't be saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر حفظ الاستبدال"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گۆڕینەوەکە پاشەکەوت نەکرا"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Umtausch konnte nicht gespeichert werden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’échange n’a pas pu être enregistré"
           }
         }
       }
@@ -49091,6 +49584,35 @@
         }
       }
     },
+    "Then ring up what they're taking instead. They pay the difference, or get it back the way they paid.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ثم سجّل ما سيأخذه بدلاً منه. يدفع الفرق، أو يستعيده بالطريقة التي دفع بها."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پاشان ئەوەی لە جیاتی دەیبات تۆمار بکە. جیاوازییەکە دەدات، یان بەو شێوەیەی پارەی داوە وەریدەگرێتەوە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dann erfassen Sie, was stattdessen mitgenommen wird. Der Kunde zahlt die Differenz oder bekommt sie so zurück, wie er bezahlt hat."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encaissez ensuite ce qu’il prend à la place. Il paie la différence, ou la récupère comme il a payé."
+          }
+        }
+      }
+    },
     "There's already a voucher with this code.": {
       "extractionState": "manual",
       "localizations": {
@@ -49230,6 +49752,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elles ont été enregistrées avant que chaque ligne soit associée à vos prix. Ouvrez-en une pour voir ses lignes."
+          }
+        }
+      }
+    },
+    "They get %@ back.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستعيد %@."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ وەردەگرێتەوە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Kunde bekommt %@ zurück."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le client récupère %@."
+          }
+        }
+      }
+    },
+    "They pay %@ more.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يدفع %@ إضافية."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ زیاتر دەدات."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Kunde zahlt %@ dazu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le client paie %@ de plus."
           }
         }
       }
@@ -57608,6 +58188,35 @@
         }
       }
     },
+    "by %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عبر %@"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بە %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "per %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "par %@"
+          }
+        }
+      }
+    },
     "caught on your invoices since you started": {
       "localizations": {
         "ar": {
@@ -58730,6 +59339,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "sur les factures : %@"
+          }
+        }
+      }
+    },
+    "on their account": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "على حسابه"
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لەسەر حسابەکەی"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "auf sein Kundenkonto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sur son compte"
           }
         }
       }

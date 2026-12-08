@@ -178,6 +178,11 @@ struct PricesView: View {
                 if let id = UserDefaults.standard.string(forKey: "demoPrice"), let stored = prices.first(where: { $0.uid == id }) {
                     draft = PriceDraft(item: stored.item, isNew: false)
                 }
+                // ... and the shelf labels for a few items
+                if UserDefaults.standard.bool(forKey: "demoLabels"), !prices.isEmpty {
+                    selected = Set(prices.prefix(6).map(\.uid))
+                    printingLabels = true
+                }
             }
             .searchable(text: $search, prompt: "Search \(prices.count) items")
             .toolbar {

@@ -230,3 +230,11 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏸ needs Ramyar's de
   until the evening, Ramyar's request to save Codemagic minutes). CC-021: receipts now go through the saved print
   queue; the drawer opens only with the sale's own receipt; a stand-alone drawer kick waits if a receipt is printing.
   Exchanges: covered for now by "refund to store credit" on a customer's account; a one-step exchange is not built.
+- 8 Dec — Exchanges in one step (CC-018): Till menu › Return or exchange › find the receipt › "Exchange for something
+  else" › pick what came back › ring up the new items › Pay. Nothing is saved until Pay; then the refund of what came
+  back and the new sale are recorded together (`TillStore.exchange`), joined by a new payment kind `.exchange` whose two
+  halves cancel out (Core `Exchanges.swift`, pence maths). Dearer: they pay the difference. Cheaper: the rest goes back
+  the way they paid (card first, never cash for a card), or on their account. Refunding the new sale later sends the
+  exchanged share back to the original payment (`Exchanges.resolve`). Manager say-so asked at Pay, as any refund.
+  Payment kinds a phone doesn't know now read as "Other" instead of failing. Tests: ExchangeTests (unit). Screenshots
+  added for tables, guide, returns, shelf labels (70–74). The "Test: add 5 free scans" button is removed (Ramyar).

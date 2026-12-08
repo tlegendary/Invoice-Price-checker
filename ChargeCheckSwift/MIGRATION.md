@@ -190,7 +190,6 @@ is ready and Ramyar says to switch.
   business name.
 
 ## Before going live – must remove
-- "Test: add 5 free scans" button (Settings, test builds only; `Store.addTestScans`). Added 11 Nov 2026 at Ramyar's request for his own testing.
 - Switch `CCTestBuild` to false (also hides the test-mode switch and uses real ads).
 
 ## Left out on purpose
