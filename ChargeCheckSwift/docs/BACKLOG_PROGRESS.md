@@ -12,25 +12,25 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏸ needs Ramyar's de
 | CC-003 | Permission enforcement audit (P0) | ✅ | store enforces refunds, cash, close day, layaways (part 1) and spends the yes for basket changes: discount, price, custom amount, removing lines, gift cards, tabs (part 2); PIN lockout |
 | CC-004 | Persistence error model (P0) | ✅ | SaveHealth (Core) + SaveWatch banner; 19 database saves + phone/iCloud writes report |
 | CC-005 | Transactional backup restore (P0) | ✅ | BackupValidation first; delete + insert in one save, rollback on failure; the rest only after |
-| CC-006 | Payment domain state machine (P0) | 🟡 | Core Payments.swift: attempts, states, idempotency key, refunds, split summary; tests |
-| CC-007 | External terminal manual tender (P0) | 🟡 | card parts record machine, confirmed-by, approval code, verified=false; shown in sale details |
-| CC-008 | Provider adapter + fake provider (P0) | 🟡 | Ramyar: ALL providers (Stripe Terminal, Square, SumUp, Adyen, Tap to Pay on iPhone) behind one adapter; each goes live only with his merchant account + keys; Tap to Pay needs Apple entitlement |
-| CC-009 | Payment recovery / idempotency (P0) | 🟡 | PaymentRunner: save first, timeout → unknown → status check, recoverAll on launch; FileAttemptStore |
-| CC-010 | Refund integration (P0) | 🟡 | refunds go back the way the sale was paid (card first), capped per way, linked to the original card payment |
-| CC-011 | Durable sync outbox (P0) | 🟡 | SyncOutbox (Core) + CloudOutbox: failed iCloud writes retried 30 s → 1 h, survives restarts |
-| CC-012 | Sync conflict policy (P0) | 🟡 | sales/cash/refunds append-only per till (already); gift card double-spend found and shown |
-| CC-013 | Cloud file integrity (P1) | 🟡 | incoming sales files checked (whole, never shrinking) before replacing ours; bad ones quarantined + banner |
-| CC-014 | Inventory movement ledger (P1) | 🟡 | InventoryLedger: movements from counts/invoices/sales/refunds, on hand = StockMaths; Stock › Movements |
-| CC-015 | Purchase orders + receiving (P1) | 🟡 | orders can arrive in parts: several invoices per order, received/outstanding per line, status |
-| CC-016 | Recipe and ingredient costing (P1) | 🟡 | Core Recipes (units, waste, yield, versions, consumption); Till › Recipes editor; sale cost from the recipe |
-| CC-017 | Kitchen display MVP (P1) | 🟡 | Ramyar 21 Nov: yes — restaurant kitchen screens and the rest of hospitality (tables, courses, tips, kitchen printers) |
-| CC-018 | Retail operations polish (P1) | 🟡 | transfers in transit (sent → received, shortages), stocktake sessions with variance at cost |
-| CC-019 | Profit reporting (P1) | 🟡 | COGS, costed net, coverage %, margin; low-margin alerts; hand-checked fixture test |
-| CC-020 | Web owner dashboard/backend design (P1) | 🟡 | docs/ADR-001-web-dashboard.md: CloudKit + CloudKit JS, threat model — waiting for Ramyar's approval |
-| CC-021 | Hardware test and print queue (P1) | 🟡 | PrintQueue wired into the receipt printer: kept until printed (saved), 3 tries then waits, retry from the till menu and on reopening, printing a sale again makes a COPY; device sign-off needs real hardware |
-| CC-022 | Localization/accessibility audit (P1) | 🟡 | tools/l10n_check.py on every push: 2,028 strings, 0 missing, placeholders match; RTL arrows fixed |
-| CC-023 | App Store and privacy readiness (P0) | 🟡 | docs/RELEASE_CHECKLIST.md: code checks done; version, ASC products, privacy label, App Store workflow need Ramyar |
-| CC-024 | Operational monitoring/support (P1) | 🟡 | Redact + HealthReport (Core); Settings › Send app health to support |
+| CC-006 | Payment domain state machine (P0) | ✅ | Core Payments.swift: attempts, states, idempotency key, refunds, split summary; tests for transitions, retries, repeated callbacks, split totals |
+| CC-007 | External terminal manual tender (P0) | ✅ | card parts record machine, confirmed-by, approval code, verified=false; shown in sale details |
+| CC-008 | Provider adapter + fake provider (P0) | ✅ (live: ⏸) | one adapter + fake provider; approve/decline/cancel/timeout tests pass. Each real provider goes live only with Ramyar's merchant account + keys; Tap to Pay needs Apple entitlement |
+| CC-009 | Payment recovery / idempotency (P0) | ✅ | PaymentRunner: save first, timeout → unknown → status check, recoverAll on launch; tests: same attempt never charged twice, crash, offline |
+| CC-010 | Refund integration (P0) | ✅ | refunds go back the way the sale was paid (card first), capped per way, linked to the original card payment; concurrent partial refund + provider fake tests |
+| CC-011 | Durable sync outbox (P0) | ✅ | SyncOutbox (Core) + CloudOutbox: failed iCloud writes retried 30 s → 1 h, survives restarts; offline/replay tests |
+| CC-012 | Sync conflict policy (P0) | ✅ (limit) | sales/cash/refunds append-only per till; tables/orders merged without losing items (9 Dec). Limit: without a server, a gift card or account spent on two offline tills at once is found and shown (Customers › Went over), not blocked |
+| CC-013 | Cloud file integrity (P1) | ✅ | incoming sales files checked (whole, never shrinking) before replacing ours; bad ones quarantined + banner; tests |
+| CC-014 | Inventory movement ledger (P1) | ✅ | InventoryLedger: movements from counts/invoices/sales/refunds, on hand = StockMaths; idempotency + agreement tests |
+| CC-015 | Purchase orders + receiving (P1) | ✅ | orders can arrive in parts: several invoices per order, received/outstanding per line, status; partial receipt + variance tests |
+| CC-016 | Recipe and ingredient costing (P1) | ✅ | Core Recipes (units, waste, yield, versions, consumption); Till › Recipes editor; old sales keep their recipe; tests |
+| CC-017 | Kitchen display MVP (P1) | ✅ | stations, ticket lifecycle (new → preparing → ready → collected), options on the ticket, add-on tickets, recall, printer text; two iPads test |
+| CC-018 | Retail operations polish (P1) | ✅ | variants, scale label barcodes, stocktake sessions with variance at cost, transfers in transit, one-step exchanges (8 Dec); tests. Real-shop pilot still to do |
+| CC-019 | Profit reporting (P1) | ✅ | COGS, costed net, coverage %, margin; low-margin alerts; hand-checked fixture test |
+| CC-020 | Web owner dashboard/backend design (P1) | ⏸ | docs/ADR-001-web-dashboard.md: CloudKit + CloudKit JS, threat model — waiting for Ramyar's approval |
+| CC-021 | Hardware test and print queue (P1) | ⏸ | PrintQueue wired into the receipt printer: kept until printed, 3 tries then waits, retry from the till menu, reprint = COPY; tests. Sign-off needs real printer/drawer/scanner |
+| CC-022 | Localization/accessibility audit (P1) | ✅ (device check left) | tools/l10n_check.py on every push (0 missing, placeholders match); RTL fixed; screenshots in 5 languages, dark mode and extra-long text; VoiceOver: icon buttons labelled, ticked options read as selected (10 Dec). Left: a pass with VoiceOver on a real iPhone/iPad |
+| CC-023 | App Store and privacy readiness (P0) | ⏸ | docs/RELEASE_CHECKLIST.md: code checks done; App Privacy Publish, AdMob, tax (Model Reporting Rules), version and release need Ramyar |
+| CC-024 | Operational monitoring/support (P1) | ✅ | Redact + HealthReport (Core); Settings › Send app health to support; docs/SUPPORT_PLAYBOOK.md (10 Dec) |
 
 ## Log
 - 21 Nov — CC-001 started. Found: `CCTestBuild: true` was committed for every build (App Store too). Now false in
@@ -252,3 +252,6 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏸ needs Ramyar's de
   Invoices, Money, Check…), several times per draw. `StoredReport.entry` now keeps read invoices in a memory cache
   keyed by id + a hash of every byte, so a changed invoice is always read afresh. Crash scan: no risky forced
   unwraps left. Ads: a failed or closed ad never charges a scan; subscribers never see ads.
+- 10 Dec — Table brought up to date against the PDF's "Done when" lines (most were already met: tests existed).
+  Left: CC-008 live providers (merchant accounts), CC-020 approval, CC-021 hardware sign-off, CC-023 Ramyar's
+  sign-off, CC-022 a VoiceOver pass on a real device, CC-018 a real-shop pilot. Added docs/SUPPORT_PLAYBOOK.md.
