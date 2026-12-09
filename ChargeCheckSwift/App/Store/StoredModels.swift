@@ -124,7 +124,15 @@ final class StoredReport {
 
     var entry: HistoryEntry? {
         guard isLive else { return nil }
-        return try? JSONDecoder().decode(HistoryEntry.self, from: payload)
+        // Screens read every invoice on each redraw; decoding the whole JSON each time made big histories slow.
+        // The cache key includes a hash of every byte, so a changed invoice is always read afresh.
+        var hasher = Hasher()
+        payload.withUnsafeBytes { hasher.combine(bytes: $0) }
+        let key = "\(uid)|\(payload.count)|\(hasher.finalize())" as NSString
+        if let hit = EntryBox.cache.object(forKey: key) { return hit.entry }
+        guard let entry = try? JSONDecoder().decode(HistoryEntry.self, from: payload) else { return nil }
+        EntryBox.cache.setObject(EntryBox(entry), forKey: key)
+        return entry
     }
 
     static func parseDate(_ text: String) -> Date? {
@@ -138,4 +146,17 @@ final class StoredReport {
 extension Array where Element == StoredPrice {
     /// Only the prices still saved (see `StoredPrice.isLive`).
     var live: [StoredPrice] { filter(\.isLive) }
+}
+
+/// A read invoice, kept so it isn't read again (see `StoredReport.entry`).
+final class EntryBox {
+    let entry: HistoryEntry
+    init(_ entry: HistoryEntry) { self.entry = entry }
+
+    /// Invoices already read this session. Dropped by the system when memory is short.
+    static let cache: NSCache<NSString, EntryBox> = {
+        let cache = NSCache<NSString, EntryBox>()
+        cache.countLimit = 5_000
+        return cache
+    }()
 }

@@ -248,3 +248,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏸ needs Ramyar's de
 - 9 Dec — Review run: the same delete crash guarded for prices (`StoredPrice.isLive`, lists read `prices.live`,
   deletes run after the swipe or dialog has closed). Phone numbers, secrets and web views: none (a made-up number in
   an invoice test checks the reader ignores phone numbers).
+- 9 Dec (afternoon review) — Speed: every screen re-read every saved invoice's full JSON on each redraw (HomeView,
+  Invoices, Money, Check…), several times per draw. `StoredReport.entry` now keeps read invoices in a memory cache
+  keyed by id + a hash of every byte, so a changed invoice is always read afresh. Crash scan: no risky forced
+  unwraps left. Ads: a failed or closed ad never charges a scan; subscribers never see ads.
