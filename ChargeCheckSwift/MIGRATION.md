@@ -251,7 +251,12 @@ Tick an item when it is merged and the cloud check is green. Don't start an item
 - [ ] F8. Home-screen widget: amount to pay and credits still owed
 
 ### Now working on
-- Single chat (14 Nov 2026), Ramyar's review list: five tabs (Home · Invoices · Suppliers · Reports · More), Home overview
+- 9 Dec 2026 (single chat): the backlog PDF and UI blueprint are done apart from live card companies (need Ramyar's
+  merchant accounts) and the receipt printer/drawer sign-off on real hardware. Latest: one-step exchanges, tables shared
+  between phones, invoice and price delete crash fixed, faster with big invoice histories. Waiting on Ramyar: App Privacy
+  Publish (App Store Connect), AdMob account, and his answer on one free scan a day when no ad is available.
+  Beta rule: one beta a day, at the end of his day (Codemagic minutes).
+- Earlier (14 Nov 2026), Ramyar's review list: five tabs (Home · Invoices · Suppliers · Reports · More), Home overview
   (owed, spent, caught, money leaks, money protected, needs attention), search everything, Pay within + due dates,
   Recently deleted (30 days) + history of changes, supplier profiles + score + supplier report PDF, right-to-left PDFs,
   unsure lines shaded amber with the printed text and the overcharge sum, a currency per supplier (never added to your own).
