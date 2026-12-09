@@ -36,6 +36,8 @@ struct OptionsSheet: View {
                                 }
                             }
                             .foregroundStyle(.primary)
+                            // VoiceOver says which options are ticked, not just their names
+                            .accessibilityAddTraits(isOn(choice, in: group) ? .isSelected : [])
                         }
                     } header: {
                         Text(group.name)
