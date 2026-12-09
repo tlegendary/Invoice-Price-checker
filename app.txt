@@ -1,6 +1,6 @@
-commit: 837e297e398b11d05cdd5bd5e0c51673bb4b1e4e
+commit: bda85766d8b00ee543c95d3c8172b22b259e9d4a
 result: success
-when: Tue Dec  8 23:35:42 UTC 2026
+when: Wed Dec  9 13:33:32 UTC 2026
 
 ⚙️  Generating plists...
 ⚙️  Generating project...
@@ -74,5 +74,5 @@ stringsdata files:       91
 186 |                 connection.send(content: Data(bytes), completion: .contentProcessed { error in
 192 |                         if error != nil { self?.problem = String(localized: "The receipt didn't reach the printer.") }
 193 |                         self?.finished(job, error == nil, error.map { "\($0)" })
-Backups ChargeCheck-backup.json Exports Till  /Users/runner/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Data/Application/383ACA08-FBFA-4E4F-8B60-F093F56868F9/Documents/Backups: ChargeCheck-2026-12-08.json  /Users/runner/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Data/Application/383ACA08-FBFA-4E4F-8B60-F093F56868F9/Documents/Exports: demo-credit.pdf demo-prices.pdf demo-report.pdf  /Users/runner/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Data/Appl
+Backups ChargeCheck-backup.json Exports Till  /Users/runner/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Data/Application/4F7599A4-F0E9-4BC0-AADC-4AE0E94C36C3/Documents/Backups: ChargeCheck-2026-12-09.json  /Users/runner/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Data/Application/4F7599A4-F0E9-4BC0-AADC-4AE0E94C36C3/Documents/Exports: demo-credit.pdf demo-prices.pdf demo-report.pdf  /Users/runner/Library/Developer/CoreSimulator/Devices/D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34/data/Containers/Data/Appl
 /tmp/shot-1-first-open.png /tmp/shot-10-check-free.png /tmp/shot-11-export.png /tmp/shot-12-price-history.png /tmp/shot-13-reports-before-vat.png /tmp/shot-14-invoice-credit.png /tmp/shot-15-invoice-credit-asked.png /tmp/shot-16-photo-dark.png /tmp/shot-2-prices.png /tmp/shot-20-ar-settings.png /tmp/shot-21-ckb-reports.png /tmp/shot-22-de-sample.png /tmp/shot-23-fr-prices.png /tmp/shot-24-ckb-check.png /tmp/shot-3-reports.png /tmp/shot-30-suppliers.png /tmp/shot-31-supplier-detail.png /tmp/shot-32-ckb-suppliers.png /tmp/shot-33-supplier-detail-receipt.png /tmp/shot-4-settings.png /tmp/shot-40-home.png /tmp/shot-41-more.png /tmp/shot-42-recently-deleted.png /tmp/shot-43-history.png /tmp/shot-44-ar-home.png /tmp/shot-5-prices-dark-blue.png /tmp/shot-50-free-home.png /tmp/shot-51-free-more.png /tmp/shot-52-free-supplier.png /tmp/shot-53-pack-reports.png /tmp/shot-54-pro-supplier.png /tmp/shot-55-plans.png /tmp/shot-60-shops-home-all.png /tmp/shot-61-shops-home-one.png /tmp/shot-62-shops-suppliers-one.png /tmp/shot-63-shops-reports-one.png /tmp/shot-7-sample-invoice.png /tmp/shot-70-till-tables.png /tmp/shot-71-till-guide.png /tmp/shot-72-till-returns.png /tmp/shot-73-ar-till-tables.png /tmp/shot-74-shelf-labels.png /tmp/shot-8-sample-sideways.png 
