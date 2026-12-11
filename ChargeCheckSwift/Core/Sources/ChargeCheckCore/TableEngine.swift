@@ -184,14 +184,15 @@ public enum TableEngine {
         let expected: Double
         switch formula {
         case .plain: expected = q * p
+        // lines with no discount or 0% VAT (food) count too: the column is still that column
         case .discountAmount:
-            guard let extra, extra > 0 else { return false }
+            guard let extra, extra >= 0 else { return false }
             expected = q * p - extra
         case .discountPercent:
-            guard let extra, extra > 0, extra < 100 else { return false }
+            guard let extra, extra >= 0, extra < 100 else { return false }
             expected = q * p * (1 - extra / 100)
         case .vatPercent:
-            guard let extra, extra > 0, extra <= 30 else { return false }
+            guard let extra, extra >= 0, extra <= 30 else { return false }
             expected = q * p * (1 + extra / 100)
         }
         // a quantity of 1 with price = total multiplies out for any two equal columns: only count it when they really match
@@ -344,6 +345,21 @@ public enum TableEngine {
             } else {
                 rows.append([cell])
             }
+        }
+        // words a word's width apart are one cell ("AMOXICILLIN GREEN 500MG"): PDFs give every word on its own
+        rows = rows.map { row in
+            var joined: [Cell] = []
+            for cell in row.sorted(by: { $0.left < $1.left }) {
+                let isWords = number(cell.text) == nil && !isDate(cell.text)
+                if isWords, let last = joined.last, number(last.text) == nil, !isDate(last.text),
+                   cell.left - last.right < lineHeight * 0.8 {
+                    joined[joined.count - 1].text += " " + cell.text
+                    joined[joined.count - 1].right = max(last.right, cell.right)
+                } else {
+                    joined.append(cell)
+                }
+            }
+            return joined
         }
         // columns: the bands where cells overlap down the page (numbers line up on the right, names on the left – both
         // overlap), from the rows with several cells

@@ -64,16 +64,28 @@ enum InvoiceReader {
         return out
     }
 
-    private static func onePass(_ pages: [UIImage], book: PriceBook, words: [String], second: Bool) -> (invoice: ParsedInvoice, text: String) {
+    private static func onePass(_ pages: [UIImage], book: PriceBook, words: [String], second: Bool) -> Pass {
         var text = ""
+        var grids: [[[[String]]]] = []
         for page in pages {
             let picture = second ? page.highContrast() : page.cgImage
-            guard let picture else { continue }
+            guard let picture else { grids.append([]); continue }
+            let found = pieces(in: picture, words: words, correct: !second)
             // a curled page: follow each printed line so no item loses its prices to the row above
-            let rows = InvoiceParser.bestRows(from: pieces(in: picture, words: words, correct: !second), known: book.knownWords)
+            let rows = InvoiceParser.bestRows(from: found, known: book.knownWords)
             if !rows.isEmpty { text += rows + "\n" }
+            // the same text as rows and columns, for the invoice engine
+            grids.append([TableEngine.grid(from: found)])
         }
-        return (InvoiceParser.parseInvoice(text, known: book.knownWords), text)
+        return Pass(invoice: InvoiceParser.parseInvoice(text, known: book.knownWords), text: text, grids: grids)
+    }
+
+    /// One read of the photos: the usual reading, its text, and each page's tables as rows and columns.
+    struct Pass {
+        var invoice: ParsedInvoice
+        var text: String
+        /// Per page, the tables found on it (rows of cells).
+        var grids: [[[[String]]]]
     }
 
     // MARK: - PDFs with real text
@@ -135,25 +147,94 @@ enum InvoiceReader {
 
     // MARK: - Apple's table reader (iOS 26)
 
-    /// Each table row Apple's document reader found, as one line of text. Empty before iOS 26 or when it finds no table.
-    static func tableRows(_ pages: [UIImage]) async -> String {
-        guard #available(iOS 26.0, *) else { return "" }
-        var lines: [String] = []
+    /// Each page's tables as Apple's document reader found them: rows of cells, every cell kept in its own column.
+    /// Empty before iOS 26 or when it finds no table.
+    static func tableGrids(_ pages: [UIImage]) async -> [[[[String]]]] {
+        guard #available(iOS 26.0, *) else { return [] }
+        var out: [[[[String]]]] = []
         for page in pages {
-            guard let picture = page.cgImage else { continue }
-            let request = RecognizeDocumentsRequest()
-            guard let observations = try? await request.perform(on: picture) else { continue }
-            for observation in observations {
-                for table in observation.document.tables {
-                    for row in table.rows {
-                        let cells = row.map { $0.content.text.transcript.replacingOccurrences(of: "\n", with: " ").trimmingCharacters(in: .whitespacesAndNewlines) }
-                            .filter { !$0.isEmpty }
-                        if !cells.isEmpty { lines.append(cells.joined(separator: "  ")) }
+            var tables: [[[String]]] = []
+            if let picture = page.cgImage, let observations = try? await RecognizeDocumentsRequest().perform(on: picture) {
+                for observation in observations {
+                    for table in observation.document.tables {
+                        tables.append(table.rows.map { row in
+                            row.map { $0.content.text.transcript.replacingOccurrences(of: "\n", with: " ").trimmingCharacters(in: .whitespacesAndNewlines) }
+                        })
                     }
                 }
             }
+            out.append(tables)
         }
-        return lines.joined(separator: "\n")
+        return out
+    }
+
+    /// The rows Apple's document reader found, as lines of text (for the usual reading to try too).
+    static func tableText(_ grids: [[[[String]]]]) -> String {
+        grids.flatMap { $0 }.flatMap { $0 }.map { $0.filter { !$0.isEmpty }.joined(separator: "  ") }.filter { !$0.isEmpty }
+            .joined(separator: "\n")
+    }
+
+    // MARK: - The invoice engine
+
+    /// The invoice engine across all pages: on each page, the table whose columns multiply out best (from Apple's table
+    /// reader or rebuilt from the text); the pages' lines together; the printed amount they add up to.
+    static func engine(_ candidates: [[[[String]]]], printedAmounts: [Double], known: Set<String>) -> EngineResult? {
+        var result = EngineResult()
+        for page in candidates {
+            let readings = page.compactMap { TableEngine.read($0, known: known) }
+            guard let best = readings.max(by: { ($0.verified, -$0.lines.count) < ($1.verified, -$1.lines.count) }),
+                  best.verified > 0 else { continue }
+            result.lines += best.lines
+            result.verified += best.verified
+            result.total += best.linesTotal
+            result.vat = result.vat || best.columns.formula == .vatPercent
+            if let stated = best.statedTotal { result.pageTotals.append(stated) }
+        }
+        guard !result.lines.isEmpty else { return nil }
+        let total = Money.round2(result.total)
+        result.total = total
+        result.stated = (printedAmounts + result.pageTotals).first { abs($0 - total) <= max(0.011, total * 0.0005) }
+        return result
+    }
+
+    struct EngineResult {
+        var lines: [ParsedLine] = []
+        var verified = 0
+        var vat = false
+        var total = 0.0
+        var stated: Double?
+        var pageTotals: [Double] = []
+        /// Every line checked by its own arithmetic, and together they make an amount printed on the invoice.
+        var addsUp: Bool { stated != nil && verified == lines.count && !lines.isEmpty }
+    }
+
+    /// Uses the engine's lines when its arithmetic shows they're right and the usual reading can't show the same.
+    static func apply(_ engine: EngineResult?, to invoice: ParsedInvoice) -> (invoice: ParsedInvoice, used: Bool) {
+        guard let engine else { return (invoice, false) }
+        let usualAddsUp = !invoice.lines.isEmpty && [invoice.printedNet, invoice.printedTotal].compactMap { $0 }.contains {
+            abs(InvoiceMaths.linesTotal(invoice.lines) - $0) <= max(0.011, $0 * 0.0005)
+        }
+        let mostlyChecked = engine.verified >= 2 && Double(engine.verified) >= Double(engine.lines.count) * 0.8
+        guard engine.addsUp || (mostlyChecked && !usualAddsUp) else { return (invoice, false) }
+        var better = invoice
+        better.lines = engine.lines
+        if let stated = engine.stated {
+            // the invoice total is the amount the lines add up to, never a balance printed next to it
+            let near: (Double?) -> Bool = { value in value.map { abs($0 - stated) <= max(0.011, stated * 0.0005) } ?? false }
+            if engine.vat {
+                better.printedTotal = stated
+                if let net = better.printedNet, net >= stated { better.printedNet = nil }
+            } else if !near(better.printedNet) && !near(better.printedTotal) {
+                // VAT added under the lines (UK): keep a printed total up to 25% above them; anything else is not the total
+                if let total = better.printedTotal, total > stated, total <= stated * 1.25 {
+                    better.printedNet = stated
+                } else {
+                    better.printedNet = stated
+                    better.printedTotal = stated
+                }
+            }
+        }
+        return (better, true)
     }
 
     /// How far the lines are from the printed net total (smaller is better). Without a printed total, more lines is better.
@@ -185,6 +266,13 @@ enum InvoiceReader {
         if let pdf, let text = pdfText(pdf) {
             progress(String(localized: "Reading the PDF's text…"))
             var invoice = InvoiceParser.parseInvoice(text, known: book.knownWords)
+            // the invoice engine on the PDF's own text, laid out as rows and columns
+            if let document = PDFDocument(data: pdf) {
+                let grids = (0..<min(document.pageCount, 10)).map { index in
+                    document.page(at: index).map { [TableEngine.grid(from: pdfPieces($0))] } ?? []
+                }
+                invoice = apply(Self.engine(grids, printedAmounts: TableEngine.amounts(in: text), known: book.knownWords), to: invoice).invoice
+            }
             if !invoice.lines.isEmpty {
                 invoice.supplier = InvoiceParser.bestSupplier([invoice.supplier], known: knownSuppliers)
                 for index in invoice.lines.indices { invoice.lines[index].reads = 2 }
@@ -196,7 +284,7 @@ enum InvoiceReader {
         progress(doubleCheck ? String(localized: "Reading invoice (1 of 2)…") : String(localized: "Reading invoice…"))
         // speed: the double-check read starts at the same time as the first read, instead of after it
         let upright = prepared
-        async let earlySecond: (invoice: ParsedInvoice, text: String)? = doubleCheck
+        async let earlySecond: Pass? = doubleCheck
             ? onePass(upright, book: book, words: words, second: true) : nil
         var wasTurned = false
         var first = onePass(prepared, book: book, words: words, second: false)
@@ -217,14 +305,15 @@ enum InvoiceReader {
         // speed: the table reader (iOS 26) runs while the double-check finishes
         let finalPages = prepared
         var wantTable = false
-        if #available(iOS 26.0, *) { wantTable = !first.invoice.lines.isEmpty || finalPages.count == 1 }
-        async let tableText = wantTable ? tableRows(finalPages) : ""
+        if #available(iOS 26.0, *) { wantTable = true }
+        async let tables = wantTable ? tableGrids(finalPages) : []
         let wantSecond = doubleCheck && !first.invoice.lines.isEmpty
         if wantSecond { progress(String(localized: "Double-checking (2 of 2)…")) }
         var second = await earlySecond
         // the photo had to be turned round: the early double-check read it the wrong way up, so read it again
         if wantSecond && wasTurned { second = onePass(finalPages, book: book, words: words, second: true) }
-        first.invoice = betterLines(first.invoice, tableText: await tableText, book: book)
+        let documentTables = await tables
+        first.invoice = betterLines(first.invoice, tableText: tableText(documentTables), book: book)
         var merged = first.invoice
         var passes = 1
         if wantSecond, let second {
@@ -233,6 +322,18 @@ enum InvoiceReader {
         } else {
             merged.supplier = InvoiceParser.bestSupplier([merged.supplier], known: knownSuppliers)
         }
+        // the invoice engine: every table it can find on each page (Apple's table reader, and the text of both reads
+        // as rows and columns); its lines are used when their arithmetic proves them
+        var candidates: [[[[String]]]] = finalPages.indices.map { page in
+            (documentTables.indices.contains(page) ? documentTables[page] : []) + (first.grids.indices.contains(page) ? first.grids[page] : [])
+                + (second.map { $0.grids.indices.contains(page) ? $0.grids[page] : [] } ?? [])
+        }
+        if candidates.isEmpty { candidates = [[]] }
+        let amounts = TableEngine.amounts(in: first.text + "\n" + (second?.text ?? ""))
+        let engineResult = Self.engine(candidates, printedAmounts: amounts, known: book.knownWords)
+        let applied = apply(engineResult, to: merged)
+        merged = applied.invoice
+        if applied.used { passes = 2 }
         var rawText = first.text
         if merged.invNo.isEmpty || merged.date.isEmpty {
             // the invoice number and date are usually at the top, often under Arabic labels that the

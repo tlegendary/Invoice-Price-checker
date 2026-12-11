@@ -97,6 +97,21 @@ final class TableEngineTests: XCTestCase {
         XCTAssertEqual(reading.verified, 2)
     }
 
+    func testVATColumnWithZeroRatedLines() throws {
+        let rows = [
+            ["Code", "Description", "Qty", "Unit Price", "VAT %", "Amount"],
+            ["A102", "Chicken breast fillets 5kg", "4", "21.50", "0", "86.00"],
+            ["B220", "Rapeseed oil 20L", "2", "32.99", "0", "65.98"],
+            ["C310", "Paper napkins x500", "6", "3.25", "20", "23.40"],
+            ["D004", "Mayonnaise 10L", "1", "18.75", "0", "18.75"],
+        ]
+        let reading = try XCTUnwrap(TableEngine.read(rows, printedAmounts: [194.13]))
+        XCTAssertEqual(reading.columns.formula, .vatPercent)
+        XCTAssertEqual(reading.verified, 4)
+        XCTAssertEqual(reading.lines.map(\.vat), [0, 0, 20, 0])
+        XCTAssertEqual(reading.statedTotal, 194.13)
+    }
+
     func testLinesWithADiscountAmount() throws {
         let rows = [
             ["Item", "Qty", "Price", "Disc", "Total"],

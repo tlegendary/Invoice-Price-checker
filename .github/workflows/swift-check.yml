@@ -153,6 +153,16 @@ jobs:
             ls /tmp/shot-*.png | tr '\n' ' ' | tee -a /tmp/app.log
             ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i chargecheck | tee -a /tmp/app.log || echo "No crash reports" | tee -a /tmp/app.log
           fi
+          # The invoice engine on drawn invoices, read by Apple's real text and table readers on the simulator
+          if [ -d "$APP" ]; then
+            set +e
+            xcodebuild test-without-building -project ChargeCheck.xcodeproj -scheme ChargeCheck -destination "platform=iOS Simulator,id=$UDID" \
+              -derivedDataPath build -only-testing:ChargeCheckTests/InvoiceEngineImageTests > /tmp/engine.log 2>&1
+            ENGINE=$?
+            set -e
+            grep -E "ENGINE |Test Case|XCTAssert|error:|Executed" /tmp/engine.log | sort -u | cut -c1-600 | tee -a /tmp/app.log
+            if [ $ENGINE -ne 0 ]; then cp /tmp/engine.log /tmp/app-full.log; exit $ENGINE; fi
+          fi
           # The purchase tests buy every product against Apple's StoreKit test server. They are slow,
           # so they only run when the commit message contains [store].
           if [ "$RUN_STORE_TESTS" = "true" ]; then
