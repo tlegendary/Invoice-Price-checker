@@ -14759,6 +14759,35 @@
         }
       }
     },
+    "Couldn't confirm this line from the invoice's own numbers – check it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر تأكيد هذا السطر من أرقام الفاتورة نفسها – تحقق منه."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نەتوانرا ئەم هێڵە لە ژمارەکانی خودی پسوولەکەوە پشتڕاست بکرێتەوە – بیپشکنە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Zeile ließ sich nicht anhand der Zahlen der Rechnung bestätigen – bitte prüfen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de confirmer cette ligne avec les chiffres de la facture – vérifiez-la."
+          }
+        }
+      }
+    },
     "Couldn't confirm this price against the line total – check the price and quantity.": {
       "extractionState": "manual",
       "localizations": {

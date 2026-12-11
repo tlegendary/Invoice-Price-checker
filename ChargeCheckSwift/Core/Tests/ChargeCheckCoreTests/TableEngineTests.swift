@@ -188,6 +188,42 @@ final class TableEngineTests: XCTestCase {
         XCTAssertNil(TableEngine.inferredPercent(q: 25, p: 37.31, t: 871.4, formula: .discountPercent), "6.58%: a misread, not a rate")
     }
 
+    func testArabicDigitSeparatorsMixedUp() {
+        XCTAssertEqual(TableEngine.number("١,٣٤٩٫٠٠٠"), 1_349_000, "٫ before three digits is a thousands mark")
+        XCTAssertEqual(TableEngine.number("٣٬٧٨٤٫٥٩٠"), 3_784_590)
+        XCTAssertEqual(TableEngine.number("٢٢,٥٢٢٫٥٠"), 22_522.5, "two digits after it: a decimal")
+    }
+
+    func testADiscountIsNeverTakenForTheTotal() throws {
+        // swapping the discount and total columns also satisfies qty × price − discount = total
+        let rows = [
+            ["Discount", "Item", "Price", "Amount", "Qty"],
+            ["250,600", "Tomato paste", "44,750", "1,539,400", "40"],
+            ["91,740", "Paracetamol", "34,750", "742,260", "24"],
+            ["29,250", "Rice", "37,500", "1,433,250", "39"],
+        ]
+        let reading = try XCTUnwrap(TableEngine.read(rows, printedAmounts: [3_714_910]))
+        XCTAssertEqual(reading.columns.total, 3)
+        XCTAssertEqual(reading.columns.extra, 0)
+        XCTAssertTrue(reading.addsUp)
+    }
+
+    func testATiltedPhotoKeepsItsRows() throws {
+        // a 1.5° tilt across a wide table: the right end of a row sits lower than the next row's left end
+        let slope = tan(1.5 * Double.pi / 180)
+        func piece(_ text: String, _ x: Double, _ row: Double) -> TextPiece {
+            TextPiece(text: text, confidence: 1, x: x, y: 100 + row * 40 + x * slope, width: Double(text.count) * 14, height: 20,
+                      angle: atan(slope))
+        }
+        var pieces: [TextPiece] = []
+        for (row, values) in [["Description Long", "Qty", "Price", "Total"], ["Sugar twenty five", "3", "4,000", "12,000"],
+                              ["Basmati rice ten kg", "2", "18,000", "36,000"], ["Sunflower oil five", "5", "2,500", "12,500"]].enumerated() {
+            for (column, text) in values.enumerated() { pieces.append(piece(text, 150 + Double(column) * 600, Double(row))) }
+        }
+        let reading = try XCTUnwrap(TableEngine.read(TableEngine.grid(from: pieces)))
+        XCTAssertEqual(reading.verified, 3)
+    }
+
     func testNoTableNothingRead() {
         XCTAssertNil(TableEngine.read([["Thank you for your order"], ["See you soon"]]))
         XCTAssertNil(TableEngine.read([]))

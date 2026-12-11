@@ -20,6 +20,7 @@ public enum CoreText {
         "Batch", "On account", "Gift card", "Points", "Gift cards sold", "Tabs paid", "Till", "Deposits paid", "Layaway deposits", "Card tips", "Exchange",
         "The two reads of the photo didn't agree on this line.",
         "Quantity × price doesn't equal the line total printed on the invoice – check this line.",
+        "Couldn't confirm this line from the invoice's own numbers – check it.",
         "Only found on the second read – make sure it's really on the invoice.",
         "Not in your price list – choose the matching item or mark it as not in your list.",
         "Not 100% sure this is “{1}”.",

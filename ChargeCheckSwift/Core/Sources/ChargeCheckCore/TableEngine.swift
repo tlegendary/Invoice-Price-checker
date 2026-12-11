@@ -232,8 +232,9 @@ public enum TableEngine {
         // lines with no discount or 0% VAT (food) count too: the column is still that column
         // an empty discount or VAT cell is none (the reader also misses a lone "0")
         case .discountAmount:
+            // a discount is never more than what's left to pay (else the discount and total columns could be swapped)
             let extra = extra ?? 0
-            guard extra >= 0 else { return false }
+            guard extra >= 0, extra <= t else { return false }
             expected = q * p - extra
         case .discountPercent:
             let extra = extra ?? 0
@@ -253,7 +254,10 @@ public enum TableEngine {
 
     /// A cell as an amount: "1,211.70", "4.394,25", "١٢٫٥", "9,800.00 IQD", "£4.50". nil for words, dates, codes.
     public static func number(_ cell: String) -> Double? {
+        // Arabic digits: the reader mixes up ٬ (thousands) and ٫ (decimal) – a mark before exactly three digits is thousands
+        let arabic = cell.unicodeScalars.contains { (0x0660...0x0669).contains($0.value) || (0x06F0...0x06F9).contains($0.value) }
         var s = InvoiceParser.westernDigits(cell).trimmingCharacters(in: .whitespaces)
+        if arabic { s = Rx.replace(s, "[.,](?=[0-9]{3}(?![0-9]))", "") }
         guard !s.isEmpty, !isDate(s) else { return nil }
         // a currency written next to the amount
         for mark in currencyMarks { s = s.replacingOccurrences(of: mark, with: "", options: .caseInsensitive) }
@@ -396,6 +400,12 @@ public enum TableEngine {
             if cells.count - before > 1 { for index in before..<cells.count { cells[index].split = true } }
         }
         guard !cells.isEmpty else { return [] }
+        // a tilted photo: straighten it first (by the slope of the text), or a wide row drifts onto the next one
+        let slopes = pieces.filter { $0.width > $0.height * 3 && abs($0.angle) < 0.2 }.map(\.angle).sorted()
+        if !slopes.isEmpty {
+            let slope = tan(slopes[slopes.count / 2])
+            for index in cells.indices { cells[index].y -= (cells[index].left + cells[index].right) / 2 * slope }
+        }
         let lineHeight = cells.map(\.h).sorted()[cells.count / 2]
         // rows: cells whose middles are within about half a line of each other
         var rows: [[Cell]] = []
