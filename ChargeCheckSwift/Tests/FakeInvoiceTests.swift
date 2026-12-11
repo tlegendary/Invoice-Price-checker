@@ -260,7 +260,8 @@ final class FakeInvoiceTests: XCTestCase {
             UserDefaults.standard.set(savedLanguage, forKey: Regional.languageKey)
             Regional.apply()
         }
-        for number in 1...30 {
+        // 1–30: the invoices the engine was tuned on; 31–90: fresh ones, never looked at before they were read
+        for number in 1...90 {
             let fake = Self.make(number)
             // the reader set to the invoice's language, as the shop would set it
             UserDefaults.standard.set(fake.language, forKey: Regional.languageKey)
@@ -280,7 +281,7 @@ final class FakeInvoiceTests: XCTestCase {
             }
             let totalRight = outcome.invoice.printedTotal.map { abs($0 - fake.total) <= 0.011 } ?? false
             let perfect = right == fake.lines.count && outcome.invoice.lines.count == fake.lines.count && totalRight
-            for key in ["all", fake.language] {
+            for key in ["all", fake.language, number <= 30 ? "tuned 1-30" : "fresh 31-90"] {
                 var s = key == "all" ? score : (byLanguage[key] ?? Score())
                 s.invoices += 1
                 s.lines += fake.lines.count
