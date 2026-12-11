@@ -255,3 +255,13 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏸ needs Ramyar's de
 - 10 Dec — Table brought up to date against the PDF's "Done when" lines (most were already met: tests existed).
   Left: CC-008 live providers (merchant accounts), CC-020 approval, CC-021 hardware sign-off, CC-023 Ramyar's
   sign-off, CC-022 a VoiceOver pass on a real device, CC-018 a real-shop pilot. Added docs/SUPPORT_PLAYBOOK.md.
+- 12 Dec — Invoice engine (Ramyar: "make an engine… read all kinds"): Core `TableEngine` reads an invoice table in any
+  layout and language with no training: it finds which columns multiply out (qty × price = line total, also with a
+  discount or VAT column), then the name column; headings only break ties. A line is trusted only when its own
+  arithmetic works; the total is the printed amount the lines add up to (so a previous/new balance is never taken for
+  it). Handles missed lone digits (qty = total ÷ price when whole), misread separators, Arabic digits, decimal commas,
+  names on two rows, free-item (bonus) columns. Fed by Apple's table reader (iOS 26+, cells kept, not flattened), by
+  the photo's text rebuilt as rows/columns, and by PDF text. Used when its arithmetic proves it; else the old reader.
+  Tests: TableEngineTests (unit) + InvoiceEngineImageTests (drawn invoices read by Apple's real reader on the
+  simulator: a 10-column pharmacy invoice with balances, a UK VAT invoice, reordered columns without lines).
+  Not yet: real phone photos (Ramyar to try), Apple Intelligence reading the photo itself (iOS 27) as a last resort.

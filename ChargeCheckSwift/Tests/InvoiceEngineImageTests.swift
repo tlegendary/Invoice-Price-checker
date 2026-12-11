@@ -108,6 +108,7 @@ final class InvoiceEngineImageTests: XCTestCase {
         XCTAssertEqual(outcome.invoice.lines.map(\.qty), [18, 5, 6, 6, 6, 4, 5, 5, 3, 5])
         XCTAssertEqual(outcome.invoice.lines.map(\.unit), [9800, 6180, 4441.5, 4394.25, 2500, 2950, 2100, 3850, 847, 1211.7])
         XCTAssertEqual(outcome.invoice.printedTotal, 325_464, "the total, not a balance")
+        XCTAssertEqual(outcome.invoice.lines.last?.desc, "PARADOL 125MG")
     }
 
     func testAUKInvoiceWithVATAndOtherColumns() async {

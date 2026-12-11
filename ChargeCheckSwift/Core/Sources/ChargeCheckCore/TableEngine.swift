@@ -158,8 +158,9 @@ public enum TableEngine {
             }
             guard isData, name.contains(where: \.isLetter), !isTotalRow(name) else { continue }
             let extra = cols.extra.flatMap { numbers[r][$0] }
-            let desc = InvoiceParser.cleanDescription(name, known: known)
-            var line = ParsedLine(qty: q ?? 1, desc: desc.isEmpty ? name : desc, raw: name, unit: p ?? 0)
+            // a table cell holds just the name: kept whole, strength and size included (PARADOL 125MG ≠ PARADOL 500MG)
+            let desc = name.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
+            var line = ParsedLine(qty: q ?? 1, desc: desc, raw: name, unit: p ?? 0)
             if let q, let p, let t, t != 0, works(q: q, p: p, t: t, extra: extra, formula: cols.formula) {
                 verified += 1
                 line.reads = 2
