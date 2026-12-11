@@ -38231,6 +38231,35 @@
         }
       }
     },
+    "Quantity × price doesn't equal the line total printed on the invoice – check this line.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكمية × السعر لا تساوي مجموع السطر المطبوع على الفاتورة – تحقق من هذا السطر."
+          }
+        },
+        "ckb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بڕ × نرخ یەکسان نییە بە کۆی ئەم هێڵەی لەسەر پسوولەکە چاپکراوە – ئەم هێڵە بپشکنە."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menge × Preis ergibt nicht die auf der Rechnung gedruckte Zeilensumme – prüfen Sie diese Zeile."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quantité × prix ne correspond pas au total de ligne imprimé sur la facture – vérifiez cette ligne."
+          }
+        }
+      }
+    },
     "Re-check items that already have a category": {
       "localizations": {
         "ar": {
