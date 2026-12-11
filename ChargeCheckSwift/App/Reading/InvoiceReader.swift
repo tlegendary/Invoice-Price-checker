@@ -208,6 +208,19 @@ enum InvoiceReader {
         var addsUp: Bool { stated != nil && verified == lines.count && !lines.isEmpty }
     }
 
+    /// A printed total that can't be right (smaller than one of its own lines, e.g. "1,079,750" read as 1.07975) is
+    /// replaced by the amount on the page that the lines add up to, or dropped so the invoice is checked by hand.
+    static func plausibleTotal(_ invoice: ParsedInvoice, amounts: [Double]) -> ParsedInvoice {
+        guard !invoice.lines.isEmpty else { return invoice }
+        let biggestLine = invoice.lines.map { $0.qty * $0.unit }.max() ?? 0
+        let sum = InvoiceMaths.linesTotal(invoice.lines)
+        let matching = amounts.first { abs($0 - sum) <= max(0.011, sum * 0.0005) }
+        var fixed = invoice
+        if let total = invoice.printedTotal, total < biggestLine * 0.999 { fixed.printedTotal = matching }
+        if let net = invoice.printedNet, net < biggestLine * 0.999 { fixed.printedNet = matching }
+        return fixed
+    }
+
     /// Uses the engine's lines when its arithmetic shows they're right and the usual reading can't show the same.
     static func apply(_ engine: EngineResult?, to invoice: ParsedInvoice) -> (invoice: ParsedInvoice, used: Bool) {
         guard let engine else { return (invoice, false) }
@@ -334,6 +347,7 @@ enum InvoiceReader {
         let applied = apply(engineResult, to: merged)
         merged = applied.invoice
         if applied.used { passes = 2 }
+        merged = plausibleTotal(merged, amounts: amounts)
         var rawText = first.text
         if merged.invNo.isEmpty || merged.date.isEmpty {
             // the invoice number and date are usually at the top, often under Arabic labels that the

@@ -265,7 +265,8 @@ final class FakeInvoiceTests: XCTestCase {
             // the reader set to the invoice's language, as the shop would set it
             UserDefaults.standard.set(fake.language, forKey: Regional.languageKey)
             Regional.apply()
-            let outcome = await InvoiceReader.read(pages: [Self.draw(fake)], book: PriceBook([], shop: ""), knownSuppliers: [],
+            let photo = Self.draw(fake)
+            let outcome = await InvoiceReader.read(pages: [photo], book: PriceBook([], shop: ""), knownSuppliers: [],
                                                    doubleCheck: true, progress: { _ in })
             var unused = fake.lines
             var right = 0, sureButWrong = 0
@@ -290,6 +291,21 @@ final class FakeInvoiceTests: XCTestCase {
                 if key == "all" { score = s } else { byLanguage[key] = s }
             }
             let read = outcome.invoice.lines.map { "\(Self.format($0.qty, .plain, decimals: 2))×\(Self.format($0.unit, .plain))\($0.reads == 2 && $0.warn.isEmpty ? "" : "?")" }
+            if !perfect {
+                // what each step saw, to see why
+                let page = photo.prepared()
+                for (index, table) in (await InvoiceReader.tableGrids([page]).first ?? []).enumerated() {
+                    print("FAKE \(number) table \(index): " + table.map { $0.joined(separator: " | ") }.joined(separator: " // "))
+                    let r = TableEngine.read(table)
+                    print("FAKE \(number) table \(index) reading: " + (r.map { "verified \($0.verified)/\($0.lines.count) \($0.columns)" } ?? "none"))
+                }
+                if let picture = page.cgImage {
+                    let grid = TableEngine.grid(from: InvoiceReader.pieces(in: picture, words: [], correct: true))
+                    print("FAKE \(number) grid: " + grid.map { $0.joined(separator: " | ") }.joined(separator: " // "))
+                    let r = TableEngine.read(grid)
+                    print("FAKE \(number) grid reading: " + (r.map { "verified \($0.verified)/\($0.lines.count) \($0.columns)" } ?? "none"))
+                }
+            }
             print("FAKE \(number) [\(fake.summary)] lines \(right)/\(fake.lines.count) (read \(outcome.invoice.lines.count)) total \(totalRight ? "right" : "WRONG \(outcome.invoice.printedTotal.map { "\($0)" } ?? "none") vs \(fake.total)") sure-but-wrong \(sureButWrong)\(perfect ? " PERFECT" : "") :: " + read.joined(separator: " "))
         }
         func line(_ name: String, _ s: Score) -> String {
