@@ -56,6 +56,29 @@ final class InvoiceEngineImageTests: XCTestCase {
         await InvoiceReader.read(pages: [image], book: PriceBook([], shop: ""), knownSuppliers: [], doubleCheck: true, progress: { _ in })
     }
 
+    /// What each step saw (in the cloud log): Apple's text pieces, the rows and columns rebuilt from them, Apple's table
+    /// reader's tables, and what the engine made of each.
+    private func diagnose(_ name: String, _ image: UIImage) async {
+        guard let picture = image.prepared().cgImage else { return }
+        let pieces = InvoiceReader.pieces(in: picture, words: [], correct: true)
+        print("ENGINE \(name) pieces: " + pieces.prefix(60).map { "[\($0.text) x\(Int($0.x)) y\(Int($0.y)) w\(Int($0.width)) h\(Int($0.height))]" }.joined(separator: " "))
+        let grid = TableEngine.grid(from: pieces)
+        print("ENGINE \(name) grid: " + grid.map { $0.joined(separator: " | ") }.joined(separator: " // "))
+        if let reading = TableEngine.read(grid) {
+            print("ENGINE \(name) grid reading: verified \(reading.verified)/\(reading.lines.count) cols \(reading.columns) total \(reading.linesTotal) stated \(reading.statedTotal.map { "\($0)" } ?? "none")")
+        } else {
+            print("ENGINE \(name) grid reading: none")
+        }
+        let tables = await InvoiceReader.tableGrids([image.prepared()])
+        for (index, table) in (tables.first ?? []).enumerated() {
+            print("ENGINE \(name) table \(index): " + table.map { $0.joined(separator: " | ") }.joined(separator: " // "))
+            if let reading = TableEngine.read(table) {
+                print("ENGINE \(name) table \(index) reading: verified \(reading.verified)/\(reading.lines.count) cols \(reading.columns)")
+            }
+        }
+        if tables.first?.isEmpty ?? true { print("ENGINE \(name) tables: none") }
+    }
+
     private func report(_ name: String, _ outcome: ReadOutcome) {
         let lines = outcome.invoice.lines.map { "\($0.qty)×\($0.unit) \($0.desc)" }.joined(separator: " | ")
         print("ENGINE \(name): \(outcome.invoice.lines.count) lines, total \(outcome.invoice.printedTotal.map { "\($0)" } ?? "none"): \(lines)")
@@ -78,6 +101,7 @@ final class InvoiceEngineImageTests: XCTestCase {
         let image = draw(title: ["SAMPLE DRUG STORE", "Invoice 6259   2026-12-08"], header: header, rows: rows,
                          widths: [50, 330, 110, 150, 170, 80, 160, 140, 160, 200],
                          footer: ["325,464.00", "0.00", "17,760,756.55", "18,086,220.55"])
+        await diagnose("pharmacy", image)
         let outcome = await read(image)
         report("pharmacy", outcome)
         XCTAssertEqual(outcome.invoice.lines.count, 10)
@@ -96,6 +120,7 @@ final class InvoiceEngineImageTests: XCTestCase {
         ]
         let image = draw(title: ["SAMPLE FOODS LTD", "Invoice INV-20431"], header: header, rows: rows,
                          widths: [110, 470, 90, 170, 110, 170], footer: ["194.13"])
+        await diagnose("uk", image)
         let outcome = await read(image)
         report("uk", outcome)
         XCTAssertEqual(outcome.invoice.lines.count, 4)
