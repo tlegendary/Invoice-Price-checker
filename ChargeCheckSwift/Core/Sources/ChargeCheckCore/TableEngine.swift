@@ -75,14 +75,21 @@ public enum TableEngine {
             return nums * 10 >= filled.count * 7
         }
         guard numeric.count >= 2 else { return nil }
+        // a discount or VAT column can be mostly empty (the reader misses lone zeros): any column with a few numbers
+        let sparse = (0..<width).filter { c in
+            !numeric.contains(c) && data.contains { numbers[$0][c] != nil } && data.allSatisfy { r in grid[r][c].isEmpty || numbers[r][c] != nil }
+        }
 
         // 1. the columns that multiply out, in the most rows
         var best: (cols: TableColumns, matches: Int, score: Double)?
         func consider(_ cols: TableColumns) {
             var matches = 0
             for r in data {
-                guard let q = numbers[r][cols.qty], let p = numbers[r][cols.price], let t = numbers[r][cols.total], t != 0 else { continue }
-                if works(q: q, p: p, t: t, extra: cols.extra.flatMap { numbers[r][$0] }, formula: cols.formula) { matches += 1 }
+                guard let p = numbers[r][cols.price], let t = numbers[r][cols.total], t != 0 else { continue }
+                let extra = cols.extra.flatMap { numbers[r][$0] }
+                // the reader often misses a lone digit: a quantity worked out from total ÷ price, when it's a whole number
+                guard let q = numbers[r][cols.qty] ?? inferredQty(p: p, t: t, extra: extra, formula: cols.formula) else { continue }
+                if works(q: q, p: p, t: t, extra: extra, formula: cols.formula) { matches += 1 }
             }
             guard matches > 0, matches * 2 >= data.count else { return }
             var score = Double(matches) * 10
@@ -110,7 +117,7 @@ public enum TableEngine {
             for t in numeric {
                 for a in numeric where a != t {
                     for b in numeric where b != t && b != a {
-                        for e in numeric where e != t && e != a && e != b {
+                        for e in numeric + sparse where e != t && e != a && e != b {
                             for formula in [TableFormula.discountAmount, .discountPercent, .vatPercent] {
                                 consider(TableColumns(name: nil, qty: a, price: b, total: t, extra: e, bonus: nil, formula: formula))
                             }
@@ -138,8 +145,10 @@ public enum TableEngine {
             let row = grid[r]
             let name = cols.name.map { row[$0] } ?? row.enumerated().filter { !used.contains($0.offset) && numbers[r][$0.offset] == nil }
                 .map(\.element).filter { $0.contains(where: \.isLetter) }.joined(separator: " ")
-            let q = numbers[r][cols.qty], p = numbers[r][cols.price], t = numbers[r][cols.total]
-            let isData = data.contains(r)
+            let p = numbers[r][cols.price], t = numbers[r][cols.total]
+            let extraValue = cols.extra.flatMap { numbers[r][$0] }
+            let q = numbers[r][cols.qty] ?? p.flatMap { p in t.flatMap { inferredQty(p: p, t: $0, extra: extraValue, formula: cols.formula) } }
+            let isData = data.contains(r) || (q != nil && p != nil && t != nil)
             // a name that runs onto a second row: words only, right after a line
             if !isData, !lines.isEmpty, r <= lastData, !name.isEmpty, numbers[r].allSatisfy({ $0 == nil }),
                row.filter({ !$0.isEmpty }).count <= 2 {
@@ -158,7 +167,7 @@ public enum TableEngine {
                 case .plain, .vatPercent: break
                 case .discountAmount, .discountPercent: line.unit = Money.round2(t / q)   // what each one really cost
                 }
-                if cols.formula == .vatPercent, let extra { line.vat = extra }
+                if cols.formula == .vatPercent { line.vat = extra ?? 0 }
                 totals.append(t)
             } else {
                 // the printed numbers don't multiply out (a misread, or a missing number): never trusted as read
@@ -178,6 +187,22 @@ public enum TableEngine {
         return TableReading(lines: lines, columns: cols, verified: verified, linesTotal: linesTotal, statedTotal: stated, free: free)
     }
 
+    /// The quantity when its cell wasn't read: total ÷ price, only when that's a whole number (or a half).
+    static func inferredQty(p: Double, t: Double, extra: Double?, formula: TableFormula) -> Double? {
+        guard p > 0, t > 0 else { return nil }
+        let factor: Double
+        switch formula {
+        case .plain, .discountAmount: factor = 1
+        case .discountPercent: factor = 1 - (extra ?? 0) / 100
+        case .vatPercent: factor = 1 + (extra ?? 0) / 100
+        }
+        let base = formula == .discountAmount ? t + (extra ?? 0) : t
+        let q = base / (p * factor)
+        let halves = (q * 2).rounded() / 2
+        guard halves >= 0.5, halves <= 100_000, abs(q - halves) <= max(0.002, halves * 0.0005) else { return nil }
+        return halves
+    }
+
     /// qty × price = total, allowing the rounding printed invoices use (to the penny, or to whole units of the currency).
     static func works(q: Double, p: Double, t: Double, extra: Double?, formula: TableFormula) -> Bool {
         guard q > 0, p >= 0, abs(q) < 1_000_000 else { return false }
@@ -185,14 +210,18 @@ public enum TableEngine {
         switch formula {
         case .plain: expected = q * p
         // lines with no discount or 0% VAT (food) count too: the column is still that column
+        // an empty discount or VAT cell is none (the reader also misses a lone "0")
         case .discountAmount:
-            guard let extra, extra >= 0 else { return false }
+            let extra = extra ?? 0
+            guard extra >= 0 else { return false }
             expected = q * p - extra
         case .discountPercent:
-            guard let extra, extra >= 0, extra < 100 else { return false }
+            let extra = extra ?? 0
+            guard extra >= 0, extra < 100 else { return false }
             expected = q * p * (1 - extra / 100)
         case .vatPercent:
-            guard let extra, extra >= 0, extra <= 30 else { return false }
+            let extra = extra ?? 0
+            guard extra >= 0, extra <= 30 else { return false }
             expected = q * p * (1 + extra / 100)
         }
         // a quantity of 1 with price = total multiplies out for any two equal columns: only count it when they really match
@@ -222,6 +251,14 @@ public enum TableEngine {
         if let dot = lastDot, let comma = lastComma {
             // both: the later one is the decimal point
             plain = dot > comma ? s.replacingOccurrences(of: ",", with: "") : s.replacingOccurrences(of: ".", with: "").replacingOccurrences(of: ",", with: ".")
+        } else if lastComma == nil && s.filter({ $0 == "." }).count >= 2 && (s.split(separator: ".").last?.count ?? 0) <= 2 {
+            // 4.394.25: a comma read as a dot – the last one is the decimal point
+            let groups = s.split(separator: ".")
+            plain = groups.dropLast().joined() + "." + groups.last!
+        } else if lastDot == nil && s.filter({ $0 == "," }).count >= 2 && (s.split(separator: ",").last?.count ?? 0) <= 2 {
+            // 4,394,25: the same with commas
+            let groups = s.split(separator: ",")
+            plain = groups.dropLast().joined() + "." + groups.last!
         } else if let comma = lastComma {
             let after = s.distance(from: comma, to: s.endIndex) - 1
             let groups = s.split(separator: ",")
@@ -298,9 +335,10 @@ public enum TableEngine {
     /// The rows and columns of a page from the pieces of text Apple's reader found, for when its table reader isn't there
     /// (before iOS 26) or finds no table. Numbers in a piece become cells of their own; words stay together.
     public static func grid(from pieces: [TextPiece]) -> [[String]] {
-        struct Cell { var text: String; var left: Double; var right: Double; var y: Double; var h: Double }
+        struct Cell { var text: String; var left: Double; var right: Double; var y: Double; var h: Double; var split = false }
         var cells: [Cell] = []
         for piece in pieces where !piece.text.trimmingCharacters(in: .whitespaces).isEmpty {
+            let before = cells.count
             let text = piece.text
             let length = Double(max(1, text.count))
             let left = piece.x - piece.width / 2
@@ -334,6 +372,8 @@ public enum TableEngine {
                 }
             }
             if !words.isEmpty { place(words.joined(separator: " "), wordStart, wordEnd) }
+            // where a piece held several cells, their edges are only estimates
+            if cells.count - before > 1 { for index in before..<cells.count { cells[index].split = true } }
         }
         guard !cells.isEmpty else { return [] }
         let lineHeight = cells.map(\.h).sorted()[cells.count / 2]
@@ -361,24 +401,27 @@ public enum TableEngine {
             }
             return joined
         }
-        // columns: the bands where cells overlap down the page (numbers line up on the right, names on the left – both
-        // overlap), from the rows with several cells
-        var bands: [(left: Double, right: Double)] = []
-        for cell in rows.filter({ $0.count >= 3 }).flatMap({ $0 }).sorted(by: { $0.left < $1.left }) {
-            if let last = bands.indices.last, cell.left < bands[last].right {
-                bands[last].right = max(bands[last].right, cell.right)
+        // columns: split where the page is blank all the way down the table (between the cells the reader found on
+        // their own, whose edges are exact), so a wide name never runs columns together
+        let tableRows = rows.filter { $0.count >= 2 }
+        let measured = tableRows.flatMap { $0 }.filter { !$0.split }
+        var covered: [(left: Double, right: Double)] = []
+        for cell in (measured.isEmpty ? tableRows.flatMap { $0 } : measured).sorted(by: { $0.left < $1.left }) {
+            if let last = covered.indices.last, cell.left <= covered[last].right + lineHeight * 0.3 {
+                covered[last].right = max(covered[last].right, cell.right)
             } else {
-                bands.append((cell.left, cell.right))
+                covered.append((cell.left, cell.right))
             }
         }
+        let bands = covered
         guard !bands.isEmpty else { return rows.map { $0.sorted { $0.left < $1.left }.map(\.text) } }
         return rows.map { row in
             var out = Array(repeating: "", count: bands.count)
             for cell in row.sorted(by: { $0.left < $1.left }) {
-                let overlap = bands.map { min($0.right, cell.right) - max($0.left, cell.left) }
                 let mid = (cell.left + cell.right) / 2
-                let column = overlap.max()! > 0 ? overlap.firstIndex(of: overlap.max()!)!
-                    : bands.indices.min { abs((bands[$0].left + bands[$0].right) / 2 - mid) < abs((bands[$1].left + bands[$1].right) / 2 - mid) }!
+                // the column the cell's middle falls in, else the nearest
+                let column = bands.firstIndex { $0.left - 1 <= mid && mid <= $0.right + 1 }
+                    ?? bands.indices.min { abs((bands[$0].left + bands[$0].right) / 2 - mid) < abs((bands[$1].left + bands[$1].right) / 2 - mid) }!
                 out[column] = out[column].isEmpty ? cell.text : out[column] + " " + cell.text
             }
             return out

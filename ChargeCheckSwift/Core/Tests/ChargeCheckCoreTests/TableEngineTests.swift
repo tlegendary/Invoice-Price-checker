@@ -146,6 +146,33 @@ final class TableEngineTests: XCTestCase {
         XCTAssertTrue(reading.lines[0].raw.hasSuffix("500mg"))
     }
 
+    func testCellsTheReaderMissed() throws {
+        // what Apple's reader really gave for drawn invoices: a lone "5" and "1" missed, "4,394.25" read as "4.394.25"
+        var rows = pharmacy
+        rows[2][2] = ""
+        rows[4][3] = "4.394.25"
+        rows[1][0] = ""
+        let reading = try XCTUnwrap(TableEngine.read(rows))
+        XCTAssertEqual(reading.verified, 10)
+        XCTAssertEqual(reading.lines[1].qty, 5, "total ÷ price, a whole number")
+        XCTAssertEqual(reading.lines[3].unit, 4394.25)
+        XCTAssertTrue(reading.addsUp)
+        let uk = [
+            ["Code", "Description", "Qty", "Unit Price", "VAT %", "Amount"],
+            ["A102", "Chicken breast fillets 5kg", "4", "21.50", "", "86.00"],
+            ["B220", "Rapeseed oil 20L", "2", "32.99", "", "65.98"],
+            ["C310", "Paper napkins x500", "6", "3.25", "20", "23.40"],
+            ["D004", "Mayonnaise 10L", "", "18.75", "", "18.75"],
+        ]
+        let vat = try XCTUnwrap(TableEngine.read(uk, printedAmounts: [194.13]))
+        XCTAssertEqual(vat.columns.formula, .vatPercent)
+        XCTAssertEqual(vat.verified, 4)
+        XCTAssertEqual(vat.lines.map(\.qty), [4, 2, 6, 1])
+        XCTAssertTrue(vat.addsUp)
+        // a quantity that isn't a whole number from total ÷ price is never made up
+        XCTAssertNil(TableEngine.inferredQty(p: 3.0, t: 10.0, extra: nil, formula: .plain))
+    }
+
     func testNoTableNothingRead() {
         XCTAssertNil(TableEngine.read([["Thank you for your order"], ["See you soon"]]))
         XCTAssertNil(TableEngine.read([]))
@@ -161,6 +188,8 @@ final class TableEngineTests: XCTestCase {
         XCTAssertEqual(TableEngine.number("9,800.00 IQD"), 9800)
         XCTAssertEqual(TableEngine.number("£4.50"), 4.5)
         XCTAssertEqual(TableEngine.number("(12.00)"), -12)
+        XCTAssertEqual(TableEngine.number("4.394.25"), 4394.25, "a comma read as a dot")
+        XCTAssertEqual(TableEngine.number("4,394,25"), 4394.25)
         XCTAssertNil(TableEngine.number("2027-11-01"), "a date")
         XCTAssertNil(TableEngine.number("SX818"), "a batch code")
         XCTAssertNil(TableEngine.number("14TAB"))
