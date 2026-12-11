@@ -292,6 +292,7 @@ final class FakeInvoiceTests: XCTestCase {
             }
             let read = outcome.invoice.lines.map { "\(Self.format($0.qty, .plain, decimals: 2))×\(Self.format($0.unit, .plain))\($0.reads == 2 && $0.warn.isEmpty ? "" : "?")" }
             if !perfect {
+                print("FAKE \(number) decision: \(InvoiceReader.lastDecision)")
                 // what each step saw, to see why
                 let page = photo.prepared()
                 for (index, table) in (await InvoiceReader.tableGrids([page]).first ?? []).enumerated() {

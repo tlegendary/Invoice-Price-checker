@@ -86,9 +86,10 @@ public enum TableEngine {
             var matches = 0
             for r in data {
                 guard let p = numbers[r][cols.price], let t = numbers[r][cols.total], t != 0 else { continue }
-                let extra = cols.extra.flatMap { numbers[r][$0] }
+                var extra = cols.extra.flatMap { numbers[r][$0] }
                 // the reader often misses a lone digit: a quantity worked out from total ÷ price, when it's a whole number
                 guard let q = numbers[r][cols.qty] ?? inferredQty(p: p, t: t, extra: extra, formula: cols.formula) else { continue }
+                if extra == nil, cols.extra != nil { extra = inferredPercent(q: q, p: p, t: t, formula: cols.formula) }
                 if works(q: q, p: p, t: t, extra: extra, formula: cols.formula) { matches += 1 }
             }
             guard matches > 0, matches * 2 >= data.count else { return }
@@ -146,8 +147,9 @@ public enum TableEngine {
             let name = cols.name.map { row[$0] } ?? row.enumerated().filter { !used.contains($0.offset) && numbers[r][$0.offset] == nil }
                 .map(\.element).filter { $0.contains(where: \.isLetter) }.joined(separator: " ")
             let p = numbers[r][cols.price], t = numbers[r][cols.total]
-            let extraValue = cols.extra.flatMap { numbers[r][$0] }
+            var extraValue = cols.extra.flatMap { numbers[r][$0] }
             let q = numbers[r][cols.qty] ?? p.flatMap { p in t.flatMap { inferredQty(p: p, t: $0, extra: extraValue, formula: cols.formula) } }
+            if extraValue == nil, cols.extra != nil, let q, let p, let t { extraValue = inferredPercent(q: q, p: p, t: t, formula: cols.formula) }
             let isData = data.contains(r) || (q != nil && p != nil && t != nil)
             // a name that runs onto a second row: words only, right after a line
             if !isData, !lines.isEmpty, r <= lastData, !name.isEmpty, numbers[r].allSatisfy({ $0 == nil }),
@@ -157,7 +159,7 @@ public enum TableEngine {
                 continue
             }
             guard isData, name.contains(where: \.isLetter), !isTotalRow(name) else { continue }
-            let extra = cols.extra.flatMap { numbers[r][$0] }
+            let extra = extraValue
             // a table cell holds just the name: kept whole, strength and size included (PARADOL 125MG ≠ PARADOL 500MG)
             let desc = name.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ")
             var line = ParsedLine(qty: q ?? 1, desc: desc, raw: name, unit: p ?? 0)
@@ -186,6 +188,23 @@ public enum TableEngine {
         let below = grid.indices.filter { $0 > lastData }.flatMap { numbers[$0].compactMap { $0 } }
         let stated = (below + printedAmounts).first { abs($0 - linesTotal) <= max(0.011, abs(linesTotal) * 0.0005) }
         return TableReading(lines: lines, columns: cols, verified: verified, linesTotal: linesTotal, statedTotal: stated, free: free)
+    }
+
+    /// A discount or VAT % whose cell wasn't read: worked out from qty × price and the total, only when it's a round
+    /// rate (5%, 12.5%, 20%…). A misread total gives an odd rate, so it isn't trusted.
+    static func inferredPercent(q: Double, p: Double, t: Double, formula: TableFormula) -> Double? {
+        guard q > 0, p > 0, t > 0 else { return nil }
+        let ratio = t / (q * p)
+        let rate: Double
+        switch formula {
+        case .discountPercent: rate = (1 - ratio) * 100
+        case .vatPercent: rate = (ratio - 1) * 100
+        case .plain, .discountAmount: return nil
+        }
+        let halves = (rate * 2).rounded() / 2
+        let limit = formula == .vatPercent ? 30.0 : 60.0
+        guard halves > 0, halves <= limit, abs(rate - halves) <= max(0.05, 100 * 0.011 / max(t, 0.01)) else { return nil }
+        return halves
     }
 
     /// The quantity when its cell wasn't read: total ÷ price, only when that's a whole number (or a half).
@@ -404,10 +423,19 @@ public enum TableEngine {
         }
         // columns: split where the page is blank all the way down the table (between the cells the reader found on
         // their own, whose edges are exact), so a wide name never runs columns together
-        let tableRows = rows.filter { $0.count >= 2 }
-        let measured = tableRows.flatMap { $0 }.filter { !$0.split }
+        let numberRows = rows.filter { row in row.filter { number($0.text) != nil }.count >= 2 }
+        let tableRows = numberRows.isEmpty ? rows.filter { $0.count >= 2 } : numberRows
+        // cells split out of a joined piece have estimated edges: they count, but only around their middle
+        let spans = tableRows.flatMap { $0 }.map { cell -> Cell in
+            guard cell.split else { return cell }
+            var narrow = cell
+            let mid = (cell.left + cell.right) / 2, half = max(lineHeight * 0.3, (cell.right - cell.left) * 0.25)
+            narrow.left = mid - half
+            narrow.right = mid + half
+            return narrow
+        }
         var covered: [(left: Double, right: Double)] = []
-        for cell in (measured.isEmpty ? tableRows.flatMap { $0 } : measured).sorted(by: { $0.left < $1.left }) {
+        for cell in spans.sorted(by: { $0.left < $1.left }) {
             if let last = covered.indices.last, cell.left <= covered[last].right + lineHeight * 0.3 {
                 covered[last].right = max(covered[last].right, cell.right)
             } else {

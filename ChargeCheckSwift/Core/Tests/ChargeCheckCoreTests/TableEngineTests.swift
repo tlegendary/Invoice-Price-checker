@@ -174,6 +174,20 @@ final class TableEngineTests: XCTestCase {
         XCTAssertNil(TableEngine.inferredQty(p: 3.0, t: 10.0, extra: nil, formula: .plain))
     }
 
+    func testAMissedDiscountPercentIsWorkedOutOnlyWhenRound() throws {
+        let rows = [
+            ["Description", "Disc %", "Qty", "Unit Price", "Amount"],
+            ["Vitamin C 1000mg", "5", "33", "32.42", "1,016.37"],
+            ["Mayonnaise 10L", "15", "35", "20.76", "617.61"],
+            ["Sunflower oil 5L", "", "25", "37.31", "886.11"],
+        ]
+        let reading = try XCTUnwrap(TableEngine.read(rows))
+        XCTAssertEqual(reading.columns.formula, .discountPercent)
+        XCTAssertEqual(reading.verified, 3, "886.11 = 25 × 37.31 less 5%")
+        XCTAssertEqual(TableEngine.inferredPercent(q: 25, p: 37.31, t: 886.11, formula: .discountPercent), 5)
+        XCTAssertNil(TableEngine.inferredPercent(q: 25, p: 37.31, t: 871.4, formula: .discountPercent), "6.58%: a misread, not a rate")
+    }
+
     func testNoTableNothingRead() {
         XCTAssertNil(TableEngine.read([["Thank you for your order"], ["See you soon"]]))
         XCTAssertNil(TableEngine.read([]))

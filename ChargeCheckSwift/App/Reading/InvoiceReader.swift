@@ -197,6 +197,9 @@ enum InvoiceReader {
         return result
     }
 
+    /// What the last read decided (for the tests' log).
+    nonisolated(unsafe) static var lastDecision = ""
+
     struct EngineResult {
         var lines: [ParsedLine] = []
         var verified = 0
@@ -345,6 +348,9 @@ enum InvoiceReader {
         let amounts = TableEngine.amounts(in: first.text + "\n" + (second?.text ?? ""))
         let engineResult = Self.engine(candidates, printedAmounts: amounts, known: book.knownWords)
         let applied = apply(engineResult, to: merged)
+        Self.lastDecision = "candidates \(candidates.map(\.count)) engine " + (engineResult.map {
+            "verified \($0.verified)/\($0.lines.count) total \($0.total) stated \($0.stated.map { "\($0)" } ?? "none") addsUp \($0.addsUp)"
+        } ?? "none") + " usual \(merged.lines.count) lines used \(applied.used) turned \(wasTurned)"
         merged = applied.invoice
         if applied.used { passes = 2 }
         merged = plausibleTotal(merged, amounts: amounts)
