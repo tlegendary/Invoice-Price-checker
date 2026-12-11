@@ -44,6 +44,8 @@ jobs:
         env:
           RUN_STORE_TESTS: ${{ contains(github.event.head_commit.message, '[store]') }}
           RUN_LANG_SWEEP: ${{ contains(github.event.head_commit.message, '[langs]') }}
+          # [engine]: build, then only the invoice engine's picture tests (no screenshots): quick tries while tuning it
+          ENGINE_ONLY: ${{ contains(github.event.head_commit.message, '[engine]') }}
         run: |
           if [ ! -f ChargeCheckSwift/project.yml ]; then echo "No app project yet" | tee /tmp/app.log; exit 0; fi
           brew install xcodegen 2>&1 | tail -2
@@ -70,7 +72,7 @@ jobs:
           grep -E "error|warning: |BUILD|\*\*" /tmp/app-full.log | grep -v "appintents" | sort -u | cut -c1-400 | tee -a /tmp/app.log
           if [ $BUILD -ne 0 ]; then exit $BUILD; fi
           APP=build/Build/Products/Debug-iphonesimulator/ChargeCheck.app
-          if [ -d "$APP" ]; then
+          if [ -d "$APP" ] && [ "$ENGINE_ONLY" != "true" ]; then
             xcrun simctl uninstall "$UDID" $ID || true
             xcrun simctl install "$UDID" "$APP"
             # a backup file from the old app, to check that prices and reports carry over
@@ -152,6 +154,16 @@ jobs:
             cp "$DATA/Documents/Exports/"*.pdf /tmp/ 2>/dev/null || true
             ls /tmp/shot-*.png | tr '\n' ' ' | tee -a /tmp/app.log
             ls ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i chargecheck | tee -a /tmp/app.log || echo "No crash reports" | tee -a /tmp/app.log
+          fi
+          # The invoice engine on drawn invoices, read by Apple's real text and table readers on the simulator
+          if [ -d "$APP" ]; then
+            set +e
+            xcodebuild test-without-building -project ChargeCheck.xcodeproj -scheme ChargeCheck -destination "platform=iOS Simulator,id=$UDID" \
+              -derivedDataPath build -only-testing:ChargeCheckTests/InvoiceEngineImageTests > /tmp/engine.log 2>&1
+            ENGINE=$?
+            set -e
+            grep -E "ENGINE |Test Case|XCTAssert|error:|Executed" /tmp/engine.log | sort -u | cut -c1-600 | tee -a /tmp/app.log
+            if [ $ENGINE -ne 0 ]; then cp /tmp/engine.log /tmp/app-full.log; exit $ENGINE; fi
           fi
           # The purchase tests buy every product against Apple's StoreKit test server. They are slow,
           # so they only run when the commit message contains [store].
