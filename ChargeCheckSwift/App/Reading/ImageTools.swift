@@ -2,6 +2,7 @@ import UIKit
 import CoreImage
 import CoreImage.CIFilterBuiltins
 import PDFKit
+import Vision
 
 extension UIImage {
     /// Upright copy, no larger than `maxSide` on its long edge. `quarterTurns` rotates it clockwise.
@@ -23,6 +24,33 @@ extension UIImage {
             cg.rotate(by: CGFloat(turns) * .pi / 2)
             draw(in: CGRect(x: -base.width / 2, y: -base.height / 2, width: base.width, height: base.height))
         }
+    }
+
+    /// A photo of a page taken at an angle (held in the hand, on a counter), flattened: Apple's page detector finds the
+    /// page's four corners and the page is straightened to a rectangle, so its rows run level and its columns
+    /// straight. Scans from the document camera are already flat and come back as they were.
+    func flattened() -> UIImage {
+        guard let cg = cgImage else { return self }
+        let request = VNDetectDocumentSegmentationRequest()
+        let handler = VNImageRequestHandler(cgImage: cg, orientation: .up)
+        guard (try? handler.perform([request])) != nil, let page = request.results?.first, page.confidence >= 0.5 else { return self }
+        let corners = [page.topLeft, page.topRight, page.bottomRight, page.bottomLeft]
+        // the page already fills the photo: nothing to straighten
+        if corners.allSatisfy({ min($0.x, 1 - $0.x) < 0.03 && min($0.y, 1 - $0.y) < 0.03 }) { return self }
+        // a page that's too small a part of the photo is more likely a mistake than the invoice
+        let area = abs((page.topRight.x - page.topLeft.x) * (page.topLeft.y - page.bottomLeft.y))
+        guard area >= 0.25 else { return self }
+        let width = CGFloat(cg.width), height = CGFloat(cg.height)
+        func point(_ p: CGPoint) -> CIVector { CIVector(x: p.x * width, y: p.y * height) }   // both measured from the bottom left
+        let filter = CIFilter.perspectiveCorrection()
+        filter.inputImage = CIImage(cgImage: cg)
+        filter.topLeft = point(page.topLeft).cgPointValue
+        filter.topRight = point(page.topRight).cgPointValue
+        filter.bottomRight = point(page.bottomRight).cgPointValue
+        filter.bottomLeft = point(page.bottomLeft).cgPointValue
+        guard let output = filter.outputImage, output.extent.width > 200, output.extent.height > 200,
+              let flat = CIContext().createCGImage(output, from: output.extent) else { return self }
+        return UIImage(cgImage: flat)
     }
 
     /// A black-and-white, higher-contrast copy: a different view of the same photo for the double check.

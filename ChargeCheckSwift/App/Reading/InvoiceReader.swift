@@ -317,7 +317,8 @@ enum InvoiceReader {
                 return ReadOutcome(invoice: invoice, passes: 2, rawText: text)
             }
         }
-        var prepared = pages.map { $0.prepared() }
+        // a photo of the page at an angle is flattened first (gallery photos aren't, unlike document-camera scans)
+        var prepared = pages.map { $0.prepared().flattened() }
         let words = helpWords(book.items)
         progress(doubleCheck ? String(localized: "Reading invoice (1 of 2)…") : String(localized: "Reading invoice…"))
         // speed: the double-check read starts at the same time as the first read, instead of after it
