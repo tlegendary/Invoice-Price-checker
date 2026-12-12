@@ -36,6 +36,9 @@
         }
       }
     },
+    "%" : {
+
+    },
     "%.0f%% food cost" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -71,6 +74,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@ (%@%%)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@%%)"
           }
         }
       }
@@ -221,7 +234,6 @@
       }
     },
     "%@ a month" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -250,7 +262,6 @@
       }
     },
     "%@ a month · Save %lld%%" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -975,7 +986,6 @@
       }
     },
     "%@ per month. Payment is charged to your Apple ID when you confirm." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -1004,7 +1014,6 @@
       }
     },
     "%@ per year. Payment is charged to your Apple ID when you confirm." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -1408,6 +1417,16 @@
         }
       }
     },
+    "%@ × %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ × %2$@"
+          }
+        }
+      }
+    },
     "%@ → %@" : {
       "localizations" : {
         "ar" : {
@@ -1562,7 +1581,6 @@
       }
     },
     "%@. Automatic follows your iPhone's light or dark setting." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -1589,6 +1607,9 @@
           }
         }
       }
+    },
+    "%lf" : {
+
     },
     "%lld" : {
       "shouldTranslate" : false
@@ -1737,7 +1758,6 @@
       }
     },
     "%lld days" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -2223,7 +2243,6 @@
       }
     },
     "%lld invoices with a problem" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -2396,7 +2415,6 @@
       }
     },
     "%lld lines" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -2626,7 +2644,6 @@
       }
     },
     "%lld older invoices" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -2885,7 +2902,6 @@
       }
     },
     "%lld prices and %lld reports. This replaces the prices and reports on this phone." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -3091,7 +3107,6 @@
       }
     },
     "%lld scans" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -3320,6 +3335,9 @@
         }
       }
     },
+    "%lld%%" : {
+
+    },
     "(%@ before VAT)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3413,6 +3431,9 @@
     "+%@%%" : {
       "shouldTranslate" : false
     },
+    "+0.00" : {
+
+    },
     ", agreed {1}" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3443,6 +3464,18 @@
       }
     },
     "0" : {
+      "shouldTranslate" : false
+    },
+    "0%" : {
+      "shouldTranslate" : false
+    },
+    "0.00" : {
+      "shouldTranslate" : false
+    },
+    "0.000" : {
+
+    },
+    "1" : {
       "shouldTranslate" : false
     },
     "1 budget nearly used this month" : {
@@ -3989,7 +4022,6 @@
       }
     },
     "1 invoice with a problem" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4104,7 +4136,6 @@
       }
     },
     "1 line" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4133,7 +4164,6 @@
       }
     },
     "1 older invoice" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4534,6 +4564,9 @@
         }
       }
     },
+    "10%" : {
+
+    },
     "100 points are worth" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4562,6 +4595,15 @@
           }
         }
       }
+    },
+    "12.5%" : {
+
+    },
+    "15%" : {
+
+    },
+    "20%" : {
+      "shouldTranslate" : false
     },
     "21 per sheet (3 × 7)" : {
       "extractionState" : "manual",
@@ -4621,6 +4663,9 @@
         }
       }
     },
+    "25" : {
+
+    },
     "30 days" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4649,6 +4694,9 @@
           }
         }
       }
+    },
+    "31/12/2026" : {
+
     },
     "310" : {
 
@@ -4681,6 +4729,12 @@
           }
         }
       }
+    },
+    "5%" : {
+      "shouldTranslate" : false
+    },
+    "58 mm" : {
+
     },
     "65 per sheet (5 × 13)" : {
       "extractionState" : "manual",
@@ -4741,7 +4795,6 @@
       }
     },
     "7-day free trial, then %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4770,7 +4823,6 @@
       }
     },
     "7-day free trial, then %@ per month. Payment is charged to your Apple ID when you confirm (after the free trial ends)." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4799,7 +4851,6 @@
       }
     },
     "7-day free trial, then %@ per year. Payment is charged to your Apple ID when you confirm (after the free trial ends)." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4826,6 +4877,9 @@
           }
         }
       }
+    },
+    "80 mm" : {
+
     },
     "90 days" : {
       "extractionState" : "manual",
@@ -4855,6 +4909,9 @@
           }
         }
       }
+    },
+    "9100" : {
+
     },
     "A Square account and a Square reader." : {
       "extractionState" : "manual",
@@ -4944,7 +5001,6 @@
       }
     },
     "A backup holds your prices, reports and settings. One is kept automatically in the Files app › On My iPhone › ChargeCheck, with a copy for each of the last 14 days." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -5460,8 +5516,10 @@
         }
       }
     },
+    "Aa" : {
+
+    },
     "About" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -5548,7 +5606,6 @@
       }
     },
     "Account" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -5692,7 +5749,6 @@
       }
     },
     "Ad privacy choices" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -5749,7 +5805,6 @@
       }
     },
     "Add %lld" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -5807,7 +5862,6 @@
       }
     },
     "Add %lld new items to my price list" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -5865,7 +5919,6 @@
       }
     },
     "Add 1 new item to my price list" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -6068,7 +6121,6 @@
       }
     },
     "Add a line" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -6357,7 +6409,6 @@
       }
     },
     "Add a shop, e.g. High Street" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -6763,7 +6814,6 @@
       }
     },
     "Add the lines by hand with “Add a line”." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -7284,7 +7334,6 @@
       }
     },
     "Adds up to the total printed on the invoice" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -7313,7 +7362,6 @@
       }
     },
     "Ads" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -7458,7 +7506,6 @@
       }
     },
     "All" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -7801,7 +7848,6 @@
       }
     },
     "Also check with Apple Intelligence" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -7886,7 +7932,6 @@
       }
     },
     "Also save invoice copies there" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -8146,7 +8191,6 @@
       }
     },
     "An invoice is saved to Reports by itself once every line is checked." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -8436,7 +8480,6 @@
       }
     },
     "Any pack also unlocks, for good: your full invoice history, PDFs and exports for your accountant, credit request PDFs, and the delivery and statement checks." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -8493,8 +8536,13 @@
         }
       }
     },
+    "Anything turned off needs a manager's or the owner's PIN at the till. Managers and the owner can do everything, and only they can change the till settings." : {
+
+    },
+    "App Store" : {
+      "shouldTranslate" : false
+    },
     "App Store error: %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -8523,7 +8571,6 @@
       }
     },
     "App language" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -8552,7 +8599,6 @@
       }
     },
     "Appearance" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -8609,7 +8655,6 @@
       }
     },
     "Apple Intelligence check and a monthly summary in plain words" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -8666,7 +8711,6 @@
       }
     },
     "Apple Intelligence is still downloading. It will be used once it's ready." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -8724,7 +8768,6 @@
       }
     },
     "Apple Intelligence isn't available right now." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -9100,7 +9143,6 @@
       }
     },
     "Asks for Face ID, Touch ID or your passcode each time ChargeCheck opens, so staff or family using this phone can't see your prices and payments." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -9245,7 +9287,6 @@
       }
     },
     "Automatic" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -9274,7 +9315,6 @@
       }
     },
     "Automatic backup" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -9332,7 +9372,6 @@
       }
     },
     "Average invoice" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -9359,6 +9398,9 @@
           }
         }
       }
+    },
+    "B" : {
+
     },
     "Back" : {
       "extractionState" : "manual",
@@ -9476,7 +9518,6 @@
       }
     },
     "Backup restored, with %lld unused scans." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -9505,7 +9546,6 @@
       }
     },
     "Backup restored." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -9534,7 +9574,6 @@
       }
     },
     "Backups will now also be saved in %@." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -10488,7 +10527,6 @@
       }
     },
     "Bought this month" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -10748,7 +10786,6 @@
       }
     },
     "Buy scans or go unlimited – no ads" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -11876,7 +11913,6 @@
       }
     },
     "Change folder" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -12315,7 +12351,6 @@
       }
     },
     "ChargeCheck pays for itself by finding money you would otherwise lose." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -12546,7 +12581,6 @@
       }
     },
     "Charged the agreed price" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -12661,7 +12695,6 @@
       }
     },
     "Cheapest for items you also buy elsewhere" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -12748,7 +12781,6 @@
       }
     },
     "Check an invoice" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -12922,7 +12954,6 @@
       }
     },
     "Check this line" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -12951,7 +12982,6 @@
       }
     },
     "Check this match" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -13037,7 +13067,6 @@
       }
     },
     "Checking" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -13095,7 +13124,6 @@
       }
     },
     "Checking with Apple Intelligence…" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -13124,7 +13152,6 @@
       }
     },
     "Checking…" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -13325,7 +13352,6 @@
       }
     },
     "Choose an iCloud Drive folder" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -13526,7 +13552,6 @@
       }
     },
     "Choose the language your supplier invoices are written in. To change the language of the app itself, tap App language and choose Language." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -13989,7 +14014,6 @@
       }
     },
     "Close" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -14249,7 +14273,6 @@
       }
     },
     "Comes with any scan pack, and with Pro." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -14451,7 +14474,6 @@
       }
     },
     "Copies of the original photo or PDF are kept in the Files app › ChargeCheck › Invoices, by month. The reminder arrives on the 1st of each month to send last month's report to your accountant." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -15684,7 +15706,6 @@
       }
     },
     "Credits" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -15856,7 +15877,6 @@
       }
     },
     "Credits still owed" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -15943,7 +15963,6 @@
       }
     },
     "Currency" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -16204,7 +16223,6 @@
       }
     },
     "Dark" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -16832,7 +16850,6 @@
       }
     },
     "Delete this line" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -17006,7 +17023,6 @@
       }
     },
     "Deleted invoices, payments and prices can be brought back for 30 days." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -17093,7 +17109,6 @@
       }
     },
     "Delivered in full" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -17526,7 +17541,6 @@
       }
     },
     "Don't keep copies" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -17641,7 +17655,6 @@
       }
     },
     "Double-checking (2 of 2)…" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -17901,7 +17914,6 @@
       }
     },
     "Each invoice is due this many days after its date. Overdue invoices and what you need to pay this week show on Home. A supplier who invoices in another currency is added up separately, never mixed with your own currency." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -18534,7 +18546,6 @@
       }
     },
     "Every line double-checked." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -18708,7 +18719,6 @@
       }
     },
     "Everything in the scan packs too" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -18737,7 +18747,6 @@
       }
     },
     "Everything is already in the right place." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -19488,7 +19497,6 @@
       }
     },
     "Finding the invoice number and date with Apple Intelligence…" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -19517,7 +19525,6 @@
       }
     },
     "Finding the invoice number and date…" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -19604,7 +19611,6 @@
       }
     },
     "Folder" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -19981,7 +19987,6 @@
       }
     },
     "Found %lld items" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -20038,7 +20043,6 @@
       }
     },
     "Free" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -20124,7 +20128,6 @@
       }
     },
     "Free version (1 ad per scan)" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -20326,7 +20329,6 @@
       }
     },
     "Get ChargeCheck Pro" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -20818,7 +20820,6 @@
       }
     },
     "Go unlimited or buy scans" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -21049,7 +21050,6 @@
       }
     },
     "Help" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -21078,7 +21078,6 @@
       }
     },
     "Help: %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -21220,7 +21219,6 @@
       }
     },
     "How invoices are read" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -21710,7 +21708,6 @@
       }
     },
     "I've checked this line" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -21768,7 +21765,6 @@
       }
     },
     "I've checked – it's fine" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -21942,7 +21938,6 @@
       }
     },
     "Ignore differences up to" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -22203,7 +22198,6 @@
       }
     },
     "In your price list" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -22489,7 +22483,6 @@
       }
     },
     "Invoice copies" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -22603,7 +22596,6 @@
       }
     },
     "Invoice removed" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -23002,7 +22994,6 @@
       }
     },
     "Invoices and reports" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -23031,7 +23022,6 @@
       }
     },
     "Invoices are in" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -23204,7 +23194,6 @@
       }
     },
     "Invoices in" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -23431,7 +23420,6 @@
       }
     },
     "It stays in Reports." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -23575,7 +23563,6 @@
       }
     },
     "Item name" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -23805,7 +23792,6 @@
       }
     },
     "Keep + ask where else" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -24035,7 +24021,6 @@
       }
     },
     "Keep on this phone" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -24266,7 +24251,6 @@
       }
     },
     "Language and money" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -24584,7 +24568,6 @@
       }
     },
     "Last saved there" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -24902,7 +24885,6 @@
       }
     },
     "Learn the names suppliers use" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -25163,7 +25145,6 @@
       }
     },
     "Light" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -25249,7 +25230,6 @@
       }
     },
     "Loading the ad…" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -25278,7 +25258,6 @@
       }
     },
     "Lock with Face ID or passcode" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -25307,7 +25286,6 @@
       }
     },
     "Look" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -25394,7 +25372,6 @@
       }
     },
     "Looks at every item." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -25653,7 +25630,6 @@
       }
     },
     "Make a supplier report (PDF)" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -25798,7 +25774,6 @@
       }
     },
     "Manage or cancel subscription" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -26401,7 +26376,6 @@
       }
     },
     "Missing or returned" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -26430,7 +26404,6 @@
       }
     },
     "Missing or returned items are taken off what you pay." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -26602,7 +26575,6 @@
       }
     },
     "Money leaks: price rises, missing credits and what you've saved" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -26746,7 +26718,6 @@
       }
     },
     "Monthly" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -26775,7 +26746,6 @@
       }
     },
     "Monthly reminder" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -26919,7 +26889,6 @@
       }
     },
     "Move" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -26948,7 +26917,6 @@
       }
     },
     "Move %lld" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -27381,7 +27349,6 @@
       }
     },
     "Needs %lld checked invoices" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -27438,7 +27405,6 @@
       }
     },
     "Needs iOS 26 or newer." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -27467,7 +27433,6 @@
       }
     },
     "Net" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -27815,7 +27780,6 @@
       }
     },
     "New items are added at the price on this invoice, so you'll be told if it goes up next time." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -27844,7 +27808,6 @@
       }
     },
     "New line" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -28076,7 +28039,6 @@
       }
     },
     "No active subscription was found for this Apple ID." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -28105,7 +28067,6 @@
       }
     },
     "No ad is available right now, so no scan was added. Check your connection and try again." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -28479,7 +28440,6 @@
       }
     },
     "No due date" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -28652,7 +28612,6 @@
       }
     },
     "No invoices" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -28853,7 +28812,6 @@
       }
     },
     "No lines with an item name and a price. Put one item per line with the price at the end." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -29460,7 +29418,6 @@
       }
     },
     "No score yet" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -30039,7 +29996,6 @@
       }
     },
     "Not in my price list" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -30155,7 +30111,6 @@
       }
     },
     "Not loaded yet" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -30674,7 +30629,6 @@
       }
     },
     "Nothing found" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -30730,6 +30684,9 @@
           }
         }
       }
+    },
+    "Nothing is locked until one person is a manager or the owner (Till settings › People)." : {
+
     },
     "Nothing is saved until you choose. A second bill stays under Home › Needs attention until it's paid or sorted out with the supplier." : {
       "extractionState" : "manual",
@@ -30961,7 +30918,6 @@
       }
     },
     "Nothing to sort. Every item already has a category." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -30990,7 +30946,6 @@
       }
     },
     "Nothing was charged above your agreed prices." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -31048,7 +31003,6 @@
       }
     },
     "Notifications are turned off for ChargeCheck. Turn them on in the Settings app to get the reminder." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -31106,7 +31060,6 @@
       }
     },
     "Number" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -31423,7 +31376,6 @@
       }
     },
     "On delivery" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -31539,7 +31491,6 @@
       }
     },
     "On the invoice" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -31625,7 +31576,6 @@
       }
     },
     "Once (faster)" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -31682,7 +31632,6 @@
       }
     },
     "One item per line with its price at the end, for example: Chicken wings 10kg %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -31826,7 +31775,6 @@
       }
     },
     "One shop" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -32057,7 +32005,6 @@
       }
     },
     "Only found on the second read – make sure it's really on the invoice." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -32115,7 +32062,6 @@
       }
     },
     "Only needed if you have more than one shop. Each invoice is filed under a shop, and Reports can show each shop on its own. Your prices are shared by all shops." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -32692,7 +32638,6 @@
       }
     },
     "Opens ChargeCheck with the camera, ready to scan a supplier invoice." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -32808,7 +32753,6 @@
       }
     },
     "Or buy scans – no subscription, no ads" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -33586,7 +33530,6 @@
       }
     },
     "Overcharged %@ so far. Tap the orange lines to confirm them." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -34885,7 +34828,6 @@
       }
     },
     "Part of ChargeCheck Pro." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -35000,7 +34942,6 @@
       }
     },
     "Paste from clipboard" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -35260,7 +35201,6 @@
       }
     },
     "Pay within" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -35404,7 +35344,6 @@
       }
     },
     "Payment due dates, pay runs and a weekly reminder" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -36006,7 +35945,6 @@
       }
     },
     "Pick the matching item." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -36035,7 +35973,6 @@
       }
     },
     "Pick the matching item. The app remembers how this supplier writes it." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -36122,7 +36059,6 @@
       }
     },
     "Plan" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -36180,7 +36116,6 @@
       }
     },
     "Plus %@ VAT on top. Every line double-checked." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -36383,7 +36318,6 @@
       }
     },
     "Possibly %@ more on unsure matches. It only counts once you confirm the item." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -36784,7 +36718,6 @@
       }
     },
     "Price list" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -36813,7 +36746,6 @@
       }
     },
     "Price list as a PDF" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -37186,7 +37118,6 @@
       }
     },
     "Price-rise alerts and cheaper suppliers for the same item" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -37388,7 +37319,6 @@
       }
     },
     "Prices that stayed the same (90 days)" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -37475,7 +37405,6 @@
       }
     },
     "Prices, deliveries and invoice accuracy" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -37736,7 +37665,6 @@
       }
     },
     "Privacy Policy" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -37909,7 +37837,6 @@
       }
     },
     "Problems" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -37967,7 +37894,6 @@
       }
     },
     "Profile" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -38344,7 +38270,6 @@
       }
     },
     "Quantity" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -38460,7 +38385,6 @@
       }
     },
     "Re-check items that already have a category" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -38489,7 +38413,6 @@
       }
     },
     "Read each photo" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -38546,7 +38469,6 @@
       }
     },
     "Reading invoice (1 of 2)…" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -38575,7 +38497,6 @@
       }
     },
     "Reading invoice…" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -39211,7 +39132,6 @@
       }
     },
     "Records" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -39849,7 +39769,6 @@
       }
     },
     "Remove" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -40023,7 +39942,6 @@
       }
     },
     "Remove this invoice from the list" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -40139,7 +40057,6 @@
       }
     },
     "Rename" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -40168,7 +40085,6 @@
       }
     },
     "Rename shop" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -40226,7 +40142,6 @@
       }
     },
     "Replace what's on this phone" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -40368,7 +40283,6 @@
       }
     },
     "Restore backup" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -40397,7 +40311,6 @@
       }
     },
     "Restore purchases" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -40426,7 +40339,6 @@
       }
     },
     "Restore this backup?" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -41092,7 +41004,6 @@
       }
     },
     "Sample invoice with example prices. Nothing here is saved." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -41178,7 +41089,6 @@
       }
     },
     "Save backup file" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -41264,7 +41174,6 @@
       }
     },
     "Save or send the price list" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -41293,7 +41202,6 @@
       }
     },
     "Save or send the supplier report" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -41350,7 +41258,6 @@
       }
     },
     "Save to Reports anyway" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -41437,7 +41344,6 @@
       }
     },
     "Saved in Reports" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -41754,7 +41660,6 @@
       }
     },
     "Scan packs" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -41783,7 +41688,6 @@
       }
     },
     "Scan packs (pack features unlocked)" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -41870,7 +41774,6 @@
       }
     },
     "Scans left" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -41928,7 +41831,6 @@
       }
     },
     "Score %lld out of 100" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -42013,7 +41915,6 @@
       }
     },
     "Search your price list" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -42187,7 +42088,6 @@
       }
     },
     "See the cheaper item" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -43256,7 +43156,6 @@
       }
     },
     "Settings" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -43632,7 +43531,6 @@
       }
     },
     "Shop" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -43661,7 +43559,6 @@
       }
     },
     "Shop name" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -43891,7 +43788,6 @@
       }
     },
     "Show my whole price list" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -44672,7 +44568,6 @@
       }
     },
     "Sorts items that are in “Other” or have no category. It learns from the items you've already sorted." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -45509,7 +45404,6 @@
       }
     },
     "Start free trial" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -46146,7 +46040,6 @@
       }
     },
     "Stop saving there" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -46233,7 +46126,6 @@
       }
     },
     "Subscribe" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -46406,7 +46298,6 @@
       }
     },
     "Supplier (optional)" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -46522,7 +46413,6 @@
       }
     },
     "Supplier profile and score" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -46665,7 +46555,6 @@
       }
     },
     "Supplier score" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -46722,7 +46611,6 @@
       }
     },
     "Supplier scores, profiles and supplier reports" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -46779,7 +46667,6 @@
       }
     },
     "Supplier, number, item or amount" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -46866,7 +46753,6 @@
       }
     },
     "Suppliers often call the same item different names. When a fully checked invoice shows a new name for an item the app is sure about, the name is added to that item, so it is recognised straight away next time. See or remove the names under each item in Prices." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -46953,7 +46839,6 @@
       }
     },
     "Support" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -47735,7 +47620,6 @@
       }
     },
     "Tap the orange lines to confirm them." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -47822,7 +47706,6 @@
       }
     },
     "Terms of Use" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -47851,7 +47734,6 @@
       }
     },
     "Test mode is on: test ads are shown and nothing here is sent for review like this." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -47880,7 +47762,6 @@
       }
     },
     "Test mode · %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -48170,7 +48051,6 @@
       }
     },
     "That folder couldn't be used. Please choose another one." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -48256,7 +48136,6 @@
       }
     },
     "That isn't a ChargeCheck backup file." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -48517,7 +48396,6 @@
       }
     },
     "The App Store couldn't verify this purchase." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -48604,7 +48482,6 @@
       }
     },
     "The ad was closed before the end, so no scan was added." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -48633,7 +48510,6 @@
       }
     },
     "The backup couldn't be made. Please try again." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -48691,7 +48567,6 @@
       }
     },
     "The backup couldn't be saved. Please try again." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -48922,7 +48797,6 @@
       }
     },
     "The free version gives you one scan for each ad you watch to the end." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -48951,7 +48825,6 @@
       }
     },
     "The free version lists the last 30 days. Your balances still count every invoice." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -49124,7 +48997,6 @@
       }
     },
     "The lines add up to %@ but the invoice says %@. A line may be missing or misread." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -49383,7 +49255,6 @@
       }
     },
     "The plans couldn't be loaded from the App Store. Check your internet connection and try again." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -49528,7 +49399,6 @@
       }
     },
     "The purchase didn't finish." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -49557,7 +49427,6 @@
       }
     },
     "The purchase didn't go through. %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -49672,7 +49541,6 @@
       }
     },
     "The second read gave %@ × %@." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -50336,7 +50204,6 @@
       }
     },
     "They stay in More › Recently deleted for 30 days, so you can bring them back. Deleting the payments too starts this supplier's balance from zero." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -50654,7 +50521,6 @@
       }
     },
     "This iPhone doesn't support Apple Intelligence (it needs an iPhone 15 Pro or newer)." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -50833,7 +50699,6 @@
       }
     },
     "This is a different item" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -52305,7 +52170,6 @@
       }
     },
     "Totals" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -52595,7 +52459,6 @@
       }
     },
     "Try Pro free for 7 days" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -52652,7 +52515,6 @@
       }
     },
     "Try again" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -52710,7 +52572,6 @@
       }
     },
     "Trying the photo another way round…" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -52826,7 +52687,6 @@
       }
     },
     "Turn on Apple Intelligence in the Settings app to use this." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -52971,7 +52831,6 @@
       }
     },
     "Twice (double-checked)" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -53000,7 +52859,6 @@
       }
     },
     "Twice is safest: the photo is read two different ways and the app points out any line where the two reads differ. Once is about twice as fast.\n\nApple Intelligence fixes misread names and picks the right item from your list, on your iPhone and offline. It never changes a quantity or a price. It makes a scan slower." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -53288,7 +53146,6 @@
       }
     },
     "Unit price %@" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -53375,7 +53232,6 @@
       }
     },
     "Unlimited scans, no ads" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -53404,7 +53260,6 @@
       }
     },
     "Unlimited – monthly" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -53433,7 +53288,6 @@
       }
     },
     "Unlimited – yearly" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -53605,7 +53459,6 @@
       }
     },
     "Untick anything you don't want moved" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -54069,7 +53922,6 @@
       }
     },
     "Use the free version (1 ad per scan)" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -54560,7 +54412,6 @@
       }
     },
     "Version" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -54940,7 +54791,6 @@
 
     },
     "Watch a short ad to scan 1 invoice" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -54969,7 +54819,6 @@
       }
     },
     "Watch an ad" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -55980,7 +55829,6 @@
       }
     },
     "Who are these prices from?" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -56500,7 +56348,6 @@
       }
     },
     "Yearly" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -56702,7 +56549,6 @@
       }
     },
     "You can bring it back from More › Recently deleted for 30 days." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -57105,7 +56951,6 @@
       }
     },
     "You paid %@ less than your agreed prices." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -57192,7 +57037,6 @@
       }
     },
     "You should pay" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -57539,7 +57383,6 @@
       }
     },
     "Your business" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -57597,7 +57440,6 @@
       }
     },
     "Your data" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -57771,7 +57613,6 @@
       }
     },
     "Your list" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -57915,7 +57756,6 @@
       }
     },
     "Your plan" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -58115,7 +57955,6 @@
       }
     },
     "Your purchase is waiting for approval. It will be added as soon as it's approved." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -58144,7 +57983,6 @@
       }
     },
     "Your purchase is waiting for approval. The scans will be added as soon as it's approved." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -58345,7 +58183,6 @@
       }
     },
     "Your shops" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -58403,7 +58240,6 @@
       }
     },
     "Your subscription is active." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -58432,7 +58268,6 @@
       }
     },
     "Your subscription renews automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel any time in your App Store account settings." : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -58517,6 +58352,9 @@
           }
         }
       }
+    },
+    "Z%lld" : {
+
     },
     "and %lld more" : {
       "extractionState" : "manual",
@@ -58749,7 +58587,6 @@
       }
     },
     "dd/mm/yyyy" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -59103,7 +58940,6 @@
       }
     },
     "iCloud backup" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -59621,7 +59457,6 @@
       }
     },
     "not yet" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -59679,7 +59514,6 @@
       }
     },
     "off" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -59966,7 +59800,6 @@
       }
     },
     "page %lld" : {
-      "extractionState" : "stale",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -60916,7 +60749,16 @@
         }
       }
     },
+    "·" : {
+      "shouldTranslate" : false
+    },
+    "–" : {
+      "shouldTranslate" : false
+    },
     "—" : {
+
+    },
+    "−%@" : {
 
     },
     "≈ %@ a year" : {
