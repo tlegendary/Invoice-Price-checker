@@ -265,3 +265,12 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏸ needs Ramyar's de
   Tests: TableEngineTests (unit) + InvoiceEngineImageTests (drawn invoices read by Apple's real reader on the
   simulator: a 10-column pharmacy invoice with balances, a UK VAT invoice, reordered columns without lines).
   Not yet: real phone photos (Ramyar to try), Apple Intelligence reading the photo itself (iOS 27) as a last resort.
+- 12 Dec — Invoices it has never seen (Ramyar: "generate some fake invoices and test it"): `FakeInvoiceTests` makes
+  150 random invoices (en/ar/ckb/de/fr; random column order and extra columns; VAT, discount amount/% ; 1,234.56 /
+  1.234,56 / dinars / Arabic digits; right-to-left; ruled or not; tilted ±1.5°, blurred, JPEG), reads them with Apple's
+  real readers on the simulator and scores them. 1–90 were used to tune; 91–150 were fresh. Result: 143/150 perfect,
+  1,033/1,055 lines (97%), totals 146/150, lines shown as right but wrong: 0 (the test fails if that's ever above 0).
+  Fresh 91–150: 56/60 perfect, 97% of lines. en/de/fr 100%, ckb 99%, ar 89% (Arabic-digit prices misread by OCR:
+  flagged). Fixes from it: missed round discount/VAT %, discount never taken for the total, Arabic ٬/٫ mix-ups, tilted
+  wide tables straightened, upright photos not turned when the engine can read them, impossible totals replaced,
+  and `confirmLines`: when lines don't add up to a printed amount, a line the engine didn't prove is marked to check.
