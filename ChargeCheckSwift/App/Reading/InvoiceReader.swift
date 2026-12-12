@@ -241,7 +241,7 @@ enum InvoiceReader {
             let line = checked.lines[index]
             if proven.contains(where: { abs($0.qty - line.qty) < 0.001 && abs($0.unit - line.unit) <= 0.011 }) { continue }
             checked.lines[index].reads = 1
-            checked.lines[index].warn = CoreText.t("Couldn't confirm this line from the invoice's own numbers – check it.")
+            checked.lines[index].warn = String(localized: "Couldn't confirm this line from the invoice's own numbers – check it.")
         }
         return checked
     }
