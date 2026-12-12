@@ -53,8 +53,12 @@ public enum TableEngine {
     /// Reads the table in `rows` (each row's cells, left to right as printed). `printedAmounts`: other amounts printed on
     /// the page (under the table), to find the invoice total among. nil when no columns multiply out.
     public static func read(_ rows: [[String]], printedAmounts: [Double] = [], known: Set<String> = []) -> TableReading? {
-        let width = rows.map(\.count).max() ?? 0
-        guard width >= 3 else { return nil }
+        let printedWidth = rows.map(\.count).max() ?? 0
+        guard printedWidth >= 2 else { return nil }
+        // one more, always empty column: the quantity when no quantity column could be read at all (red ink, faint
+        // print) – then each quantity is the line total ÷ the price, only when that's a whole number
+        let width = printedWidth + 1
+        let noQty = printedWidth
         let grid = rows.map { row in (row + Array(repeating: "", count: width - row.count)).map(tidy) }
         let numbers = grid.map { row in row.map(number) }
         // the data rows: two numbers or more
@@ -102,6 +106,7 @@ public enum TableEngine {
             if let bonusCol = (0..<width).first(where: { has(heads[$0], bonusWords) }), [cols.qty, cols.price, cols.total].contains(bonusCol) { score -= 8 }
             score += wholeShare(cols.qty, numbers, data) - wholeShare(cols.price, numbers, data) * 0.5
             if cols.formula != .plain { score -= 5 }   // the simplest explanation first
+            if cols.qty == noQty { score -= 6 }        // a quantity column that was read beats one worked out
             if best == nil || score > best!.score || (score == best!.score && matches > best!.matches) {
                 best = (cols, matches, score)
             }
@@ -110,6 +115,14 @@ public enum TableEngine {
             for a in numeric where a != t {
                 for b in numeric where b != t && b != a {
                     consider(TableColumns(name: nil, qty: a, price: b, total: t, extra: nil, bonus: nil, formula: .plain))
+                }
+            }
+        }
+        // no quantity column read: price and total alone, quantities worked out
+        if best == nil || best!.matches * 10 < data.count * 8 {
+            for t in numeric {
+                for b in numeric where b != t {
+                    consider(TableColumns(name: nil, qty: noQty, price: b, total: t, extra: nil, bonus: nil, formula: .plain))
                 }
             }
         }
@@ -187,6 +200,14 @@ public enum TableEngine {
         // 4. the invoice total: a printed amount the lines add up to (under the table, or anywhere on the page)
         let below = grid.indices.filter { $0 > lastData }.flatMap { numbers[$0].compactMap { $0 } }
         let stated = (below + printedAmounts).first { abs($0 - linesTotal) <= max(0.011, abs(linesTotal) * 0.0005) }
+        // every quantity worked out (none read): only trusted when the lines add up to the printed total
+        if cols.qty == noQty && stated == nil {
+            for index in lines.indices where lines[index].reads == 2 {
+                lines[index].reads = 1
+                lines[index].warn = CoreText.t("Quantity × price doesn't equal the line total printed on the invoice – check this line.")
+            }
+            verified = 0
+        }
         return TableReading(lines: lines, columns: cols, verified: verified, linesTotal: linesTotal, statedTotal: stated, free: free)
     }
 

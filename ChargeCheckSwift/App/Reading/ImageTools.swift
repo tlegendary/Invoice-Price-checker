@@ -77,8 +77,11 @@ extension UIImage {
     /// A black-and-white, higher-contrast copy: a different view of the same photo for the double check.
     func highContrast() -> CGImage? {
         guard let input = cgImage else { return nil }
+        // coloured ink (red quantities, blue totals) made dark first: the darkest of red, green and blue, so it reads
+        // as strongly as black ink instead of fading to grey
+        let darkest = CIFilter(name: "CIMinimumComponent", parameters: [kCIInputImageKey: CIImage(cgImage: input)])?.outputImage
         let filter = CIFilter.colorControls()
-        filter.inputImage = CIImage(cgImage: input)
+        filter.inputImage = darkest ?? CIImage(cgImage: input)
         filter.saturation = 0
         filter.contrast = 1.45
         filter.brightness = 0.02

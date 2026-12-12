@@ -224,6 +224,20 @@ final class TableEngineTests: XCTestCase {
         XCTAssertEqual(reading.verified, 3)
     }
 
+    func testNoQuantityColumnReadAtAll() throws {
+        // red quantities the photo reader missed: the column is empty on every row
+        var rows = pharmacy
+        for r in 1...10 { rows[r][2] = "" }
+        let reading = try XCTUnwrap(TableEngine.read(rows))
+        XCTAssertEqual(reading.lines.map(\.qty), [18, 5, 6, 6, 6, 4, 5, 5, 3, 5], "line total ÷ price")
+        XCTAssertTrue(reading.addsUp, "trusted because they add up to 325,464")
+        // without a total to add up to, none of them is trusted
+        let noTotal = Array(rows.prefix(11))
+        let unsure = try XCTUnwrap(TableEngine.read(noTotal))
+        XCTAssertEqual(unsure.verified, 0)
+        XCTAssertTrue(unsure.lines.allSatisfy { $0.reads == 1 && !$0.warn.isEmpty })
+    }
+
     func testNoTableNothingRead() {
         XCTAssertNil(TableEngine.read([["Thank you for your order"], ["See you soon"]]))
         XCTAssertNil(TableEngine.read([]))
