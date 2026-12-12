@@ -118,14 +118,7 @@ public enum TableEngine {
                 }
             }
         }
-        // no quantity column read: price and total alone, quantities worked out
-        if best == nil || best!.matches * 10 < data.count * 8 {
-            for t in numeric {
-                for b in numeric where b != t {
-                    consider(TableColumns(name: nil, qty: noQty, price: b, total: t, extra: nil, bonus: nil, formula: .plain))
-                }
-            }
-        }
+
         // nothing plain: perhaps a discount or VAT column comes in between
         if best == nil || best!.matches * 10 < data.count * 8 {
             for t in numeric {
@@ -137,6 +130,14 @@ public enum TableEngine {
                             }
                         }
                     }
+                }
+            }
+        }
+        // last: no quantity column read at all – price and total alone, quantities worked out
+        if best == nil || best!.matches * 10 < data.count * 8 {
+            for t in numeric {
+                for b in numeric where b != t {
+                    consider(TableColumns(name: nil, qty: noQty, price: b, total: t, extra: nil, bonus: nil, formula: .plain))
                 }
             }
         }
