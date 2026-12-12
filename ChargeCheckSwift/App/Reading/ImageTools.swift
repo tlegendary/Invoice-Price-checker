@@ -30,7 +30,7 @@ extension UIImage {
     /// page's four corners and the page is straightened to a rectangle, so its rows run level and its columns
     /// straight. Scans from the document camera are already flat and come back as they were.
     func flattened() -> UIImage {
-        guard let cg = cgImage else { return self }
+        guard let cg = cgImage, hasBackgroundAround(cg) else { return self }
         let request = VNDetectDocumentSegmentationRequest()
         let handler = VNImageRequestHandler(cgImage: cg, orientation: .up)
         guard (try? handler.perform([request])) != nil, let page = request.results?.first, page.confidence >= 0.5 else { return self }
@@ -51,6 +51,27 @@ extension UIImage {
         guard let output = filter.outputImage, output.extent.width > 200, output.extent.height > 200,
               let flat = CIContext().createCGImage(output, from: output.extent) else { return self }
         return UIImage(cgImage: flat)
+    }
+
+    /// Is there a background around the page (a counter, a hand, a table)? Only then is there a page to find: on a scan
+    /// or a page that fills the picture, the page finder picks out the invoice's table instead and would crop the rest.
+    /// Looks at the photo shrunk to 16×16: its corners darker than its middle.
+    private func hasBackgroundAround(_ cg: CGImage) -> Bool {
+        let side = 16
+        var pixels = [UInt8](repeating: 0, count: side * side)
+        guard let context = CGContext(data: &pixels, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side,
+                                      space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue) else { return false }
+        context.interpolationQuality = .medium
+        context.draw(cg, in: CGRect(x: 0, y: 0, width: side, height: side))
+        func average(_ xs: Range<Int>, _ ys: Range<Int>) -> Double {
+            var total = 0, count = 0
+            for y in ys { for x in xs { total += Int(pixels[y * side + x]); count += 1 } }
+            return Double(total) / Double(max(1, count)) / 255
+        }
+        let corners = [average(0..<2, 0..<2), average(14..<16, 0..<2), average(0..<2, 14..<16), average(14..<16, 14..<16)]
+        let middle = average(5..<11, 5..<11)
+        let darkCorners = corners.filter { $0 < middle - 0.25 }.count
+        return middle > 0.55 && darkCorners >= 2
     }
 
     /// A black-and-white, higher-contrast copy: a different view of the same photo for the double check.
