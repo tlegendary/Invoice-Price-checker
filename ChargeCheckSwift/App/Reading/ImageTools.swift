@@ -37,9 +37,9 @@ extension UIImage {
         let corners = [page.topLeft, page.topRight, page.bottomRight, page.bottomLeft]
         // the page already fills the photo: nothing to straighten
         if corners.allSatisfy({ min($0.x, 1 - $0.x) < 0.03 && min($0.y, 1 - $0.y) < 0.03 }) { return self }
-        // a page that's too small a part of the photo is more likely a mistake than the invoice
+        // a quad that small is more likely the invoice's table than the whole page
         let area = abs((page.topRight.x - page.topLeft.x) * (page.topLeft.y - page.bottomLeft.y))
-        guard area >= 0.25 else { return self }
+        guard area >= 0.45 else { return self }
         let width = CGFloat(cg.width), height = CGFloat(cg.height)
         func point(_ p: CGPoint) -> CIVector { CIVector(x: p.x * width, y: p.y * height) }   // both measured from the bottom left
         let filter = CIFilter.perspectiveCorrection()
