@@ -159,10 +159,10 @@ jobs:
           if [ -d "$APP" ]; then
             set +e
             xcodebuild test-without-building -project ChargeCheck.xcodeproj -scheme ChargeCheck -destination "platform=iOS Simulator,id=$UDID" \
-              -derivedDataPath build -only-testing:ChargeCheckTests/InvoiceEngineImageTests > /tmp/engine.log 2>&1
+              -derivedDataPath build -only-testing:ChargeCheckTests/InvoiceEngineImageTests -only-testing:ChargeCheckTests/FakeInvoiceTests > /tmp/engine.log 2>&1
             ENGINE=$?
             set -e
-            grep -E "ENGINE |Test Case|XCTAssert|error:|Executed" /tmp/engine.log | sort -u | cut -c1-600 | tee -a /tmp/app.log
+            grep -E "ENGINE |FAKE |Test Case|XCTAssert|error:|Executed" /tmp/engine.log | sort -u | cut -c1-600 | tee -a /tmp/app.log
             if [ $ENGINE -ne 0 ]; then cp /tmp/engine.log /tmp/app-full.log; exit $ENGINE; fi
           fi
           # The purchase tests buy every product against Apple's StoreKit test server. They are slow,

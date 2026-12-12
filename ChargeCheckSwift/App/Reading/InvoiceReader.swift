@@ -197,6 +197,9 @@ enum InvoiceReader {
         return result
     }
 
+    /// What the last read decided (for the tests' log).
+    nonisolated(unsafe) static var lastDecision = ""
+
     struct EngineResult {
         var lines: [ParsedLine] = []
         var verified = 0
@@ -206,6 +209,41 @@ enum InvoiceReader {
         var pageTotals: [Double] = []
         /// Every line checked by its own arithmetic, and together they make an amount printed on the invoice.
         var addsUp: Bool { stated != nil && verified == lines.count && !lines.isEmpty }
+    }
+
+    /// A printed total that can't be right (smaller than one of its own lines, e.g. "1,079,750" read as 1.07975) is
+    /// replaced by the amount on the page that the lines add up to, or dropped so the invoice is checked by hand.
+    static func plausibleTotal(_ invoice: ParsedInvoice, amounts: [Double]) -> ParsedInvoice {
+        guard !invoice.lines.isEmpty else { return invoice }
+        let biggestLine = invoice.lines.filter { $0.warn.isEmpty }.map { $0.qty * $0.unit }.max() ?? 0
+        let sum = InvoiceMaths.linesTotal(invoice.lines)
+        let matching = amounts.first { abs($0 - sum) <= max(0.011, sum * 0.0005) }
+        var fixed = invoice
+        if let total = invoice.printedTotal, total < biggestLine * 0.999 { fixed.printedTotal = matching }
+        if let net = invoice.printedNet, net < biggestLine * 0.999 { fixed.printedNet = matching }
+        return fixed
+    }
+
+    /// Nothing is shown as read correctly without proof from the invoice's own numbers. When the lines don't add up to
+    /// an amount printed on it, a line the engine didn't confirm by its own arithmetic is marked to check, even if both
+    /// reads agreed (two reads can make the same mistake, like swapping quantity and price).
+    static func confirmLines(_ invoice: ParsedInvoice, engine: EngineResult?, amounts: [Double]) -> ParsedInvoice {
+        guard !invoice.lines.isEmpty else { return invoice }
+        let net = InvoiceMaths.linesTotal(invoice.lines)
+        let gross = Money.round2(invoice.lines.pennySum { $0.qty * $0.unit * (1 + $0.vat / 100) })
+        let printed = amounts + [invoice.printedNet, invoice.printedTotal].compactMap { $0 }
+        if printed.contains(where: { abs($0 - net) <= max(0.011, net * 0.0005) || abs($0 - gross) <= max(0.011, gross * 0.0005) }) {
+            return invoice
+        }
+        let proven = (engine?.lines ?? []).filter { $0.reads == 2 && $0.warn.isEmpty }
+        var checked = invoice
+        for index in checked.lines.indices where checked.lines[index].reads == 2 && checked.lines[index].warn.isEmpty {
+            let line = checked.lines[index]
+            if proven.contains(where: { abs($0.qty - line.qty) < 0.001 && abs($0.unit - line.unit) <= 0.011 }) { continue }
+            checked.lines[index].reads = 1
+            checked.lines[index].warn = String(localized: "Couldn't confirm this line from the invoice's own numbers – check it.")
+        }
+        return checked
     }
 
     /// Uses the engine's lines when its arithmetic shows they're right and the usual reading can't show the same.
@@ -288,7 +326,8 @@ enum InvoiceReader {
             ? onePass(upright, book: book, words: words, second: true) : nil
         var wasTurned = false
         var first = onePass(prepared, book: book, words: words, second: false)
-        if first.invoice.lines.count < 2 && prepared.count == 1 {
+        let uprightEngine = Self.engine(first.grids, printedAmounts: [], known: book.knownWords)
+        if first.invoice.lines.count < 2 && prepared.count == 1 && (uprightEngine?.verified ?? 0) < 2 {
             // perhaps the photo is on its side or upside down
             for turns in [1, 3, 2] {
                 progress(String(localized: "Trying the photo another way round…"))
@@ -332,8 +371,13 @@ enum InvoiceReader {
         let amounts = TableEngine.amounts(in: first.text + "\n" + (second?.text ?? ""))
         let engineResult = Self.engine(candidates, printedAmounts: amounts, known: book.knownWords)
         let applied = apply(engineResult, to: merged)
+        Self.lastDecision = "candidates \(candidates.map(\.count)) engine " + (engineResult.map {
+            "verified \($0.verified)/\($0.lines.count) total \($0.total) stated \($0.stated.map { "\($0)" } ?? "none") addsUp \($0.addsUp)"
+        } ?? "none") + " usual \(merged.lines.count) lines used \(applied.used) turned \(wasTurned)"
         merged = applied.invoice
         if applied.used { passes = 2 }
+        merged = plausibleTotal(merged, amounts: amounts)
+        merged = confirmLines(merged, engine: engineResult, amounts: amounts)
         var rawText = first.text
         if merged.invNo.isEmpty || merged.date.isEmpty {
             // the invoice number and date are usually at the top, often under Arabic labels that the
