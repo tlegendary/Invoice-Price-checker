@@ -274,3 +274,10 @@ Status: ⬜ not started · 🟡 in progress · ✅ done · ⏸ needs Ramyar's de
   flagged). Fixes from it: missed round discount/VAT %, discount never taken for the total, Arabic ٬/٫ mix-ups, tilted
   wide tables straightened, upright photos not turned when the engine can read them, impossible totals replaced,
   and `confirmLines`: when lines don't add up to a printed amount, a line the engine didn't prove is marked to check.
+- 12 Dec (afternoon) — Ramyar's real photo still read 6 lines. Causes found with a hand-held test copy: gallery photos
+  were never straightened (document-camera scans are), and red quantities in a shaded photo aren't read at all. Fixes:
+  `UIImage.flattened()` (Apple's page finder + perspective correction, only when there's background around the page
+  and the page is most of the photo – never just the table); the second read darkens coloured ink (min of R,G,B);
+  the engine works out quantities from line total ÷ price when no quantity column is read, trusted only if the lines
+  add up to the printed total. Hand-held test not passing on the simulator yet (its page finder doesn't run there);
+  must be tried on the phone.
