@@ -181,6 +181,8 @@ final class InvoiceEngineImageTests: XCTestCase {
         image = image.composited(over: CIImage(color: CIColor(red: 0.12, green: 0.12, blue: 0.14)).cropped(to: CGRect(origin: .zero, size: canvas)))
         let cg = CIContext().createCGImage(image.cropped(to: CGRect(origin: .zero, size: canvas)), from: CGRect(origin: .zero, size: canvas))!
         let photo = UIImage(data: UIImage(cgImage: cg).jpegData(compressionQuality: 0.6)!)!
+        let flat = photo.prepared().flattened()
+        print("ENGINE handheld sizes: photo \(photo.size) flattened \(flat.size) changed \(flat.size != photo.prepared().size)")
         await diagnose("handheld", photo)
         let outcome = await read(photo)
         report("handheld", outcome)
